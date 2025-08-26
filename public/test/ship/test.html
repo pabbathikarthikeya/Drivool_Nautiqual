@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ship Information (Table & Snippets)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #3498db;
+            --secondary-cyan: #00bfff;
+            --accent-green: #2ecc71;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --bg-light: #f0f8ff;
+            /* Alice Blue */
+            --card-bg: #ffffff;
+            --border-light: #e6f0ff;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            background-color: var(--card-bg);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            color: var(--text-light);
+            padding: 25px 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border-light);
+            padding-bottom: 10px;
+            font-weight: 500;
+        }
+
+        /* --- Table Styling --- */
+        .table-section {
+            overflow-x: auto;
+            /* Ensures table is scrollable on small screens */
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            /* Ensures rounded corners apply to table content */
+        }
+
+        th,
+        td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        th {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fcff;
+            /* Very light blue for even rows */
+        }
+
+        tr:hover {
+            background-color: #e0f7fa;
+            /* Light cyan hover */
+            cursor: pointer;
+        }
+
+        td strong {
+            color: var(--text-dark);
+        }
+
+        /* --- Snippet Styling --- */
+        .snippet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            margin-bottom: 40px;
+        }
+
+        .snippet-card {
+            background-color: var(--card-bg);
+            border-left: 5px solid var(--accent-green);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .snippet-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .snippet-card h3 {
+            color: var(--primary-blue);
+            margin-top: 0;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .snippet-card p {
+            font-size: 1.05em;
+            color: #555;
+            margin-bottom: 0;
+        }
+
+        .snippet-card p strong {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9em;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .snippet-grid {
+                grid-template-columns: 1fr;
+            }
+
+            th,
+            td {
+                padding: 10px 15px;
+                /* Smaller padding for mobile tables */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Ship Information Dashboard</h1>
+            <p>Essential details about vessels, simplified.</p>
+        </header>
+
+        <h2>Basic Ship Details</h2>
+        <div class="table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Detail</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Purpose</strong></td>
+                        <td>Primary Function</td>
+                        <td>Transportation of cargo, passengers, or both across water.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Purpose</strong></td>
+                        <td>Specialized Tasks</td>
+                        <td>Fishing, research, defense, offshore operations, recreation, icebreaking, salvage.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Hull</td>
+                        <td>The main body; provides buoyancy and structural integrity.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Bow</td>
+                        <td>The very front of the ship.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Stern</td>
+                        <td>The rear part of the ship.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Port</td>
+                        <td>The left side when facing the bow.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Starboard</td>
+                        <td>The right side when facing the bow.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Keel</td>
+                        <td>The backbone running along the bottom.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Superstructure</td>
+                        <td>Parts above the main deck (bridge, quarters).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Bridge</td>
+                        <td>Command center for navigation and operations.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Engine Room</td>
+                        <td>Houses the main engines (diesel, steam, gas, electric, nuclear).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Propeller(s)</td>
+                        <td>Blades that push water to propel the ship.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Rudder</td>
+                        <td>Movable appendage used for steering.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Anchor(s)</td>
+                        <td>Heavy devices dropped to the seabed for mooring.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Deck(s)</td>
+                        <td>Horizontal platforms for operations, cargo, or passengers.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Component</strong></td>
+                        <td>Mast(s)</td>
+                        <td>Vertical spars for lights, antennas, etc.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Key Measurements & Terminology</h2>
+        <div class="snippet-grid">
+            <div class="snippet-card">
+                <h3>Length Overall (LOA)</h3>
+                <p><strong>Definition:</strong> The total length of the ship from the **bow** to the **stern**.</p>
+            </div>
+            <div class="snippet-card">
+                <h3>Beam</h3>
+                <p><strong>Definition:</strong> The **widest point** of the ship.</p>
+            </div>
+            <div class="snippet-card">
+                <h3>Draft</h3>
+                <p><strong>Definition:</strong> The vertical distance from the **waterline** to the **bottom of the
+                    hull** (how deep it sits in water).</p>
+            </div>
+            <div class="snippet-card">
+                <h3>Tonnage (GT / DWT)</h3>
+                <p><strong>Gross Tonnage (GT):</strong> Measure of the ship's internal **volume**.<br><strong>Deadweight
+                        Tonnage (DWT):</strong> Max **weight of cargo**, fuel, etc., a ship can carry.</p>
+            </div>
+            <div class="snippet-card">
+                <h3>Displacement</h3>
+                <p><strong>Definition:</strong> The **weight of water the ship displaces**, which equals the ship's
+                    total weight.</p>
+            </div>
+            <div class="snippet-card">
+                <h3>Speed</h3>
+                <p><strong>Measurement:</strong> Measured in **knots**.<br><strong>1 knot</strong> = 1 nautical mile per
+                    hour (approx. 1.852 km/h).</p>
+            </div>
+        </div>
+
+        <h2>Common Ship Types</h2>
+        <div class="table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Ship Type</th>
+                        <th>Primary Use</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Cargo Ships</strong></td>
+                        <td>Container Ships</td>
+                        <td>Transport standardized cargo containers.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cargo Ships</strong></td>
+                        <td>Bulk Carriers</td>
+                        <td>Transport unpackaged dry bulk goods (grain, ore, coal).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cargo Ships</strong></td>
+                        <td>Tankers</td>
+                        <td>Carry liquid bulk cargo (oil, chemicals, LNG).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cargo Ships</strong></td>
+                        <td>Ro-Ro Vessels</td>
+                        <td>Carry wheeled cargo (cars, trucks) that can be driven on/off.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Passenger Ships</strong></td>
+                        <td>Cruise Ships</td>
+                        <td>Leisure and recreational travel.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Passenger Ships</strong></td>
+                        <td>Ferries</td>
+                        <td>Short-distance transport of passengers and vehicles.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Naval Vessels</strong></td>
+                        <td>Aircraft Carriers</td>
+                        <td>Launch and recover aircraft.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Naval Vessels</strong></td>
+                        <td>Destroyers/Frigates</td>
+                        <td>Combat vessels for defense and escort duties.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Naval Vessels</strong></td>
+                        <td>Submarines</td>
+                        <td>Operate fully submerged underwater.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Specialized Vessels</strong></td>
+                        <td>Fishing Vessels</td>
+                        <td>Commercial fishing operations.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Specialized Vessels</strong></td>
+                        <td>Tugs</td>
+                        <td>Maneuver other vessels (e.g., in harbors).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Specialized Vessels</strong></td>
+                        <td>Research Vessels</td>
+                        <td>Scientific exploration and data collection.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Ship Info. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+
+</html>

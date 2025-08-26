@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "admintrek",
+    "admin": "admintrek"
+  },
+  "targets": {},
+  "etags": {}
+}

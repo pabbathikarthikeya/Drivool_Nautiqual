@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Maritime Training Requirements</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+        /* Custom scrollbar for table container */
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+            background-color: #f1f1f1;
+            border-radius: 4px;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1; /* Gray-300 */
+            border-radius: 4px;
+        }
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8; /* Gray-400 */
+        }
+        /* Ensure training modules wrap and are not cut off */
+        .training-modules-cell ul {
+            padding-left: 1.25rem; /* Equivalent to pl-5 for list items */
+        }
+        .training-modules-cell li {
+            word-wrap: break-word; /* Allows long words to break */
+            white-space: normal; /* Ensures text wraps naturally */
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start; /* Align checkbox to the top of the text */
+            margin-bottom: 0.25rem; /* Small space between items */
+        }
+        .checkbox-container input[type="checkbox"] {
+            margin-right: 0.5rem; /* Space between checkbox and text */
+            margin-top: 0.25rem; /* Vertically align with the start of the text */
+            flex-shrink: 0; /* Prevent checkbox from shrinking */
+        }
+        .checkbox-container label {
+            display: block; /* Make the label take full width */
+            line-height: 1.2; /* Adjust line height for better spacing */
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-7xl mx-auto bg-white shadow-lg rounded-xl overflow-hidden">
+        <div class="p-6 bg-gray-100 border-b border-gray-200">
+            <h1 class="text-3xl font-bold text-gray-800 text-center mb-2">Maritime Training Requirements</h1>
+            <p class="text-gray-600 text-center text-sm mb-4">Select vessel type and role to view specific training modules.</p>
+
+            <div class="flex flex-col md:flex-row gap-4 mb-6">
+                <div class="flex-1">
+                    <label for="vesselTypeSelect" class="block text-sm font-medium text-gray-700 mb-1">Vessel Type:</label>
+                    <select id="vesselTypeSelect" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md shadow-sm">
+                        <option value="">Select a Vessel Type</option>
+                        <!-- Options will be populated by JavaScript -->
+                    </select>
+                </div>
+                <div class="flex-1">
+                    <label for="roleSelect" class="block text-sm font-medium text-gray-700 mb-1">Role:</label>
+                    <select id="roleSelect" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md shadow-sm" disabled>
+                        <option value="">Select a Role</option>
+                        <!-- Options will be populated by JavaScript -->
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table container with horizontal scroll for smaller screens -->
+        <div class="overflow-x-auto table-container">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Framework
+                        </th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Training Modules
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="trainingTableBody" class="bg-white divide-y divide-gray-200">
+                    <!-- Table rows will be inserted here by JavaScript -->
+                    <tr>
+                        <td colspan="2" class="px-6 py-4 text-center text-sm text-gray-500">Please select a Vessel Type and Role to see training requirements.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // The complete JSON data is embedded here
+        const data = {
+          "frameworks": [
+            "STCW", "ISM", "ISPS", "SOLAS", "MARPOL", "IMSBC", "IGC", "IBC",
+            "MLC", "Polar Code", "Company",
+            "Flag_State_Specific", "Class_Society_Specific", "Industry_Guidelines_Specific"
+          ],
+          "vessel_types": {
+            "dry_bulk": {
+              "master": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "GMDSS", "Medical Care", "BRM",
+                  "Ship Handling & Manoeuvring", "Crisis Management & Human Behaviour"
+                ],
+                "ISM": [
+                  "Company Safety Management Familiarisation", "Enclosed Space Entry & Rescue",
+                  "Accident Investigation & Reporting", "SMS Audit & Review Procedures"
+                ],
+                "ISPS": [
+                  "Ship Security Officer (SSO)", "Security Awareness", "Crew Familiarisation",
+                  "Ship Security Plan Implementation"
+                ],
+                "SOLAS": [
+                  "Fire Safety Officer Training", "Survival Craft Proficiency (Advanced)",
+                  "Life-Saving Appliances Maintenance", "Damage Control & Stability"
+                ],
+                "MARPOL": [
+                  "Environmental Awareness", "MARPOL Annex I-VI Regulations",
+                  "Garbage Management Plan Implementation", "Oil Pollution Prevention (Advanced)"
+                ],
+                "IMSBC": [
+                  "IMSBC Code / Bulk Cargoes (Advanced)", "Cargo Loading & Unloading Supervision",
+                  "Cargo Securing Manual Familiarisation"
+                ],
+                "MLC": [
+                  "MLC Compliance & Seafarer's Rights", "Working Hours & Rest Regulations",
+                  "Complaint Procedures Management"
+                ],
+                "Polar Code": [],
+                "Flag_State_Specific": {
+                  "USCG": ["Vessel Response Plan (VRP) Familiarization (if trading to US)"],
+                  "Panama Maritime Authority": ["Panama Flag State Requirements Familiarization"]
+                },
+                "Class_Society_Specific": {
+                  "DNV": ["Specific Class Notations Familiarisation (e.g., Winterization)"],
+                  "ABS": ["Enhanced Survey Program (ESP) Familiarisation"]
+                },
+                "Industry_Guidelines_Specific": {
+                  "BIMCO": ["Charter Party Clauses Familiarisation"]
+                },
+                "Company": [
+                  "Cargo Handling Procedures (Company Specific)", "Stability Training (Company Specific)",
+                  "Company Safety Culture & Leadership", "Emergency Drills (Company Specific Scenarios)",
+                  "Cyber Security Awareness (Company Specific)", "TMSA Training (if applicable)",
+                  "Permit-to-Work System Familiarisation", "Voyage Management System Training"
+                ]
+              },
+              "chief_mate": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "GMDSS", "BRM", "Medical First Aid",
+                  "Cargo Handling & Stowage (Operational Level)", "Ship Stability & Construction"
+                ],
+                "ISM": [
+                  "SMS Familiarisation & Implementation", "Enclosed Space Drills",
+                  "Risk Assessment & Management", "Non-Conformity Reporting"
+                ],
+                "ISPS": [
+                  "Company Security Officer (CSO) Liaison", "Security Awareness",
+                  "Ship Security Plan Drills"
+                ],
+                "SOLAS": [
+                  "Fire Watch Officer Training", "Survival Craft Proficiency",
+                  "Firefighting Equipment Inspection"
+                ],
+                "MARPOL": [
+                  "Pollution Prevention Regulations", "Oil Record Book Management",
+                  "Garbage Management Plan Procedures"
+                ],
+                "IMSBC": [
+                  "IMSBC Familiarisation & Cargo Documentation", "Cargo Trimming & Ventilation",
+                  "Cargo Calculation & Load Planning"
+                ],
+                "MLC": [
+                  "MLC Working Hours & Rest Record Keeping", "Crew Welfare & Accommodation Standards"
+                ],
+                "Polar Code": [],
+                "Flag_State_Specific": {
+                  "USCG": ["Cargo Transfer Procedures (Basic)"],
+                  "UK_MCA": ["UK Load Line Convention Familiarisation"]
+                },
+                "Class_Society_Specific": {
+                  "Lloyds_Register": ["Cargo Gear Certification Familiarisation"]
+                },
+                "Industry_Guidelines_Specific": {
+                  "BIMCO": ["Cargo Claims Procedures"]
+                },
+                "Company": [
+                  "Cargo Stowage Planning Software", "Stability Monitoring (Company specific software)",
+                  "Company Accident Reporting System", "Toolbox Talk Leadership", "Safety Committee Training"
+                ]
+              },
+              "deck_officer": {
+                "STCW": [
+                  "BST", "GMDSS (GOC or ROC)", "BRM", "Medical First Aid",
+                  "Navigational Watchkeeping", "Basic Firefighting"
+                ],
+                "ISM": [
+                  "Company Induction & SMS Basic Familiarisation", "Reporting of Near Misses"
+                ],
+                "ISPS": [
+                  "Security Awareness", "Security Duties"
+                ],
+                "SOLAS": [
+                  "Firefighting & Fire Prevention", "Life-Saving Appliance Operations"
+                ],
+                "MARPOL": [
+                  "MARPOL Annex V (Garbage) Awareness", "Pollution Reporting Procedures"
+                ],
+                "IMSBC": [
+                  "IMSBC Awareness & Cargo hold cleanliness", "Cargo Hold Inspection Procedures"
+                ],
+                "MLC": [
+                  "MLC Familiarisation (Basic)"
+                ],
+                "Polar Code": [],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {},
+                "Company": [
+                  "Company Bridge Procedures", "Chart Correction & Publications Management",
+                  "Cargo Watchkeeping Procedures", "Bridge Team Management Drills"
+                ]
+              },
+              "engine_officer": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "ERM (Engine Room Management)", "Medical First Aid",
+                  "Operational Level of Marine Engineering", "High Voltage Safety (if applicable)"
+                ],
+                "ISM": [
+                  "Engine-room SMS Familiarisation", "Machinery Space Entry Procedures",
+                  "Energy Efficiency Management"
+                ],
+                "ISPS": [
+                  "Security Awareness", "Engine Room Access Control"
+                ],
+                "SOLAS": [
+                  "Fixed Firefighting Systems (Operation & Maintenance)",
+                  "Machinery Space Firefighting & Prevention", "Emergency Steering Gear Operation"
+                ],
+                "MARPOL": [
+                  "Oil Discharge Monitoring Equipment (ODME) Operation",
+                  "Engine Room Pollution Prevention", "Sulphur Cap Compliance"
+                ],
+                "IMSBC": [],
+                "MLC": [
+                  "MLC Familiarisation (Basic)"
+                ],
+                "Polar Code": [],
+                "Flag_State_Specific": {
+                  "USCG": ["Vessel General Permit (VGP) Compliance"]
+                },
+                "Class_Society_Specific": {
+                  "DNV": ["Machinery Condition Monitoring Familiarisation"]
+                },
+                "Industry_Guidelines_Specific": {},
+                "Company": [
+                  "Machinery Safety Procedures (Company Specific)", "Planned Maintenance System (PMS) Familiarisation",
+                  "Bunker Procedures & Safety", "Emergency Generator Operation",
+                  "Engine Room Team Management Drills"
+                ]
+              },
+              "rating": {
+                "STCW": [
+                  "BST", "Security Awareness", "Crowd Management (if passenger ship)",
+                  "Ratings Forming Part of a Navigational Watch (RFPNW)",
+                  "Ratings Forming Part of an Engineering Watch (RFPEW)"
+                ],
+                "ISM": [
+                  "Basic SMS Familiarisation", "Enclosed Space Awareness"
+                ],
+                "ISPS": [
+                  "Security Awareness", "Access Control Duties"
+                ],
+                "SOLAS": [
+                  "Fire Prevention & Basic Firefighting", "Life-Saving Appliances Familiarisation",
+                  "Abandon Ship Procedures"
+                ],
+                "MARPOL": [
+                  "Garbage Segregation & Disposal", "Basic Environmental Awareness"
+                ],
+                "IMSBC": [
+                  "IMSBC Awareness (Basic Cargo Properties)"
+                ],
+                "MLC": [
+                  "MLC Basic Rights Awareness"
+                ],
+                "Polar Code": [],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {},
+                "Company": [
+                  "Deck Watchkeeping Duties", "Cargo Hold Cleaning Procedures",
+                  "Safe Working Practices (Company Specific)", "Emergency Response Drills Participation"
+                ]
+              }
+            },
+
+            "oil_tanker": {
+              "master": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "GMDSS", "Medical Care", "BRM",
+                  "Advanced Oil Tanker Operation (Liquid Cargoes)", "Ship Handling (Tankers)",
+                  "Crisis Management"
+                ],
+                "ISM": [
+                  "Tanker-specific SMS Familiarisation (Advanced)", "Emergency Response Procedures",
+                  "Audit & Vetting Preparation", "Management of Change for Tankers"
+                ],
+                "ISPS": [
+                  "Ship Security Officer (SSO) for Tankers"
+                ],
+                "SOLAS": [
+                  "Tanker Fire Response & Fixed Systems", "Cargo Tank Inerting Systems"
+                ],
+                "MARPOL": [
+                  "Oil Pollution Prevention (Advanced)", "SOPEP Implementation",
+                  "Shipboard Oil Pollution Emergency Plan", "SEEMP Compliance & Reporting"
+                ],
+                "IBC": ["IBC Code Awareness (if carrying relevant liquid chemicals in bulk)"],
+                "MLC": ["MLC Compliance & Welfare for Tanker Crews"],
+                "Polar Code": [],
+                "Flag_State_Specific": {
+                  "USCG": ["Qualified Individual (QI) Role & VRP Familiarization (if applicable)"]
+                },
+                "Class_Society_Specific": {
+                  "ABS": ["Enhanced Survey Program for Tankers Familiarisation"]
+                },
+                "Industry_Guidelines_Specific": {
+                  "OCIMF": [
+                    "TMSA Chapter 3: Recruitment & Management of Vessel Personnel",
+                    "TMSA Chapter 9: Incident Investigation & Analysis",
+                    "SIRE 2.0 Inspection Preparation & Human Factors",
+                    "MEG4: Mooring System Management Plan (MSMP) Familiarisation"
+                  ],
+                  "INTERTANKO": ["Tanker Vetting Best Practices", "Human Element in Tanker Operations"]
+                },
+                "Company": [
+                  "TMSA / Oil Major Training (Company Specific)", "Cargo Transfer Procedures (Company Specific)",
+                  "Risk Management for Tanker Operations", "Loading Master & Shore Liaison",
+                  "Company Vetting Procedure Familiarisation"
+                ]
+              },
+              "chief_mate": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "GMDSS", "BRM",
+                  "Advanced Oil Tanker Operation", "Ship Stability & Stress Calculation for Tankers"
+                ],
+                "ISM": [
+                  "Tanker SMS Implementation & Daily Operation", "Permit-to-Work for Tanker Spaces",
+                  "Risk Assessment for Cargo Operations"
+                ],
+                "ISPS": [
+                  "Security Awareness & Duties"
+                ],
+                "SOLAS": ["Cargo Tank Entry Procedures", "Gas Measuring Equipment Operation"],
+                "MARPOL": [
+                  "Oil Pollution Prevention", "Oil Record Book Entries", "Ballast Water Management",
+                  "Slop Tank Management Procedures"
+                ],
+                "IBC": ["IBC Code Familiarisation (if relevant liquid chemicals in bulk)"],
+                "MLC": ["MLC Familiarisation for Officers"],
+                "Polar Code": [],
+                "Flag_State_Specific": {
+                  "USCG": ["Person-In-Charge (PIC) of Transfer Training"]
+                },
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {
+                  "OCIMF": [
+                    "ISGOTT Familiarisation", "Terminal Regulations & Interface Management",
+                    "SIRE 2.0 CVIQ Understanding for Deck Officers"
+                  ]
+                },
+                "Company": [
+                  "Cargo Ops Planning (Company Specific Software)", "Cargo Calculations (Company Method)",
+                  "Vapor Recovery Systems Familiarisation", "Inert Gas System Operation",
+                  "Company Cargo Watchkeeping Protocols"
+                ]
+              },
+              "deck_officer": {
+                "STCW": [
+                  "BST", "GMDSS", "BRM", "Basic Oil Tanker Operation",
+                  "Watchkeeping on Oil Tankers"
+                ],
+                "ISM": ["Tanker SMS Awareness", "Near Miss Reporting"],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Tanker Safety Equipment Familiarisation"],
+                "MARPOL": ["Oil Pollution Awareness", "Garbage Management Procedures"],
+                "IBC": ["IBC Code Awareness (if relevant liquid chemicals in bulk)"],
+                "MLC": ["MLC Basic Awareness"],
+                "Polar Code": [],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {
+                  "OCIMF": ["SIRE 2.0 Awareness for Crew"]
+                },
+                "Company": [
+                  "Cargo Hose Inspection & Connection Procedures", "Mooring Operations for Tankers",
+                  "Cargo Watchkeeping & Monitoring", "Company Navigational Audit Preparation"
+                ]
+              },
+              "engine_officer": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "ERM", "Medical First Aid",
+                  "Tanker Machinery Operations"
+                ],
+                "ISM": ["Tanker Engine-room SMS Familiarisation", "Planned Maintenance System (PMS) for Tankers"],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Machinery Space Firefighting & Prevention for Tankers", "Pump Room Safety"],
+                "MARPOL": [
+                  "Oil Discharge Control & Monitoring (Tanker Specific)", "Slop Tank Management",
+                  "Engine Room Waste Management"
+                ],
+                "IBC": ["IBC Code Awareness (if relevant)"],
+                "MLC": ["MLC Basic Awareness"],
+                "Polar Code": [],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {
+                  "OCIMF": ["SIRE Vetting for Engine Room Familiarisation", "TMSA Element 10: Environmental & Energy Management"]
+                },
+                "Company": [
+                  "Cargo Pump Maintenance & Operation", "Inert Gas Generator Maintenance",
+                  "Tank Cleaning Systems Familiarisation", "Bunker Quantity Survey Procedures"
+                ]
+              },
+              "rating": {
+                "STCW": [
+                  "BST", "Security Awareness", "Basic Oil Tanker Operation (for ratings)"
+                ],
+                "ISM": ["Tanker SMS Basic Familiarisation"],
+                "ISPS": ["Security Awareness & Duties"],
+                "SOLAS": ["Tanker Emergency Procedures Familiarisation"],
+                "MARPOL": ["Oil Pollution Awareness (Basic)"],
+                "ITSBC": [],
+                "MLC": ["MLC Basic Rights Awareness"],
+                "Polar Code": [],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {
+                  "OCIMF": ["Mooring Line Management (MEG4 Basic)"]
+                },
+                "Company": [
+                  "Cargo Watch Duties", "Tank Cleaning Assistance",
+                  "Mooring Operations (Tanker Specific)", "PPE Usage & Maintenance (Tankers)"
+                ]
+              }
+            },
+
+            "chemical_tanker": {
+              "master": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "GMDSS", "Medical Care", "BRM",
+                  "Advanced Chemical Tanker Operation", "Crisis Management for Chemical Incidents"
+                ],
+                "ISM": [
+                  "Chemical Tanker SMS Familiarisation (Advanced)", "Chemical Spill Response Planning",
+                  "Management of Change for Chemical Operations"
+                ],
+                "ISPS": [
+                  "Ship Security Officer (SSO) for Chemical Tankers"
+                ],
+                "SOLAS": [
+                  "Chemical Spill Response & Containment", "Cargo Tank Atmosphere Control"
+                ],
+                "MARPOL": [
+                  "Pollution Prevention (Chemicals)", "Noxious Liquid Substances (NLS) Regulations"
+                ],
+                "IBC": [
+                  "IBC Code Training (Advanced)", "Cargo Compatibility Assessment",
+                  "MARPOL Annex II (NLS) Regulations"
+                ],
+                "MLC": ["MLC Compliance"],
+                "Polar Code": [],
+                "Flag_State_Specific": {
+                  "USCG": ["Chemical Cargo Transfer Person-In-Charge (PIC) (if trading to US)"]
+                },
+                "Class_Society_Specific": {
+                  "DNV": ["Chemical Tanker Specific Class Notations"]
+                },
+                "Industry_Guidelines_Specific": {
+                  "OCIMF": [
+                    "Chemical Tanker Vetting (e.g., CDI) Preparation",
+                    "TMSA Chapter 7: Cargo, Ballast, Tank Cleaning Operations",
+                    "ISGOTT for Chemical Tankers"
+                  ],
+                  "INTERTANKO": ["Tanker Safety Guide (Chemicals)"]
+                },
+                "Company": [
+                  "Cargo Compatibility Training (Company Specific)", "TMSA Training (if applicable)",
+                  "Chemical Cargo Handling Procedures (Company Specific)", "Material Safety Data Sheet (MSDS) Management",
+                  "Company Internal Audit & Review Procedures"
+                ]
+              },
+              "chief_mate": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "GMDSS", "BRM",
+                  "Advanced Chemical Tanker Operation", "Cargo Calculation & Stability for Chemical Tankers"
+                ],
+                "ISM": [
+                  "Chemical Tanker SMS Implementation", "Hazard Identification & Risk Assessment for Chemicals",
+                  "Permit-to-Work for Chemical Tankers"
+                ],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Emergency Preparedness for Chemical Spills"],
+                "MARPOL": ["Pollution Prevention (Chemicals)"],
+                "IBC": [
+                  "IBC Familiarisation (Detailed)", "Cargo Operations under IBC Code"
+                ],
+                "MLC": ["MLC Familiarisation"],
+                "Polar Code": [],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {
+                  "OCIMF": ["SIRE 2.0 CVIQ Understanding for Chemical Tankers"]
+                },
+                "Company": [
+                  "Cargo Ops Planning (Chemical Specific)", "Tank Cleaning Procedures (Chemical Specific)",
+                  "PPE for Chemical Handling", "Emergency Shower & Eye Wash Procedures"
+                ]
+              },
+              "deck_officer": {
+                "STCW": [
+                  "BST", "GMDSS", "BRM", "Basic Chemical Tanker Operation"
+                ],
+                "ISM": ["Chemical Tanker SMS Awareness", "Chemical Incident Reporting"],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Chemical Safety & Spill Response (Basic)"],
+                "MARPOL": ["NLS Awareness"],
+                "IBC": ["IBC Code Awareness"],
+                "MLC": ["MLC Basic Awareness"],
+                "Polar Code": [],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {},
+                "Company": [
+                  "MSDS Handling & Storage", "Cargo Connection Procedures for Chemicals",
+                  "Gas Measuring Equipment Operation", "Pre-transfer Conference Procedures"
+                ]
+              },
+              "engine_officer": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "ERM", "Medical First Aid",
+                  "Chemical Tanker Machinery Operations"
+                ],
+                "ISM": ["Chemical Tanker Engine-room SMS Familiarisation", "Entry into Pump Rooms Safety"],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Machinery Space Firefighting & Prevention for Chemical Tankers"],
+                "MARPOL": ["Chemical Waste Management & Discharge", "Pump Room Bilge Management"],
+                "IBC": ["IBC Code Awareness (for engine room implications)"],
+                "MLC": ["MLC Basic Awareness"],
+                "Polar Code": [],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {},
+                "Company": [
+                  "Cargo Pump Maintenance (Chemical Resistant)", "Tank Cleaning Equipment Maintenance",
+                  "Vapor Return System Maintenance", "Emergency Shutdown System (ESD) Testing"
+                ]
+              },
+              "rating": {
+                "STCW": [
+                  "BST", "Security Awareness", "Basic Chemical Tanker Operation (for ratings)"
+                ],
+                "ISM": ["Chemical Tanker SMS Basic Familiarisation"],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Chemical Hazard Awareness & First Aid"],
+                "MARPOL": ["Chemical Waste Segregation"],
+                "Company": [
+                  "Cargo Watch (Chemical Cargoes)", "PPE Usage & Maintenance (Chemical Specific)",
+                  "Tank Cleaning Assistance (Chemicals)", "Emergency Spill Drill Participation"
+                ]
+              }
+            },
+
+            "gas_carrier": {
+              "master": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "GMDSS", "Medical Care", "BRM",
+                  "Advanced Gas Tanker Operation (Liquefied Gas)", "Gas Emergency Response & Control"
+                ],
+                "ISM": [
+                  "IGC Code Familiarisation (Advanced)", "Gas Carrier SMS Implementation",
+                  "Emergency Shutdown Systems (ESD) Operation", "Management of Change for Gas Carriers"
+                ],
+                "ISPS": [
+                  "Ship Security Officer (SSO) for Gas Carriers"
+                ],
+                "SOLAS": [
+                  "Gas Emergency Response & Containment", "Cryogenic Spill Procedures",
+                  "Firefighting on Gas Carriers"
+                ],
+                "MARPOL": [
+                  "Environmental Awareness (Gas Emissions)", "Ballast Water Management (Gas Carriers)",
+                  "CII Regulation for Gas Carriers"
+                ],
+                "IGC": [
+                  "IGC Code Training (Advanced)", "Cargo Containment Systems Familiarisation",
+                  "Gas Measurement & Monitoring Systems"
+                ],
+                "MLC": ["MLC Compliance"],
+                "Polar Code": ["Basic Polar Operations (if applicable)", "Polar Code Ship Operations Manual Familiarisation"],
+                "Flag_State_Specific": {
+                  "Marshall_Islands": ["Gas Carrier Specific Regulations (if Marshall Is. Flagged)"]
+                },
+                "Class_Society_Specific": {
+                  "Lloyds_Register": ["Gas Carrier Classification Rules Familiarisation"]
+                },
+                "Industry_Guidelines_Specific": {
+                  "SIGTTO": [
+                    "Liquefied Gas Handling Principles Familiarisation",
+                    "Gas Carrier Vetting & Terminal Interface",
+                    "Ship-to-Ship Transfer for Gas Carriers"
+                  ]
+                },
+                "Company": [
+                  "Cryogenic Systems Training (Company Specific)", "Cargo Transfer Procedures (Gas Specific)",
+                  "Ship-Shore Interface Procedures (Gas)", "Gas Carrier Simulator Training"
+                ]
+              },
+              "chief_mate": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "GMDSS", "BRM",
+                  "Advanced Gas Tanker Operation", "Cargo Refrigeration & Reliquefaction Systems"
+                ],
+                "ISM": [
+                  "IGC Familiarisation & Implementation", "Gas Carrier SMS Daily Operations",
+                  "Permit-to-Work for Gas Areas"
+                ],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Emergency Preparedness for Gas Incidents"],
+                "MARPOL": ["Environmental Awareness (Gas Carriers)"],
+                "IGC": [
+                  "IGC Familiarisation (Detailed)", "Cargo Operations under IGC Code"
+                ],
+                "MLC": ["MLC Familiarisation"],
+                "Polar Code": ["Basic Polar Operations (if applicable)"],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {
+                  "SIGTTO": ["Liquefied Gas Handling Principles on Ships and in Terminals", "Gas Cargo Measurement & Calibration"]
+                },
+                "Company": [
+                  "Cargo Transfer Procedures (Gas Specific)", "Cargo Containment System Operation",
+                  "Gas Detection & Monitoring Systems", "Company Cargo Plan Software Training"
+                ]
+              },
+              "deck_officer": {
+                "STCW": [
+                  "BST", "GMDSS", "BRM", "Basic Gas Tanker Operation"
+                ],
+                "ISM": ["Gas Carrier SMS Awareness", "Gas Leakage Reporting"],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Gas Safety & Emergency Response (Basic)"],
+                "MARPOL": ["Environmental Awareness"],
+                "IGC": ["IGC Code Awareness"],
+                "MLC": ["MLC Basic Awareness"],
+                "Polar Code": ["Basic Polar Operations (if applicable)"],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {},
+                "Company": [
+                  "Cargo Monitoring & Control Room Procedures", "Gas Measuring Equipment",
+                  "Vapor Return & Flaring Systems", "Tank Entry Procedures (Gas Carriers)"
+                ]
+              },
+              "engine_officer": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "ERM", "Medical First Aid",
+                  "Gas Tanker Machinery Operations"
+                ],
+                "ISM": ["Gas Carrier Engine-room SMS Familiarisation", "Engine Room Gas Safety"],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Machinery Space Firefighting & Prevention for Gas Carriers"],
+                "MARPOL": ["Environmental Awareness (Engine Room)"],
+                "IGC": ["IGC Code Awareness (for engine room implications)"],
+                "MLC": ["MLC Basic Awareness"],
+                "Polar Code": ["Polar Machinery Operations (if applicable)"],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {
+                  "DNV": ["Gas-Fuelled Engine Systems Familiarisation"]
+                },
+                "Industry_Guidelines_Specific": {},
+                "Company": [
+                  "Cryogenic Pump Maintenance & Operation", "Re-liquefaction Plant Maintenance",
+                  "Gas Compressor Maintenance", "Boil-off Gas (BOG) Management"
+                ]
+              },
+              "rating": {
+                "STCW": [
+                  "BST", "Security Awareness", "Basic Gas Tanker Operation (for ratings)"
+                ],
+                "ISM": ["Gas Carrier SMS Basic Familiarisation"],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Gas Hazard Awareness"],
+                "MARPOL": [],
+                "Company": [
+                  "Cargo Watch (Gas Cargoes)", "Gas Detection Procedures (Basic)",
+                  "PPE for Gas Handling", "Emergency Gas Release Procedures"
+                ]
+              }
+            },
+
+            "container": {
+              "master": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "GMDSS", "Medical Care", "BRM",
+                  "Ship Handling & Manoeuvring", "Dangerous Goods (DG) Management",
+                  "Damage Stability for Container Ships"
+                ],
+                "ISM": [
+                  "Container SMS Familiarisation (Advanced)", "Cargo Stowage & Securing Plan Review",
+                  "Lashing & Securing Plan Audits"
+                ],
+                "ISPS": [
+                  "Ship Security Officer (SSO) for Container Vessels"
+                ],
+                "SOLAS": [
+                  "Cargo Securing & Fire Safety (Container Specific)", "Fixed Firefighting Systems (Container Holds)",
+                  "Firefighting on Large Container Vessels"
+                ],
+                "MARPOL": [
+                  "Garbage/MARPOL Awareness", "Ballast Water Management", "Energy Efficiency Management Plan (SEEMP)"
+                ],
+                "MLC": ["MLC Compliance"],
+                "Polar Code": [],
+                "Flag_State_Specific": {
+                  "Liberia": ["Liberian Flag State Requirements Familiarization"]
+                },
+                "Class_Society_Specific": {
+                  "DNV": ["Container Lashing Equipment Certification Familiarisation"]
+                },
+                "Industry_Guidelines_Specific": {
+                  "ICHCA": ["Container Stowage & Securing Best Practices", "Dangerous Goods (DG) Handling in Ports"]
+                },
+                "Company": [
+                  "Lashing & Stowage Training (Company Specific)", "Cargo Planning Software Proficiency",
+                  "Container Damage Assessment & Reporting", "Company Accident Investigation Training"
+                ]
+              },
+              "chief_mate": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "GMDSS", "BRM",
+                  "Cargo Handling & Stowage (Container Ships)", "Ship Stability & Load Planning"
+                ],
+                "ISM": [
+                  "Container SMS Implementation", "Lashing & Securing Plan Execution",
+                  "Risk Assessment for Container Operations"
+                ],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": [
+                  "Cargo Securing Manual (CSM) Implementation", "Firefighting in Container Stacks",
+                  "Ventilation of Cargo Holds"
+                ],
+                "MARPOL": ["Garbage Control & Disposal", "Ballast Water Treatment System Operation"],
+                "MLC": ["MLC Familiarisation"],
+                "Polar Code": [],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {},
+                "Company": [
+                  "Lashing Inspectors Training", "Dangerous Goods (DG) Segregation & Stowage",
+                  "Reefer Container Monitoring", "Overstow Calculation & Planning"
+                ]
+              },
+              "deck_officer": {
+                "STCW": [
+                  "BST", "GMDSS", "BRM", "Navigational Watchkeeping"
+                ],
+                "ISM": ["Container SMS Awareness", "Cargo Damage Reporting"],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Cargo Securing & Lashing Procedures", "Firefighting (Container Specific)"],
+                "MARPOL": ["Garbage Management"],
+                "MLC": ["MLC Basic Awareness"],
+                "Polar Code": [],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {},
+                "Company": [
+                  "Lashing Procedures & Equipment Use", "Reefer Container Pre-Trip Inspection",
+                  "Bridge Watchkeeping (Container Vessel specificities)", "Pilot Card & Passage Planning"
+                ]
+              },
+              "engine_officer": {
+                "STCW": [
+                  "BST", "Advanced Firefighting", "ERM", "Medical First Aid"
+                ],
+                "ISM": ["Container Vessel Engine-room SMS Familiarisation", "Maintenance of Reefer Plants"],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Machinery Fire & Prevention", "Reefer Plant Firefighting"],
+                "MARPOL": ["Environmental Awareness (Engine Room)", "Fuel Consumption Monitoring"],
+                "MLC": ["MLC Basic Awareness"],
+                "Polar Code": [],
+                "Flag_State_Specific": {},
+                "Class_Society_Specific": {},
+                "Industry_Guidelines_Specific": {},
+                "Company": [
+                  "Reefer Plant Familiarisation & Maintenance", "Auxiliary Machinery for Container Operations",
+                  "Shore Power Connection Procedures", "Engine Room Logbook Management"
+                ]
+              },
+              "rating": {
+                "STCW": [
+                  "BST", "Security Awareness", "Ratings Forming Part of a Navigational Watch (RFPNW)",
+                  "Ratings Forming Part of an Engineering Watch (RFPEW)"
+                ],
+                "ISM": ["Container SMS Basic Familiarisation"],
+                "ISPS": ["Security Awareness"],
+                "SOLAS": ["Container Lashing & Unlashing Safety"],
+                "MARPOL": ["Garbage Segregation"],
+                "Company": [
+                  "Deck Watch & Lashing Assistance", "Reefer Container Monitoring (Basic)",
+                  "Hatch Cover Operations", "Container Stacking Safety"
+                ]
+              }
+            }
+          }
+        };
+
+        const vesselTypeSelect = document.getElementById('vesselTypeSelect');
+        const roleSelect = document.getElementById('roleSelect');
+        const trainingTableBody = document.getElementById('trainingTableBody');
+
+        // Populate Vessel Type dropdown
+        function populateVesselTypes() {
+            // Clear existing options, but keep the initial "Select a Vessel Type"
+            vesselTypeSelect.innerHTML = '<option value="">Select a Vessel Type</option>';
+            for (const type in data.vessel_types) {
+                const option = document.createElement('option');
+                option.value = type;
+                option.textContent = formatName(type);
+                vesselTypeSelect.appendChild(option);
+            }
+            // Set default vessel type
+            vesselTypeSelect.value = 'dry_bulk'; // Set default vessel type
+            populateRoles(); // Populate roles based on the default vessel type
+        }
+
+        // Populate Role dropdown based on selected Vessel Type
+        function populateRoles() {
+            const selectedVesselType = vesselTypeSelect.value;
+            roleSelect.innerHTML = '<option value="">Select a Role</option>'; // Clear existing options
+            roleSelect.disabled = true; // Disable until a vessel type is chosen
+
+            if (selectedVesselType && data.vessel_types[selectedVesselType]) {
+                const roles = data.vessel_types[selectedVesselType];
+                for (const role in roles) {
+                    const option = document.createElement('option');
+                    option.value = role;
+                    option.textContent = formatName(role);
+                    roleSelect.appendChild(option);
+                }
+                roleSelect.disabled = false; // Enable role dropdown
+                // Set default role if not already set, or if the vessel type changed
+                if (!roleSelect.value || !Object.keys(roles).includes(roleSelect.value)) {
+                    roleSelect.value = 'master'; // Set default role
+                }
+            }
+            renderTable(); // Re-render table when role options change (resets selected role implicitly)
+        }
+
+        // Render the training table based on selections
+        function renderTable() {
+            trainingTableBody.innerHTML = ''; // Clear existing rows
+
+            const selectedVesselType = vesselTypeSelect.value;
+            const selectedRole = roleSelect.value;
+
+            if (!selectedVesselType || !selectedRole) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="2" class="px-6 py-4 text-center text-sm text-gray-500">Please select a Vessel Type and Role to see training requirements.</td>`;
+                trainingTableBody.appendChild(row);
+                return;
+            }
+
+            const frameworks = data.vessel_types[selectedVesselType][selectedRole];
+
+            if (!frameworks) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="2" class="px-6 py-4 text-center text-sm text-gray-500">No training data found for the selected Role and Vessel Type.</td>`;
+                trainingTableBody.appendChild(row);
+                return;
+            }
+
+            let rowIndex = 0; // For alternating row colors
+
+            for (const frameworkName in frameworks) {
+                let trainings = frameworks[frameworkName];
+                let currentFrameworkDisplayName = formatName(frameworkName);
+
+                if (typeof trainings === 'object' && !Array.isArray(trainings) && trainings !== null) {
+                    // Handle nested Flag_State_Specific, Class_Society_Specific, Industry_Guidelines_Specific
+                    for (const subFrameworkName in trainings) {
+                        const subTrainings = trainings[subFrameworkName];
+                        currentFrameworkDisplayName = `${formatName(frameworkName)}: ${formatName(subFrameworkName)}`;
+                        appendRow(currentFrameworkDisplayName, subTrainings, rowIndex++);
+                    }
+                } else if (Array.isArray(trainings)) {
+                    // If it's a direct array of trainings
+                    appendRow(currentFrameworkDisplayName, trainings, rowIndex++);
+                }
+                // If it's an empty object and not an array, it means no specific trainings for this level, so we skip it.
+            }
+
+            // If no rows were appended (e.g., all training arrays were empty)
+            if (trainingTableBody.children.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="2" class="px-6 py-4 text-center text-sm text-gray-500">No specific training modules found for the selected combination.</td>`;
+                trainingTableBody.appendChild(row);
+            }
+        }
+
+        // Helper function to append a row to the table
+        function appendRow(framework, trainings, index) {
+            const row = document.createElement('tr');
+            row.classList.add('hover:bg-gray-50');
+
+            // Apply alternating row backgrounds for better readability
+            if (index % 2 === 0) {
+                row.classList.add('bg-white');
+            } else {
+                row.classList.add('bg-gray-50');
+            }
+
+            const trainingListHtml = trainings.length > 0
+                ? `<ul class="list-none p-0 space-y-1 text-gray-700">${trainings.map(t => `
+                    <li class="checkbox-container text-xs md:text-sm">
+                        <input type="checkbox" id="training-${framework.replace(/\s/g, '-')}-${t.replace(/[^a-zA-Z0-9]/g, '')}" name="training-module" value="${t}" class="rounded text-indigo-600 focus:ring-indigo-500 h-4 w-4">
+                        <label for="training-${framework.replace(/\s/g, '-')}-${t.replace(/[^a-zA-Z0-9]/g, '')}" class="ml-1">${t}</label>
+                    </li>
+                `).join('')}</ul>`
+                : '<span class="text-gray-400 text-xs md:text-sm">N/A</span>';
+
+            row.innerHTML = `
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                    ${framework}
+                </td>
+                <td class="px-6 py-4 training-modules-cell">
+                    ${trainingListHtml}
+                </td>
+            `;
+            trainingTableBody.appendChild(row);
+        }
+
+        // Helper function to format names (e.g., "dry_bulk" to "Dry Bulk")
+        function formatName(name) {
+            return name.replace(/_/g, ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+        }
+
+        // Event Listeners
+        vesselTypeSelect.addEventListener('change', populateRoles);
+        roleSelect.addEventListener('change', renderTable);
+
+        // Initial population and setting defaults
+        document.addEventListener('DOMContentLoaded', () => {
+            populateVesselTypes(); // Populates vessel types and sets default
+            // populateRoles() is called inside populateVesselTypes after setting default vessel type
+            // renderTable() is called inside populateRoles after setting default role
+        });
+    </script>
+</body>
+</html>

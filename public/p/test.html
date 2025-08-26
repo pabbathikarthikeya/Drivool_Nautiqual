@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Milesight-Inspired Navbar</title>
+    <style>
+        /* Root variables */
+        :root {
+            --font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --color-text: #333;
+            --color-text-secondary: #555;
+            --color-primary: #0066cc;
+            --color-mega: #fff;
+            --color-bg: #f7f7f7;
+            --color-border: #eee;
+            --color-highlight: #ff4444;
+            --box-shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --box-shadow-medium: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --font-size-base: 16px;
+            --font-size-small: 14px;
+            --font-size-xsmall: 10px;
+        }
+
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-family-base);
+        }
+
+        body {
+            padding-top: 80px;
+            margin: 0;
+            background-color: var(--color-bg);
+        }
+
+        li {
+            list-style: none;
+        }
+
+        /* Navbar styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--color-bg);
+            box-shadow: var(--box-shadow-light);
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            position: relative;
+        }
+
+        .logo {
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            position: relative;
+            margin: 0 15px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 500;
+            font-size: var(--font-size-base);
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--color-primary);
+        }
+
+        .dropdown-icon {
+            margin-left: 5px;
+            transition: transform 0.3s;
+            font-size: var(--font-size-xsmall);
+        }
+
+        .nav-item:hover .dropdown-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Enhanced Mega menu styles */
+        .mega-menu {
+            position: absolute;
+            /* top: 100%; */
+            height: 500px;
+            /* left: 50%; */
+            transform: translateX(-50%);
+            width: 100vw;
+            /* max-width: 1200px; */
+            background-color: var(--color-mega);
+            box-shadow: var(--box-shadow-medium);
+            padding: 20px;
+            display: flex;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-item:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mega-menu-left {
+            flex: 0 0 220px;
+            padding-right: 20px;
+            border-right: 1px solid var(--color-border);
+        }
+
+        .mega-menu-category {
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s ease, color 0.3s ease;
+            margin-bottom: 5px;
+        }
+
+        .mega-menu-category a {
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            display: block;
+            font-weight: 500;
+        }
+
+        .mega-menu-category:hover,
+        .mega-menu-category.active {
+            background: var(--color-primary);
+        }
+
+        .mega-menu-category:hover a,
+        .mega-menu-category.active a {
+            color: white;
+        }
+
+        .mega-menu-right {
+            flex: 1;
+            padding-left: 20px;
+        }
+
+        .mega-menu-columns {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            flex-wrap: wrap;
+        }
+
+        .mega-menu-columns.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .mega-menu-column {
+            flex: 1;
+            min-width: 200px;
+            margin-right: 20px;
+            margin-bottom: 20px;
+        }
+
+        .mega-menu-column:last-child {
+            margin-right: 0;
+        }
+
+        .mega-menu-column h4 {
+            color: var(--color-text);
+            margin-bottom: 15px;
+            font-size: var(--font-size-base);
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .mega-menu-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mega-menu-item {
+            margin-bottom: 10px;
+        }
+
+        .mega-menu-link {
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-small);
+            display: block;
+            transition: color 0.3s, padding-left 0.3s;
+        }
+
+        .mega-menu-link:hover {
+            color: var(--color-primary);
+            padding-left: 5px;
+        }
+
+        /* Product grid styles */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .product-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .product-item img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .product-item img:hover {
+            transform: scale(1.05);
+        }
+
+        .product-name {
+            margin-top: 5px;
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+
+        .hot-tag {
+            background-color: var(--color-highlight);
+            color: white;
+            font-size: var(--font-size-xsmall);
+            padding: 2px 5px;
+            border-radius: 3px;
+            position: absolute;
+            top: 5px;
+            right: 5px;
+        }
+
+        /* Dropdown menu styles */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--color-bg);
+            width: 220px;
+            box-shadow: var(--box-shadow-medium);
+            border-radius: 4px;
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dropdown-item {
+            padding: 10px 20px;
+        }
+
+        .dropdown-link {
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-small);
+            display: block;
+            transition: color 0.3s, padding-left 0.3s;
+        }
+
+        .dropdown-link:hover {
+            color: var(--color-primary);
+            padding-left: 5px;
+        }
+
+        /* Mobile menu toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--color-text);
+        }
+
+        /* Mobile nav items */
+        .mobile-nav-links {
+            display: none;
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .navbar-container {
+                padding: 15px;
+            }
+
+            .mobile-nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--color-bg);
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                list-style: none;
+                max-height: calc(100vh - 70px);
+                overflow-y: auto;
+            }
+
+            .mobile-nav-links.active {
+                display: block;
+            }
+
+            .mobile-nav-item {
+                margin-bottom: 15px;
+            }
+
+            .mobile-nav-link {
+                text-decoration: none;
+                color: var(--color-text);
+                font-weight: 500;
+                font-size: var(--font-size-base);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 0;
+            }
+
+            .mobile-dropdown-menu {
+                list-style: none;
+                padding-left: 15px;
+                margin-top: 10px;
+                display: none;
+            }
+
+            .mobile-dropdown-menu.active {
+                display: block;
+            }
+
+            .mobile-dropdown-item {
+                margin-bottom: 10px;
+            }
+
+            .mobile-dropdown-link {
+                text-decoration: none;
+                color: var(--color-text-secondary);
+                font-size: var(--font-size-small);
+                display: block;
+                padding: 8px 0;
+            }
+
+            .mobile-mega-menu {
+                list-style: none;
+                padding-left: 15px;
+                margin-top: 10px;
+                display: none;
+            }
+
+            .mobile-mega-menu.active {
+                display: block;
+            }
+
+            .mobile-mega-column {
+                margin-bottom: 15px;
+            }
+
+            .mobile-mega-heading {
+                font-weight: 500;
+                color: var(--color-text);
+                margin-bottom: 10px;
+                font-size: 15px;
+            }
+
+            .mobile-mega-links {
+                list-style: none;
+                padding-left: 10px;
+            }
+
+            .mobile-mega-item {
+                margin-bottom: 8px;
+            }
+        }
+
+        /* Utility classes */
+        .flex {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#">
+                <img src="https://www.milesight.com/wp-content/uploads/2021/09/logo.svg" alt="Logo" class="logo">
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <!-- Nav items will be populated by JavaScript -->
+            </ul>
+
+            <ul class="mobile-nav-links" id="mobileNavLinks">
+                <!-- Mobile nav items will be populated by JavaScript -->
+            </ul>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <div style="padding: 20px; max-width: 1200px; margin: 0 auto;">
+        <h1>Website Content</h1>
+        <p>This is the main content of your website. The navbar is fixed at the top.</p>
+        <p>Scroll down to see it stays in place.</p>
+        <div style="height: 1000px;"></div>
+    </div>
+
+    <script>
+        // Enhanced JSON dataset for navbar content
+        const navbarData = {
+            "logo": {
+                "src": "https://www.milesight.com/wp-content/uploads/2021/09/logo.svg",
+                "alt": "Company Logo",
+                "href": "#"
+            },
+            "items": [
+                {
+                    "text": "Products",
+                    "href": "#",
+                    "type": "mega",
+                    "categories": [
+                        {
+                            "name": "IoT Devices",
+                            "columns": [
+                                {
+                                    "title": "IoT Sensors",
+                                    "items": [
+                                        { "text": "All Products", "href": "#" },
+                                        { "text": "IoT Gateways", "href": "#" },
+                                        { "text": "IoT Sensors", "href": "#" },
+                                        { "text": "Industrial IoT", "href": "#" }
+                                    ]
+                                },
+                                {
+                                    "title": "Kits & Bundles",
+                                    "items": [
+                                        { "text": "Starter Kits", "href": "#" },
+                                        { "text": "Professional Kits", "href": "#" },
+                                        { "text": "Enterprise Solutions", "href": "#" }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Video Surveillance",
+                            "columns": [
+                                {
+                                    "title": "Network Cameras",
+                                    "items": [
+                                        { "text": "Indoor Cameras", "href": "#" },
+                                        { "text": "Outdoor Cameras", "href": "#" },
+                                        { "text": "PTZ Cameras", "href": "#" }
+                                    ]
+                                },
+                                {
+                                    "title": "Featured Products",
+                                    "grid": [
+                                        {
+                                            "text": "4G Solar Camera",
+                                            "href": "#",
+                                            "image": "https://via.placeholder.com/120",
+                                            "hot": true
+                                        },
+                                        {
+                                            "text": "AI Security Camera",
+                                            "href": "#",
+                                            "image": "https://via.placeholder.com/120"
+                                        },
+                                        {
+                                            "text": "Wireless Camera",
+                                            "href": "#",
+                                            "image": "https://via.placeholder.com/120"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "name": "By Industry",
+                            "columns": [
+                                {
+                                    "title": "Smart Building",
+                                    "items": [
+                                        { "text": "Smart Lighting", "href": "#" },
+                                        { "text": "HVAC Control", "href": "#" },
+                                        { "text": "Access Control", "href": "#" }
+                                    ]
+                                },
+                                {
+                                    "title": "Smart City",
+                                    "items": [
+                                        { "text": "Traffic Monitoring", "href": "#" },
+                                        { "text": "Public Safety", "href": "#" },
+                                        { "text": "Environmental Sensing", "href": "#" }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "text": "Solutions",
+                    "href": "#",
+                    "type": "dropdown",
+                    "links": [
+                        { "text": "Smart Building", "href": "#" },
+                        { "text": "Smart City", "href": "#" },
+                        { "text": "Smart Retail", "href": "#" },
+                        { "text": "Smart Industry", "href": "#" },
+                        { "text": "Smart Agriculture", "href": "#" }
+                    ]
+                },
+                {
+                    "text": "Support",
+                    "href": "#",
+                    "type": "dropdown",
+                    "links": [
+                        { "text": "Documentation", "href": "#" },
+                        { "text": "Downloads", "href": "#" },
+                        { "text": "FAQ", "href": "#" },
+                        { "text": "Tutorials", "href": "#" },
+                        { "text": "Contact Support", "href": "#" }
+                    ]
+                },
+                {
+                    "text": "Resources",
+                    "href": "#",
+                    "type": "dropdown",
+                    "links": [
+                        { "text": "Blog", "href": "#" },
+                        { "text": "Case Studies", "href": "#" },
+                        { "text": "Whitepapers", "href": "#" },
+                        { "text": "Videos", "href": "#" },
+                        { "text": "Events", "href": "#" }
+                    ]
+                },
+                {
+                    "text": "Company",
+                    "href": "#",
+                    "type": "dropdown",
+                    "links": [
+                        { "text": "About Us", "href": "#" },
+                        { "text": "News", "href": "#" },
+                        { "text": "Careers", "href": "#" },
+                        { "text": "Partners", "href": "#" },
+                        { "text": "Contact Us", "href": "#" }
+                    ]
+                }
+            ]
+        };
+
+        // Function to create desktop navbar
+        function createDesktopNavbar() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.innerHTML = '';
+
+            navbarData.items.forEach(item => {
+                const navItem = document.createElement('li');
+                navItem.className = 'nav-item';
+
+                const navLink = document.createElement('a');
+                navLink.className = 'nav-link';
+                navLink.href = item.href;
+                navLink.textContent = item.text;
+
+                if (item.type === 'dropdown' || item.type === 'mega') {
+                    const dropdownIcon = document.createElement('span');
+                    dropdownIcon.className = 'dropdown-icon';
+                    dropdownIcon.innerHTML = '▼';
+                    navLink.appendChild(dropdownIcon);
+
+                    if (item.type === 'dropdown') {
+                        const dropdownMenu = document.createElement('ul');
+                        dropdownMenu.className = 'dropdown-menu';
+
+                        item.links.forEach(link => {
+                            const dropdownItem = document.createElement('li');
+                            dropdownItem.className = 'dropdown-item';
+
+                            const dropdownLink = document.createElement('a');
+                            dropdownLink.className = 'dropdown-link';
+                            dropdownLink.href = link.href;
+                            dropdownLink.textContent = link.text;
+
+                            dropdownItem.appendChild(dropdownLink);
+                            dropdownMenu.appendChild(dropdownItem);
+                        });
+
+                        navItem.appendChild(navLink);
+                        navItem.appendChild(dropdownMenu);
+                    } else if (item.type === 'mega') {
+                        const megaMenu = document.createElement('div');
+                        megaMenu.className = 'mega-menu';
+
+                        // Create left panel for categories
+                        const leftPanel = document.createElement('div');
+                        leftPanel.className = 'mega-menu-left';
+
+                        // Create right panel for content
+                        const rightPanel = document.createElement('div');
+                        rightPanel.className = 'mega-menu-right';
+
+                        // Build categories
+                        item.categories.forEach((category, index) => {
+                            // Create category item in left panel
+                            const categoryItem = document.createElement('div');
+                            categoryItem.className = 'mega-menu-category';
+                            categoryItem.dataset.categoryIndex = index;
+
+                            const categoryLink = document.createElement('a');
+                            categoryLink.href = '#';
+                            categoryLink.textContent = category.name;
+
+                            categoryItem.appendChild(categoryLink);
+                            leftPanel.appendChild(categoryItem);
+
+                            // Create content for right panel
+                            const columnsGroup = document.createElement('div');
+                            columnsGroup.className = 'mega-menu-columns';
+                            columnsGroup.dataset.categoryIndex = index;
+
+                            category.columns.forEach(column => {
+                                const columnDiv = document.createElement('div');
+                                columnDiv.className = 'mega-menu-column';
+
+                                const columnTitle = document.createElement('h4');
+                                columnTitle.textContent = column.title;
+                                columnDiv.appendChild(columnTitle);
+
+                                if (column.items) {
+                                    const linksList = document.createElement('ul');
+                                    linksList.className = 'mega-menu-links';
+
+                                    column.items.forEach(link => {
+                                        const listItem = document.createElement('li');
+                                        listItem.className = 'mega-menu-item';
+
+                                        const linkElement = document.createElement('a');
+                                        linkElement.className = 'mega-menu-link';
+                                        linkElement.href = link.href;
+                                        linkElement.textContent = link.text;
+
+                                        listItem.appendChild(linkElement);
+                                        linksList.appendChild(listItem);
+                                    });
+
+                                    columnDiv.appendChild(linksList);
+                                }
+
+                                if (column.grid) {
+                                    const productGrid = document.createElement('div');
+                                    productGrid.className = 'product-grid';
+
+                                    column.grid.forEach(product => {
+                                        const productItem = document.createElement('div');
+                                        productItem.className = 'product-item';
+
+                                        const productLink = document.createElement('a');
+                                        productLink.href = product.href;
+
+                                        const productImage = document.createElement('img');
+                                        productImage.src = product.image;
+                                        productImage.alt = product.text;
+
+                                        if (product.hot) {
+                                            const hotTag = document.createElement('span');
+                                            hotTag.className = 'hot-tag';
+                                            hotTag.textContent = 'HOT';
+                                            productItem.appendChild(hotTag);
+                                        }
+
+                                        const productName = document.createElement('div');
+                                        productName.className = 'product-name';
+                                        productName.textContent = product.text;
+
+                                        productLink.appendChild(productImage);
+                                        productItem.appendChild(productLink);
+                                        productItem.appendChild(productName);
+                                        productGrid.appendChild(productItem);
+                                    });
+
+                                    columnDiv.appendChild(productGrid);
+                                }
+
+                                columnsGroup.appendChild(columnDiv);
+                            });
+
+                            rightPanel.appendChild(columnsGroup);
+                        });
+
+                        // Set first category as active by default
+                        if (item.categories.length > 0) {
+                            leftPanel.querySelector('.mega-menu-category').classList.add('active');
+                            rightPanel.querySelector('.mega-menu-columns').classList.add('active');
+                        }
+
+                        // Add event listeners for category switching
+                        leftPanel.querySelectorAll('.mega-menu-category').forEach(category => {
+                            category.addEventListener('mouseenter', () => {
+                                // Update active state in left panel
+                                leftPanel.querySelectorAll('.mega-menu-category').forEach(c => {
+                                    c.classList.remove('active');
+                                });
+                                category.classList.add('active');
+
+                                // Show corresponding content in right panel
+                                const categoryIndex = category.dataset.categoryIndex;
+                                rightPanel.querySelectorAll('.mega-menu-columns').forEach(group => {
+                                    if (group.dataset.categoryIndex === categoryIndex) {
+                                        group.classList.add('active');
+                                    } else {
+                                        group.classList.remove('active');
+                                    }
+                                });
+                            });
+                        });
+
+                        megaMenu.appendChild(leftPanel);
+                        megaMenu.appendChild(rightPanel);
+                        navItem.appendChild(navLink);
+                        navItem.appendChild(megaMenu);
+                    }
+                } else {
+                    navItem.appendChild(navLink);
+                }
+
+                navLinks.appendChild(navItem);
+            });
+        }
+
+        // Function to create mobile navbar
+        function createMobileNavbar() {
+            const mobileNavLinks = document.getElementById('mobileNavLinks');
+            mobileNavLinks.innerHTML = '';
+
+            navbarData.items.forEach(item => {
+                const mobileNavItem = document.createElement('li');
+                mobileNavItem.className = 'mobile-nav-item';
+
+                const mobileNavLink = document.createElement('a');
+                mobileNavLink.className = 'mobile-nav-link';
+                mobileNavLink.href = item.href;
+                mobileNavLink.textContent = item.text;
+
+                if (item.type === 'dropdown' || item.type === 'mega') {
+                    const toggleIcon = document.createElement('span');
+                    toggleIcon.className = 'toggle-icon';
+                    toggleIcon.innerHTML = '+';
+                    mobileNavLink.appendChild(toggleIcon);
+
+                    mobileNavLink.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const menu = mobileNavItem.querySelector(item.type === 'dropdown' ? '.mobile-dropdown-menu' : '.mobile-mega-menu');
+                        const icon = mobileNavLink.querySelector('.toggle-icon');
+
+                        menu.classList.toggle('active');
+                        icon.textContent = menu.classList.contains('active') ? '−' : '+';
+                    });
+
+                    if (item.type === 'dropdown') {
+                        const mobileDropdownMenu = document.createElement('ul');
+                        mobileDropdownMenu.className = 'mobile-dropdown-menu';
+
+                        item.links.forEach(link => {
+                            const mobileDropdownItem = document.createElement('li');
+                            mobileDropdownItem.className = 'mobile-dropdown-item';
+
+                            const mobileDropdownLink = document.createElement('a');
+                            mobileDropdownLink.className = 'mobile-dropdown-link';
+                            mobileDropdownLink.href = link.href;
+                            mobileDropdownLink.textContent = link.text;
+
+                            mobileDropdownItem.appendChild(mobileDropdownLink);
+                            mobileDropdownMenu.appendChild(mobileDropdownItem);
+                        });
+
+                        mobileNavItem.appendChild(mobileNavLink);
+                        mobileNavItem.appendChild(mobileDropdownMenu);
+                    } else if (item.type === 'mega') {
+                        const mobileMegaMenu = document.createElement('ul');
+                        mobileMegaMenu.className = 'mobile-mega-menu';
+
+                        item.categories.forEach(category => {
+                            const mobileMegaColumn = document.createElement('li');
+                            mobileMegaColumn.className = 'mobile-mega-column';
+
+                            const mobileMegaHeading = document.createElement('div');
+                            mobileMegaHeading.className = 'mobile-mega-heading';
+                            mobileMegaHeading.textContent = category.name;
+                            mobileMegaColumn.appendChild(mobileMegaHeading);
+
+                            const mobileMegaLinks = document.createElement('ul');
+                            mobileMegaLinks.className = 'mobile-mega-links';
+
+                            // Flatten all links for mobile view
+                            category.columns.forEach(column => {
+                                if (column.items) {
+                                    column.items.forEach(link => {
+                                        const mobileMegaItem = document.createElement('li');
+                                        mobileMegaItem.className = 'mobile-mega-item';
+
+                                        const mobileMegaLink = document.createElement('a');
+                                        mobileMegaLink.className = 'mobile-mega-link';
+                                        mobileMegaLink.href = link.href;
+                                        mobileMegaLink.textContent = link.text;
+
+                                        mobileMegaItem.appendChild(mobileMegaLink);
+                                        mobileMegaLinks.appendChild(mobileMegaItem);
+                                    });
+                                }
+                                if (column.grid) {
+                                    column.grid.forEach(product => {
+                                        const mobileMegaItem = document.createElement('li');
+                                        mobileMegaItem.className = 'mobile-mega-item';
+
+                                        const mobileMegaLink = document.createElement('a');
+                                        mobileMegaLink.className = 'mobile-mega-link';
+                                        mobileMegaLink.href = product.href;
+                                        mobileMegaLink.textContent = product.text + (product.hot ? ' (HOT)' : '');
+
+                                        mobileMegaItem.appendChild(mobileMegaLink);
+                                        mobileMegaLinks.appendChild(mobileMegaItem);
+                                    });
+                                }
+                            });
+
+                            mobileMegaColumn.appendChild(mobileMegaLinks);
+                            mobileMegaMenu.appendChild(mobileMegaColumn);
+                        });
+
+                        mobileNavItem.appendChild(mobileNavLink);
+                        mobileNavItem.appendChild(mobileMegaMenu);
+                    }
+                } else {
+                    mobileNavItem.appendChild(mobileNavLink);
+                }
+
+                mobileNavLinks.appendChild(mobileNavItem);
+            });
+        }
+
+        // Initialize navbar
+        document.addEventListener('DOMContentLoaded', () => {
+            createDesktopNavbar();
+            createMobileNavbar();
+
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileNavLinks = document.getElementById('mobileNavLinks');
+
+            mobileMenuToggle.addEventListener('click', () => {
+                mobileNavLinks.classList.toggle('active');
+                mobileMenuToggle.textContent = mobileNavLinks.classList.contains('active') ? '✕' : '☰';
+            });
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992) {
+                const mobileNavLinks = document.getElementById('mobileNavLinks');
+                mobileNavLinks.classList.remove('active');
+                document.getElementById('mobileMenuToggle').textContent = '☰';
+            }
+        });
+    </script>
+</body>
+
+</html>

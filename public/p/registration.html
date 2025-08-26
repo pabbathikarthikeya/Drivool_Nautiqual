@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Add Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <style>
+        /* Base Reset & Fonts */
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #6c6c6f;
+            background: linear-gradient(135deg, #fff, #acb6e5);
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #112e41;
+        }
+
+        a {
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        /* Utility Classes */
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container & Content */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.5s ease-in-out;
+            position: relative;
+        }
+
+        .content {
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* Form Elements */
+        input,
+        select,
+        button {
+            font-size: 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+            padding: 12px 20px;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes raiseBarrier {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(-80deg);
+            }
+        }
+
+        /* Progress Steps */
+        .step-progress {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-page {
+            display: none;
+        }
+
+        .active-step {
+            display: flex;
+            justify-content: center;
+        }
+
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ddd;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step-circle.active {
+            background: #007bff;
+            color: white;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                max-width: 90%;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content {
+                padding: 15px;
+                top: 0 !important;
+                /* Remove positioning offsets */
+            }
+
+            /* 
+            .section {
+                padding: 10px;
+                margin-bottom: 15px;
+            } */
+
+
+
+            h1 {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+
+            p {
+                font-size: 15px;
+                line-height: 1.4;
+            }
+        }
+
+
+        /* Boom Barrier Styles */
+        .ban-img {
+            position: relative;
+            overflow: visible;
+        }
+
+        .barrier-system {
+            position: absolute;
+            bottom: 35%;
+            left: -15px;
+            width: 105%;
+            z-index: 2;
+        }
+
+        .motor-housing {
+            position: absolute;
+            left: -100px;
+            bottom: -64px;
+            width: 138px;
+            height: 60px;
+            min-height: 8px;
+            background: #444;
+            border-radius: 4px 0 0 4px;
+            box-shadow: -8px 9px 18px 5px rgba(0, 0, 0, 0.3);
+
+            background-image: url(https://amposys.com/assets/img/icons/amposys.png);
+            background-size: contain;
+            background-repeat: no-repeat;
+
+            padding: 10px;
+            /* Adds space inside the div */
+            background-origin: content-box;
+            /* Ensures image respects padding */
+            background-position: center;
+            /* Keeps it centered */
+
+            transform: rotate(90deg);
+        }
+
+        .support-pole {
+            position: absolute;
+            right: -50px;
+            bottom: -100px;
+            width: 3%;
+            height: 120px !important;
+            /* max-height: 80px;
+          min-height: 40px; */
+            background: #666;
+            border-radius: 3px 3px 0 0;
+            box-shadow: -8px 9px 18px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .boom-arm {
+            position: absolute;
+            left: -39px;
+            bottom: 0;
+            z-index: -1;
+            width: 125%;
+            height: 0.8vw;
+            min-height: 6px;
+            background: repeating-linear-gradient(-45deg,
+                    #ff0000,
+                    #ff0000 10px,
+                    #ffffff 10px,
+                    #ffffff 20px);
+            transform-origin: left center;
+            /* animation: raiseBarrier 6s infinite ease-in-out; */
+            animation: raiseBarrier 3s ease-in-out forwards;
+            box-shadow: -8px 9px 18px 5px rgba(0, 0, 0, 0.3);
+            border-radius: 2px;
+        }
+
+        @keyframes raiseBarrier {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(-80deg);
+            }
+        }
+
+        /* @keyframes raiseBarrier {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(-80deg);
+            }
+        } */
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .barrier-system {
+                bottom: 30%;
+                left: -15px;
+                width: 105%;
+            }
+
+            .support-pole {
+                height: 10vw;
+                min-height: 35px;
+            }
+
+            .boom-arm {
+                height: 1.2vw;
+                min-height: 5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .barrier-system {
+                bottom: 25%;
+                left: -15px;
+                width: 100%;
+            }
+
+            .support-pole {
+                height: 12vw;
+                min-height: 30px;
+            }
+        }
+
+        .scanner-pole {
+            position: absolute;
+            left: -39px !important;
+            bottom: 0;
+            width: 15px;
+            height: 264px !important;
+            background: #555;
+            box-shadow: -8px 9px 18px 5px rgba(0, 0, 0, 0.3);
+            border-left: 2px solid #333;
+            border-right: 2px solid #333;
+            z-index: -2;
+        }
+
+        .rfid-scanner {
+            position: absolute;
+            left: -70px !important;
+            bottom: 202px !important;
+            width: 80px !important;
+            height: 80px !important;
+            background: #e1e1e1;
+            border: 2px solid #2222220a;
+            border-radius: 5px;
+            box-shadow: -8px 9px 18px 5px rgba(0, 0, 0, 0.3);
+            transform: perspective(314px) rotateX(-14deg) rotateY(10deg);
+            z-index: 3;
+        }
+
+        .rfid-scanner::after {
+
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #00ff00;
+            font-size: 12px;
+            font-family: monospace;
+        }
+
+        .camera-housing {
+            /* position: absolute;
+          left: 21px !important;
+          bottom: 160px;
+          width: 30px;
+          height: 30px;
+          background: #444;
+          border: 2px solid #222;
+          border-radius: 50%;
+          animation: cameraPan 6s infinite alternate;
+          z-index: 4; */
+            position: absolute;
+            left: -45px;
+            bottom: 160px;
+            width: 30px;
+            height: 30px;
+            background: #444;
+            border: 2px solid #222;
+            border-radius: 50%;
+            animation: cameraPan 6s infinite alternate;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .camera-lens {
+            /* position: absolute; */
+            /* top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 15px;
+          height: 15px;
+          background: radial-gradient(circle at 30% 30%, #00ff00 10%, #005500 90%);
+          border-radius: 50%;
+          animation: cameraPulse 2s infinite; */
+            position: relative;
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(circle at center, #00ff00 15%, #003300 90%);
+            border-radius: 50%;
+            box-shadow: 0 0 5px #00ff00, 0 0 10px rgba(0, 255, 0, 0.5);
+            animation: cameraPulse 2s infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .scan-beam {
+            position: absolute;
+            left: 30%;
+            bottom: 40%;
+            width: 29%;
+            height: 3px;
+            background: linear-gradient(90deg,
+                    rgba(0, 255, 0, 0) 0%,
+                    rgba(0, 255, 0, 0.8) 50%,
+                    rgba(0, 255, 0, 0) 100%);
+            animation: plateScan 2.5s infinite;
+            filter: blur(1px);
+        }
+
+        /* Enhanced Animations */
+        @keyframes cameraPan {
+            0% {
+                transform: rotate(-25deg);
+            }
+
+            50% {
+                transform: rotate(25deg);
+            }
+
+            100% {
+                transform: rotate(-25deg);
+            }
+        }
+
+        @keyframes cameraPulse {
+
+            0%,
+            100% {
+                opacity: 0.8;
+                filter: brightness(1);
+            }
+
+            50% {
+                opacity: 1;
+                filter: brightness(1.5);
+            }
+        }
+
+        @keyframes plateScan {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%);
+            }
+
+            30% {
+                opacity: 1;
+                transform: translateX(0%);
+            }
+
+            70% {
+                opacity: 1;
+                transform: translateX(100%);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(150%);
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .scanner-pole {
+                height: 100px;
+                left: 15%;
+            }
+
+            .rfid-scanner {
+                bottom: 100px;
+                left: 12%;
+                width: 60px;
+                height: 30px;
+            }
+
+            .camera-housing {
+                position: absolute;
+                /* left: 21px; */
+                bottom: 160px;
+                width: 30px;
+                height: 30px;
+                background: #444;
+                border: 2px solid #222;
+                border-radius: 50%;
+                animation: cameraPan 6s infinite alternate;
+                z-index: 4;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .camera-lens {
+                position: relative;
+                width: 18px;
+                height: 18px;
+                background: radial-gradient(circle at center, #00ff00 15%, #003300 90%);
+                border-radius: 50%;
+                box-shadow: 0 0 5px #00ff00, 0 0 10px rgba(0, 255, 0, 0.5);
+                animation: cameraPulse 2s infinite;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .camera-gloss {
+                position: absolute;
+                top: 3px;
+                left: 3px;
+                width: 8px;
+                height: 8px;
+                background: rgba(255, 255, 255, 0.3);
+                border-radius: 50%;
+            }
+
+
+            .scan-beam {
+                bottom: 35%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .scanner-pole {
+                height: 80px;
+                left: 10%;
+            }
+
+            .rfid-scanner {
+                bottom: 80px;
+                left: 5%;
+            }
+
+            .camera-housing {
+                bottom: 100px;
+
+            }
+        }
+
+        @keyframes cameraPan {
+            0% {
+                transform: rotate(-20deg);
+            }
+
+            50% {
+                transform: rotate(20deg);
+            }
+
+            100% {
+                transform: rotate(-20deg);
+            }
+        }
+
+        @keyframes cameraPulse {
+
+            0%,
+            100% {
+                opacity: 0.8;
+                filter: brightness(1);
+            }
+
+            50% {
+                opacity: 1;
+                filter: brightness(1.5);
+            }
+        }
+
+        /* Scanner LED blinking effect */
+        .scanner-led {
+            position: absolute;
+            bottom: 13px;
+            left: 33px;
+            width: 10px;
+            height: 3px;
+            background: red;
+            animation: ledBlink 1s infinite alternate;
+            box-shadow: 0 0 5px red;
+        }
+
+        @keyframes ledBlink {
+            0% {
+                background: red;
+                box-shadow: 0 0 10px red;
+            }
+
+            100% {
+                background: green;
+                box-shadow: 0 0 10px green;
+            }
+        }
+
+
+        /* Scanner UI */
+        .scanner {
+            border: 2px solid lime;
+            padding: 12px;
+            left: 50%;
+            width: 160px;
+            text-align: left;
+            font-size: 8px;
+            line-height: 1.5;
+            box-shadow: 0 0 10px lime;
+            background: rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+            top: -327px;
+            height: 122px;
+        }
+
+        /* Blinking Cursor Effect */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: lime;
+            animation: blink 0.6s infinite alternate;
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Seat Belt Warning */
+        .seatbelt {
+            color: red;
+            animation: warningBlink 1s infinite alternate;
+        }
+
+        @keyframes warningBlink {
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Scanning Bar Effect */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: lime;
+            animation: scanMove 2s linear infinite;
+        }
+
+        @keyframes scanMove {
+            0% {
+                top: 0;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        .car-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .car {
+            position: absolute;
+            top: 50%;
+            left: 45%;
+            transform: translate(-50%, -50%) scale(0.5);
+            opacity: 0;
+        }
+
+        @keyframes moveCar {
+            0% {
+                transform: translate(-10%, -50%) scale(0.3);
+                opacity: 0;
+                animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                /* ease-out-quad */
+            }
+
+            25% {
+                transform: translate(-40%, -35%) scale(0.6);
+                opacity: 0.6;
+                animation-timing-function: cubic-bezier(0.39, 0.58, 0.57, 1);
+                /* ease-in-out */
+            }
+
+            100% {
+                transform: translate(-50%, 50%) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        #step3 {
+            /* top: 130px !important; */
+            position: relative;
+        }
+
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #ffffff;
+            border-left: 5px solid #007bff;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Google sign-in button styling */
+        .next-btn,
+        .submit-btn,
+        .google-signin {
+            background: white;
+            color: #4285f4;
+            border: 2px solid #4285f4;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px auto;
+            transition: all 0.3s ease-in-out;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .next-btn:hover,
+        .submit-btn:hover,
+        .google-signin:hover {
+            background: #4285f4;
+            color: white;
+            box-shadow: 0 6px 12px rgba(66, 133, 244, 0.3);
+        }
+
+        .next-btn:active,
+        .submit-btn:active,
+        .google-signin:active {
+            background: #357abd;
+            color: white;
+            box-shadow: 0 2px 4px rgba(66, 133, 244, 0.3);
+            transform: scale(0.98);
+        }
+
+        .inline-fields {
+            display: flex;
+            gap: 20px;
+            /* Adjust spacing between fields */
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            /* Ensures label stays on top */
+            min-width: 100px;
+            /* Adjust width as needed */
+        }
+
+        label {
+            font-size: smaller;
+        }
+    </style>
+</head>
+
+<body>
+    <button class="" onclick="signOutUser()" style="
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" height="20px" width="20px"
+            version="1.1" id="Capa_1" viewBox="0 0 30.143 30.143" xml:space="preserve">
+            <g>
+                <path style="fill:#03030340;"
+                    d="M20.034,2.357v3.824c3.482,1.798,5.869,5.427,5.869,9.619c0,5.98-4.848,10.83-10.828,10.83   c-5.982,0-10.832-4.85-10.832-10.83c0-3.844,2.012-7.215,5.029-9.136V2.689C4.245,4.918,0.731,9.945,0.731,15.801   c0,7.921,6.42,14.342,14.34,14.342c7.924,0,14.342-6.421,14.342-14.342C29.412,9.624,25.501,4.379,20.034,2.357z" />
+                <path style="fill:#030104;"
+                    d="M14.795,17.652c1.576,0,1.736-0.931,1.736-2.076V2.08c0-1.148-0.16-2.08-1.736-2.08   c-1.57,0-1.732,0.932-1.732,2.08v13.496C13.062,16.722,13.225,17.652,14.795,17.652z" />
+            </g>
+        </svg>
+    </button>
+    <!-- Step 1: Landing Page with Google Sign-In -->
+    <div class="container step-page active-step" id="step1">
+        <div class="content">
+            <img id="logo"
+                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAhFBMVEVHcEz81Qb81Abu1BH8yQz8zAr81gXizRvo5RTs5xD42gn81wRsjsRsjsRsjsRsjsT8thX8thT8txbh4xn8txVsjsRsjsTW3h/W3h9sjsTW3h7X3iDX3h/8uBfX3iH8uhe7ijbchizchizchiymizymizylijylizzchy2mizz81gvchixOUvYzAAAALHRSTlMAyf8t0jSINtL/eJMt1zz/iv//joGOgIL/if///////zDN/4GA/////8iAdue/h4cAAAEpSURBVHgBjdAFDgIxFEXRO+047tLiDvvfH5/iMHaSxt63lAKe0hTxlfIoEChRvECE5FMFBVEcE6j8FTpJEkKJ845MXgUBWWLJU5BckyVKRATU+FdvNN2AmGz1VqvJO28H/3kLnrnudLv+X16HXoTT7XY6nYA3JG/w4ndlQrfP26DVGiIYjWNA0p+C5qSJ0FNjxxHtv4IHPTbWmB59WTCbddv8mlo7H49xE2bdBb9GxszHZvS4YaH5ZY21dowI+v02/4xcEGvyRaNRREXL1XqTHeCs1mLFr+1uf9gvgc365viYEabKCxCn/X6/2x0ASV8jtHIC2Ep6A9H6ATiruxAOLj78FKiHwBUc5J2A49rZAL5yfHeim7EElu8TSCX2UgTLk/Qvn9+wvgBXjd0b4rDwMccAAAAASUVORK5CYII="
+                alt="Logo" width="20">
+            <div class="step-progress">
+                <div class="step-circle active">1</div>
+                <div class="step-circle">2</div>
+                <div class="step-circle">3</div>
+            </div>
+            <h1>Welcome to Parking Registration</h1>
+            <p>Please sign in with Google to continue</p>
+            <button class="google-signin" onclick="signInWithGoogle()">
+                <img src="https://img.icons8.com/color/48/000000/google-logo.png" width="24" height="24" />
+                Sign in
+            </button>
+
+            <!-- Original barrier animation -->
+            <figure class="ban-img">
+                <!-- Boom Barrier Elements -->
+                <div class="barrier-system">
+                    <div class="motor-housing"></div>
+                    <div class="support-pole"></div>
+                    <div class="boom-arm"></div>
+                    <div class="scanner-pole"></div>
+                    <!-- <div class="car-container">
+                        <img class="car" alt="Car">
+                    </div> -->
+                    <div class="rfid-scanner">
+                        <div class="scanner-led"></div>
+                    </div>
+                    <div class="camera-housing">
+                        <div class="camera-lens">
+                            <div class="camera-gloss"></div>
+                        </div>
+                    </div>
+                    <div class="scan-beam"></div>
+                </div>
+            </figure>
+        </div>
+    </div>
+
+    <!-- Step 2: Vehicle Number Input -->
+    <div class="container step-page" id="step2">
+        <div class="content">
+            <div class="step-progress">
+                <div class="step-circle">1</div>
+                <div class="step-circle active">2</div>
+                <div class="step-circle">3</div>
+            </div>
+            <h2 id="welcome">Enter Vehicle Details</h2>
+            <div class="section">
+                <label>License Plate Number</label>
+                <input type="text" id="vehicleNumber" required>
+            </div>
+            <button class="next-btn" onclick="goToStep3()">Next</button>
+        </div>
+    </div>
+
+    <!-- Step 3: Original Registration Form -->
+    <div class="container step-page" id="step3">
+        <div class="content">
+            <div class="step-progress">
+                <div class="step-circle">1</div>
+                <div class="step-circle">2</div>
+                <div class="step-circle active">3</div>
+            </div>
+            <h2>Complete Registration</h2>
+            <form id="registrationForm">
+                <!-- Keep original form structure -->
+                <div class="section">
+                    <!-- <h3>User Information</h3> -->
+                    <!-- <label>Resident Name</label> -->
+                    <input type="hidden" id="userName" required>
+                    <label>Phone Number</label>
+                    <input type="tel" required>
+                    <!-- <label>Email ID</label> -->
+                    <input type="hidden" id="userEmail" required readonly>
+                </div>
+
+                <!-- <div class="section">
+                    <input type="hidden" id="userUID" name="userUID">
+                    <h3>Vehicle Information</h3> -->
+                <!-- <label>RFID Tag ID</label>
+                    <input id="rfidTagId" type="text" required>
+                    <label>Tag Type</label>
+                    <select required>
+                        <option value="Fastag">Fastag</option>
+                        <option value="Park +">Park +</option>
+                        <option value="Amposys">Amposys</option>
+                        <option value="Belakur">Belakur</option>
+                        <option value="Other">Other</option>
+                    </select> -->
+                <!-- <label>Vehicle Type</label>
+                    <select required>
+                        <option value="Car">Car</option>
+                        <option value="Bike">Bike</option>
+                        <option value="Asset">Asset</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <label>License Plate No#</label>
+                    <input type="text" id="licensePlate" required readonly>
+                </div> -->
+
+
+                <div class="section">
+                    <input type="hidden" id="userUID" name="userUID">
+                    <!-- <h3>Vehicle Information</h3> -->
+
+                    <div class="inline-fields">
+                        <div class="field">
+                            <label>Vehicle Type</label>
+                            <select required>
+                                <option value="Car">Car</option>
+                                <option value="Bike">Bike</option>
+                                <option value="Asset">Asset</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>License #</label>
+                            <input style="background-color: #cccccc;color: #848485;" type="text" id="licensePlate"
+                                required readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <!-- <h3>Allotment Details</h3> -->
+                    <div class="inline-fields">
+                        <div class="field">
+                            <label>Flat Number</label>
+                            <input id="flatNumber" type="text" required>
+
+                        </div>
+                        <div class="field">
+                            <label>Parking Slot</label>
+                            <input id="parkingSlot" type="text" required>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function getUrlParams(param) {
+            return new URLSearchParams(window.location.search).get(param);
+        }
+
+        let id = getUrlParams('id');
+        if (!id) {
+            alert("This is incomplete url.");
+        }
+        const firebaseConfig = {
+            apiKey: "AIzaSyC14u1-YfsNQqu_AjJg9HIlQG908_87L8E",
+            authDomain: "admintrek.firebaseapp.com",
+            projectId: "admintrek",
+            appId: "1:309257798195:web:bf69c93d9956ee96555946"
+        };
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        let userUID = null;
+        // Google Sign-In Handler
+        function signInWithGoogle() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            if (/Mobi|Android/i.test(navigator.userAgent)) {
+                firebase.auth().signInWithRedirect(provider); // Use redirect on mobile
+            } else {
+                firebase.auth().signInWithPopup(provider); // Use popup on desktop
+            }
+        }
+
+
+        function signInWithGoogle() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            firebase.auth().signInWithPopup(provider); // Redirects user to Google Sign-in
+        }
+
+        // Ensure Firebase is initialized before calling getRedirectResult()
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+                // User is signed in, no need to call getRedirectResult()
+                handleUserSignIn(user);
+            } else {
+                // Check redirect result only if no user is signed in
+                setTimeout(() => {
+                    firebase.auth().getRedirectResult().then((result) => {
+                        if (result.user) {
+                            handleUserSignIn(result.user);
+                        }
+                    }).catch((error) => {
+                        console.error("Sign-in error:", error);
+                    });
+                }, 4000);
+            }
+        });
+
+        function signOutUser() {
+            firebase.auth().signOut().then(() => {
+                // Sign-out successful.
+                console.log("User signed out.");
+                localStorage.removeItem('user'); // Remove user data from local storage
+                window.location.reload(); // Optionally refresh the page or redirect
+            }).catch((error) => {
+                // Handle errors
+                console.error("Sign-out error:", error);
+            });
+        }
+
+        function handleUserSignIn(user) {
+            document.getElementById('userEmail').value = user.email;
+            document.getElementById('userName').value = user.displayName;
+            document.getElementById('userUID').value = user.uid;
+            localStorage.setItem('user', JSON.stringify(user))
+
+            const img = document.createElement("img");
+            img.width = 1;
+            img.height = 1;
+            img.style.display = "none";
+            img.src = `https://onet-ia3j5g7vma-as.a.run.app/update-email-event?campaignId=Registration&eventType=open&email=${encodeURIComponent(user.email)}`;
+            document.body.appendChild(img);
+
+            showStep(2);
+        }
+        // Step Navigation
+        function showStep(stepNumber) {
+            var user = JSON.parse(localStorage.getItem('user'))
+            document.getElementById("welcome").textContent = "Welcome, " + (user.displayName || "Guest") + "!";
+
+            document.querySelectorAll('.step-page').forEach(page => {
+                page.classList.remove('active-step');
+            });
+            document.getElementById(`step${stepNumber}`).classList.add('active-step');
+        }
+
+        function goToStep3() {
+            const vehicleNumber = document.getElementById('vehicleNumber').value;
+            if (vehicleNumber) {
+                document.getElementById('licensePlate').value = vehicleNumber;
+                showStep(3);
+            }
+        }
+
+        document.getElementById("registrationForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const form = e.target, q = (s) => form.querySelector(s)?.value || "none";
+
+            const formData = {
+                [q("#licensePlate").replace(/[^a-zA-Z0-9\s]/g, '')]: {
+                    name: q("#userName"), contact_number: q('input[type="tel"]'), email_id: q("#userEmail"),
+                    vehicle_type: q("select:nth-of-type(1)"), vehicle_number: q("#licensePlate").replace(/[^a-zA-Z0-9\s]/g, ''),
+                    flat_number: q('#flatNumber'), parking_slot: q('#parkingSlot')
+                }
+            };
+
+
+            try {
+                const uid = userUID || q("#userUID"); // Use global variable or hidden input field
+                if (!uid) {
+                    alert("User is not authenticated.");
+                    return;
+                }
+
+
+                // const res = await fetch(`http://localhost:5001/admintrek/asia-southeast1/fetch?appType=rwa&tenant=${id}&page=vehicle&uid=dmsq1cYQQfSHbQpk9PoWgel0PY82&action=create`, {
+                const res = await fetch(`https://fetch-ia3j5g7vma-as.a.run.app/?appType=rwa&tenant=${id}&page=vehicle&uid=${uid}&action=create`, {
+                    method: "POST", dataType: "json", body: JSON.stringify(formData)
+                });
+                alert("Registration Successful!"), console.log(await res.json());
+            } catch (err) {
+                alert("Registration Failed."), console.error(err);
+            }
+            // this.reset();
+            showStep(1);
+        });
+
+
+
+        // Keep all original animations
+        // ... your existing animation scripts ...
+    </script>
+</body>
+
+</html>

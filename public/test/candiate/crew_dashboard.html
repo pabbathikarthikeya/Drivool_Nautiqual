@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crew Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 30px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    canvas {
+      max-width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>DASHBOARD</h1>
+  <div class="dashboard-grid" id="dashboardGrid">
+  </div>
+
+  <script>
+    // This object would typically be fetched from an API endpoint.
+    // It contains only the dynamic numerical data, labeled descriptively.
+    const dataFromEndpoint = {
+      "recruitmentFunnel": {
+        "datasets": [
+          { "new_applicants": [90, 30, 20, 10, 8, 5, 2, 1] },
+          { "existing_seafarers": [0, 20, 15, 8, 7, 4, 1, 1] }
+        ]
+      },
+      "rankDistribution": {
+        "datasets": [{ "approved_candidates": [30, 25, 20, 15, 10] }]
+      },
+      "crewDistribution": {
+        "datasets": [{ "funnel_distribution": [60, 45, 30, 20, 15] }]
+      },
+      "crewAnniversaries": {
+        "datasets": [
+          { "zero_to_five_years": [40, 30, 25, 15, 10] },
+          { "five_to_ten_years": [25, 20, 15, 10, 7] },
+          { "ten_plus_years": [15, 10, 10, 5, 3] }
+        ]
+      },
+      "crewDetails": {
+        "datasets": [
+          { "active": [100, 80, 60, 40, 30] },
+          { "on_leave": [20, 10, 10, 5, 5] },
+          { "terminated": [5, 8, 6, 4, 3] }
+        ]
+      },
+      "recruitmentCost": {
+        "datasets": [
+          { "cost_usd": [12000, 9500, 7000, 6000, 6500] }
+        ]
+      },
+      "requirementByRank": {
+        "datasets": [
+          { "required": [30, 25, 20, 18, 28, 24, 22, 15, 10, 12] },
+          { "shortlisted": [10, 15, 12, 10, 18, 16, 14, 8, 6, 5] },
+          { "approved": [5, 10, 8, 6, 12, 10, 9, 6, 4, 3] }
+        ]
+      },
+      "requirementByMonth": {
+        "datasets": [
+          { "captain": [3, 2, 4, 3, 5, 4, 3, 4, 3, 5, 4, 3] },
+          { "chief_officer": [2, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 2] },
+          { "second_officer": [2, 1, 2, 2, 2, 3, 2, 2, 2, 2, 1, 2] },
+          { "chief_engineer": [4, 3, 5, 4, 4, 5, 3, 4, 3, 5, 4, 4] },
+          { "second_engineer": [3, 3, 4, 3, 4, 3, 3, 3, 4, 4, 3, 3] }
+        ]
+      },
+      "requirementByVessel": {
+        "datasets": [
+          { "officers": [25, 30, 20, 15, 35] },
+          { "ratings": [20, 25, 15, 10, 30] }
+        ]
+      }
+    };
+
+    // This object contains the static structural and presentation details for each chart.
+    const chartStructure = {
+      "recruitmentFunnel": {
+        "title": "Recruitment Funnel",
+        "type": "bar",
+        "labels": ["Newly Reg", "Screening", "Available", "Shortlisted", "Test/Interview", "Approved", "Offered Sent", "Off. Accepted"],
+        "datasets": [
+          {
+            "label": "New Applicants",
+            "backgroundColor": "#004c97"
+          },
+          {
+            "label": "Existing Seafarers",
+            "backgroundColor": "#e30613"
+          }
+        ],
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": "top" }
+          },
+          "scales": {
+            "x": { "stacked": true },
+            "y": { "stacked": true }
+          }
+        }
+      },
+      "rankDistribution": {
+        "title": "Approved Candidates by Rank",
+        "type": "doughnut",
+        "labels": ["Captain", "Chief Engineer", "Officer", "ETO", "Others"],
+        "datasets": [{
+          "backgroundColor": ["#42a5f5", "#66bb6a", "#ffa726", "#ab47bc", "#ef5350"]
+        }],
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": "right" },
+            "tooltip": {
+              "callbacks": {
+                "label": function (ctx) {
+                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                  const val = ctx.raw;
+                  const pct = ((val / total) * 100).toFixed(1);
+                  return `${ctx.label}: ${val} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      },
+      "crewDistribution": {
+        "title": "Funnel Distribution by Sourcing Center",
+        "type": "doughnut",
+        "labels": ["India", "Philippines", "Russia", "Bangladesh", "Thailand"],
+        "datasets": [{
+          "backgroundColor": ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd"]
+        }],
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": "right" },
+            "tooltip": {
+              "callbacks": {
+                "label": function (ctx) {
+                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                  const val = ctx.raw;
+                  const pct = ((val / total) * 100).toFixed(1);
+                  return `${ctx.label}: ${val} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      },
+      "crewAnniversaries": {
+        "title": "Retention by Nationality",
+        "type": "bar",
+        "labels": ["India", "Philippines", "Russia", "Bangladesh", "Thailand"],
+        "datasets": [
+          {
+            "label": "0–5 Years",
+            "backgroundColor": "#b2df8a"
+          },
+          {
+            "label": "5–10 Years",
+            "backgroundColor": "#33a02c"
+          },
+          {
+            "label": "10+ Years",
+            "backgroundColor": "#1b5e20"
+          }
+        ],
+        "options": {
+          "responsive": true,
+          "plugins": { "legend": { "position": "top" } },
+          "scales": { "x": { "stacked": true }, "y": { "stacked": true } }
+        }
+      },
+      "crewDetails": {
+        "title": "Crew Status by Country",
+        "type": "bar",
+        "labels": ["India", "Philippines", "Russia", "Bangladesh", "Thailand"],
+        "datasets": [
+          {
+            "label": "Active",
+            "backgroundColor": "#42a5f5"
+          },
+          {
+            "label": "On Leave",
+            "backgroundColor": "#66bb6a"
+          },
+          {
+            "label": "Terminated",
+            "backgroundColor": "#ef5350"
+          }
+        ],
+        "options": {
+          "responsive": true,
+          "plugins": { "legend": { "position": "top" } },
+          "scales": { "x": { "stacked": true }, "y": { "stacked": true } }
+        }
+      },
+      "recruitmentCost": {
+        "title": "Recruitment Cost by Sourcing Center",
+        "type": "doughnut",
+        "labels": ["India", "Philippines", "Russia", "Bangladesh", "Thailand"],
+        "datasets": [
+          {
+            "label": "Recruitment Cost (USD)",
+            "backgroundColor": ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd"]
+          }
+        ],
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": "right" },
+            "tooltip": {
+              "callbacks": {
+                "label": function (context) {
+                  const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                  const value = context.parsed;
+                  const percentage = ((value / total) * 100).toFixed(1);
+                  return `${context.label}: $${value} (${percentage}%)`;
+                }
+              }
+            }
+          }
+        }
+      },
+      "requirementByRank": {
+        "title": "Crew Requirement by Rank",
+        "type": "bar",
+        "labels": ['Captain', 'Chief Officer', '2nd Officer', '3rd Officer', 'Chief Engineer', '2nd Engineer', '3rd Engineer', 'ETO', 'Wiper', 'Others'],
+        "datasets": [
+          {
+            "label": 'Required',
+            "backgroundColor": '#42a5f5'
+          },
+          {
+            "label": 'Shortlisted',
+            "backgroundColor": '#66bb6a'
+          },
+          {
+            "label": 'Approved',
+            "backgroundColor": '#ef5350'
+          }
+        ],
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": 'top' }
+          },
+          "scales": { "x": { "stacked": true }, "y": { "stacked": true } }
+        }
+      },
+      "requirementByMonth": {
+        "title": "Crew Requirement by Month",
+        "type": "bar",
+        "labels": ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        "datasets": [
+          {
+            "label": 'Captain',
+            "backgroundColor": '#1f77b4'
+          },
+          {
+            "label": 'Chief Officer',
+            "backgroundColor": '#ff7f0e'
+          },
+          {
+            "label": '2nd Officer',
+            "backgroundColor": '#2ca02c'
+          },
+          {
+            "label": 'Chief Engineer',
+            "backgroundColor": '#d62728'
+          },
+          {
+            "label": '2nd Engineer',
+            "backgroundColor": '#9467bd'
+          }
+        ],
+        "options": {
+          "responsive": true,
+          "plugins": { "legend": { "position": 'top' } },
+          "scales": { "x": { "stacked": true }, "y": { "stacked": true } }
+        }
+      },
+      "requirementByVessel": {
+        "title": "Crew Requirement by Vessel Type",
+        "type": "bar",
+        "labels": ['Bulk Carrier', 'Oil Tanker', 'LNG Carrier', 'Chemical Tanker', 'Container Ship'],
+        "datasets": [
+          {
+            "label": 'Officers',
+            "backgroundColor": '#1f77b4'
+          },
+          {
+            "label": 'Ratings',
+            "backgroundColor": '#ff7f0e'
+          }
+        ],
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": 'top' }
+          },
+          "scales": {
+            "x": {
+              "stacked": true
+            },
+            "y": {
+              "stacked": true
+            }
+          }
+        }
+      }
+    };
+
+
+    /**
+     * Creates a chart card element and appends it to the dashboard grid.
+     * @param {string} chartId - The ID for the canvas element.
+     * @param {string} chartTitle - The title to display on the card.
+     * @returns {HTMLCanvasElement} The created canvas element.
+     */
+    function createChartCard(chartId, chartTitle) {
+      const dashboardGrid = document.getElementById('dashboardGrid');
+
+      const card = document.createElement('div');
+      card.classList.add('card');
+
+      const h3 = document.createElement('h3');
+      h3.textContent = chartTitle;
+      card.appendChild(h3);
+
+      const canvas = document.createElement('canvas');
+      canvas.id = chartId;
+      card.appendChild(canvas);
+
+      dashboardGrid.appendChild(card);
+      return canvas;
+    }
+
+    /**
+     * Renders all charts based on the combined chart structure and data from endpoint.
+     */
+    function renderCharts() {
+      // Iterate through each chart definition in chartStructure
+      for (const key in chartStructure) {
+        // Ensure both the structure and corresponding data exist
+        if (chartStructure.hasOwnProperty(key) && dataFromEndpoint.hasOwnProperty(key)) {
+          const config = chartStructure[key]; // Get chart configuration (title, type, options, labels, static dataset props)
+          const rawData = dataFromEndpoint[key]; // Get dynamic data (numerical values)
+
+          // Map over the structural datasets to combine them with their corresponding data values.
+          // This ensures that the label and backgroundColor from chartStructure are applied,
+          // and the 'data' array comes from dataFromEndpoint.
+          const combinedDatasets = config.datasets.map((structuralDataset, index) => {
+            // Get the first (and only) key from the rawData.datasets[index] object.
+            // This key is the descriptive name (e.g., 'new_applicants').
+            const dataKey = Object.keys(rawData.datasets[index])[0];
+
+            return {
+              ...structuralDataset, // Spread to include 'label' and 'backgroundColor'
+              data: rawData.datasets[index][dataKey] // Assign the actual data array from the dynamically named key
+            };
+          });
+
+          // Create and render the Chart.js chart
+          new Chart(createChartCard(key + 'Chart', config.title), {
+            type: config.type,
+            data: {
+              labels: config.labels, // Use labels from the chart structure
+              datasets: combinedDatasets // Use the combined datasets with data and styling
+            },
+            options: config.options // Use options from the chart structure
+          });
+        }
+      }
+    }
+
+    // Call renderCharts when the DOM is fully loaded to ensure all elements are available
+    document.addEventListener('DOMContentLoaded', renderCharts);
+  </script>
+</body>
+
+</html>

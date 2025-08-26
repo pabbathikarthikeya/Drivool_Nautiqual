@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant Management</title>
+    <style>
+        .tenant-form-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 25px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .admin-entry {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .admin-fields {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+        }
+
+        .add-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .remove-admin {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .form-actions button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .form-actions button[type="submit"] {
+            background: #2196F3;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .form-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-fields {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tenant-form-container">
+        <h2 id="formTitle">Create New Tenant</h2>
+        <form id="tenantForm" class="tenant-form">
+            <div class="form-columns">
+                <div class="form-section">
+                    <h3>Meta Information</h3>
+                    <div class="form-group">
+                        <label>Account ID:</label>
+                        <input type="text" name="id" readonly required
+                            style="background-color: #e0e0e0; color: #666; border: 1px solid #ccc;">
+                    </div>
+                    <div class="form-group"><label>Account Name:</label><input type="text" name="account" required>
+                    </div>
+                    <div class="form-group"><label>Tenant Name:</label><input type="text" name="name" required></div>
+                    <div class="form-group"><label>Logo URL:</label><input type="text" name="logo"
+                            placeholder="./asset/icon/..."></div>
+                    <div class="form-group"><label>Tagline:</label><input type="text" name="tagline" placeholder="xxx">
+                    </div>
+                    <div class="form-group"><label>FBID (optional):</label><input type="text" name="fbid"></div>
+                    <div class="form-group"><label>GAPN (optional):</label><input type="text" name="gapn"></div>
+                </div>
+                <div class="form-section">
+
+                    <div class="customer-search">
+                        <label>Select Customer:</label>
+                        <input type="text" id="customerSearch" list="customerList" placeholder="Search customers...">
+                        <datalist id="customerList"></datalist>
+                    </div>
+                    <label>Tenant Type:</label>
+                    <select name="type" required>
+                        <option value="rwa">RWA</option>
+                        <option value="rwa">Builder</option>
+                        <option value="rwa">Offices</option>
+                        <option value="rwa">Commercial Parking</option>
+                    </select>
+                    <h3>Administrators</h3>
+                    <div id="adminEntries"></div>
+                    <button type="button" id="addAdmin" class="add-button">+ Add Admin</button>
+                </div>
+                <div class="form-actions"></div>
+                <div class="form-actions">
+                    <button type="submit">Create Tenant</button>
+                </div>
+        </form>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const action = params.get('action');
+        const appType = params.get('appType');
+        const currenttenant = params.get('tenant');
+        const url = params.get('url');
+        const uid = params.get('uid');
+        const page = params.get('page');
+        const id = params.get('id');
+
+        const customersData = JSON.parse(localStorage.getItem("manage-customers"));
+        document.getElementById('addAdmin').addEventListener('click', () => {
+            const adminEntries = document.getElementById('adminEntries');
+            const div = document.createElement('div');
+            div.className = 'admin-entry';
+            div.innerHTML = `
+                <div class="admin-fields">
+                    <input type="text" name="admins[]-user" placeholder="Username" required>
+                    <select name="admins[]-level" required>
+                        <option value="2">Super Admin</option>
+                        <option value="3">Admin</option>
+                        <option value="4">Site Admin</option>
+                        <option value="5">User</option>
+                    </select>
+                </div>
+                <button type="button" class="remove-admin">Remove</button>
+            `;
+            adminEntries.appendChild(div);
+        });
+
+        document.getElementById('adminEntries').addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove-admin')) {
+                e.target.closest('.admin-entry').remove();
+            }
+        });
+
+        document.getElementById('tenantForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            const data = {
+                admins: {},
+                meta: {},
+                type: formData.get('type')
+            };
+
+            // Populate meta dynamically
+            ["id", 'account', 'logo', 'name', 'tagline'].forEach(field => {
+                const value = formData.get(field);
+                if (value) data.meta[field] = value;
+            });
+
+            // Populate admins dynamically
+            formData.getAll('admins[]-user').forEach((user, i) => {
+                user = user.includes("gmail.com")
+                    ? user.replace("gmail.com", "").replace(/[^a-zA-Z0-9]/g, "")
+                    : user.replace(/[^a-zA-Z0-9]/g, "");
+                if (user) data.admins[user] = Number(formData.getAll('admins[]-level')[i]) || 1;
+            });
+            try {
+                fetch(`${url}?appType=${appType}&tenant=${data.meta.id}&page=${page}&uid=${uid}&action=${action}`,
+                    {
+                        method: "POST",
+                        dataType: "json",
+                        body: JSON.stringify(data),
+                    }
+                );
+                action === 'edit' ? alert("Tenant data updated successfully!") : alert("New Tenant successfully created!");
+
+                // e.target.reset(); // Reset the form
+            } catch (error) {
+                console.error("Error creating Tenant:", error);
+                alert("Failed to create Tenant. Please try again.");
+            }
+        });
+        async function populateForm() {
+
+            if (action === 'edit' && currenttenant && url) {
+                try {
+                    // Fetch the data
+                    const tenantsData = JSON.parse(localStorage.getItem("tenants"));
+                    // Find the tenant by ID (normalized to match object keys)
+                    const tenant = tenantsData[id];
+
+                    if (!tenant) {
+                        console.error('Tenant not found:', tenant);
+                        return;
+                    }
+
+                    // Populate Meta Info
+                    document.querySelector('[name="id"]').value = id || '';
+                    document.querySelector('[name="account"]').value = tenant.meta.account || '';
+                    document.querySelector('[name="name"]').value = tenant.meta.name || '';
+                    document.querySelector('[name="logo"]').value = tenant.meta.logo || '';
+                    document.querySelector('[name="tagline"]').value = tenant.meta.tagline || '';
+                    if (tenant.meta.fbid) document.querySelector('[name="fbid"]').value = tenant.meta.fbid;
+                    if (tenant.meta.gapn) document.querySelector('[name="gapn"]').value = tenant.meta.gapn;
+
+                    // Populate Tenant Type
+                    document.querySelector('[name="type"]').value = tenant.type || '';
+
+                    // Populate Admins
+                    const adminEntries = document.getElementById('adminEntries');
+                    adminEntries.innerHTML = ''; // Clear existing entries
+                    Object.entries(tenant.admins).forEach(([username, level]) => {
+                        const div = document.createElement('div');
+                        div.className = 'admin-entry';
+                        div.innerHTML = `
+                        <div class="admin-fields">
+                            <input type="text" name="admins[]-user" value="${username}" required>
+                            <select name="admins[]-level" required>
+                                <option value="1" ${level == 1 ? 'selected' : ''}>Super Admin</option>
+                                <option value="2" ${level == 2 ? 'selected' : ''}>Super Admin</option>
+                                <option value="3" ${level == 3 ? 'selected' : ''}>Admin</option>
+                                <option value="4" ${level == 4 ? 'selected' : ''}>Site Admin</option>
+                                <option value="5" ${level == 5 ? 'selected' : ''}>User</option>
+                            </select>
+                        </div>
+                        <button type="button" class="remove-admin">Remove</button>
+                    `;
+                        adminEntries.appendChild(div);
+                    });
+
+                    // Update Form Title
+                    document.getElementById('formTitle').innerText = `Edit Tenant: ${tenant.meta.name}`;
+
+                } catch (error) {
+                    console.error('Error fetching or parsing tenant data:', error);
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', populateForm);
+        // Populate customer datalist
+        document.addEventListener('DOMContentLoaded', () => {
+            const datalist = document.getElementById('customerList');
+            Object.values(customersData).forEach(customer => {
+                const option = document.createElement('option');
+                option.value = customer.customerName;
+                option.setAttribute('data-id', customer.id);
+                datalist.appendChild(option);
+            });
+        });
+
+        // Handle customer selection
+        document.getElementById('customerSearch').addEventListener('change', function () {
+            const customerName = this.value;
+            const customer = Object.values(customersData).find(c => c.customerName === customerName);
+
+            if (customer) {
+                document.querySelector('[name="account"]').value = customer.customerName;
+                const accountName = customer.customerName.toLowerCase()
+                    .split(" ")
+                    .slice(0, 2)
+                    .join("_");
+
+                document.querySelector('[name="id"]').value = accountName;
+                document.querySelector('[name="name"]').value = customer.customerName;
+            }
+        });
+    </script>
+</body>
+
+</html>

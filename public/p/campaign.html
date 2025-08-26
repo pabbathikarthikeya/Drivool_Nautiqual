@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Campaign Tool</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --background: #f8fafc;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem;
+            background: var(--background);
+            color: var(--text);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #subject {
+            width: calc(100% - .7rem);
+            padding: 5px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+
+        h1,
+        h2 {
+            margin: 0 0 1rem 0;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 2rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+
+        .file-input {
+            margin: 1rem 0;
+            padding: 1rem;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        textarea {
+            width: calc(100% - 2rem);
+            height: 300px;
+            padding: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-family: monospace;
+            resize: vertical;
+        }
+
+        #preview {
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+            min-height: 300px;
+            background: white;
+            overflow: auto;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background: var(--secondary);
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .variables {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        .data-table tr.selected {
+            background: #eff6ff;
+            border-left: 3px solid var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Email Campaign</h1>
+
+    <div class="file-input">
+        <h2>1. Upload Recipient CSV</h2>
+        <input type="file" id="csvFile" accept=".csv">
+        <div class="variables" id="csvVariables"></div>
+        <div id="csvDataContainer" style="display: none;">
+            <div class="table-container">
+                <table class="data-table" id="csvTable"></table>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section">
+
+            <h2>2. Compose Email Template</h2>
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" placeholder="Title Here" required="">
+            <textarea id="emailBody" placeholder="Enter HTML template with {{variables}}..."></textarea>
+        </div>
+        <div class="section">
+            <h2>3. Preview Email</h2>
+            <div id="preview"></div>
+        </div>
+    </div>
+
+    <button onclick="sendEmails()" id="sendButton">Send Campaign</button>
+    <div id="status" class="status"></div>
+
+    <script>
+        const appType = getUrlParameter("appType");
+        const tenant = getUrlParameter("tenant");
+        const page = getUrlParameter("page");
+        const uid = getUrlParameter("uid");
+        const cred = getUrlParameter("cred");
+        const id = getUrlParameter("id");
+
+
+        const joCred = {
+            "Amposys": `Amposys Innovation lab <info@Amposys.com>`,
+            "amposys": `Amposys Innovation lab <info@amposys.com>`,
+        }
+
+        // Helper function to get URL parameters
+        function getUrlParameter(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name);
+        }
+        let csvData = [];
+        let selectedRowIndex = 0;
+        const statusDiv = document.getElementById('status');
+        const sendButton = document.getElementById('sendButton');
+
+        // Function to parse CSV text and separate fields into variables
+        function parseCSV(text) {
+            const rows = text.split('\n').filter(row => row.trim());
+            if (rows.length < 1) return [];
+
+            const headers = parseCSVRow(rows.shift());
+            return rows.map(row => {
+                const values = parseCSVRow(row);
+                return headers.reduce((obj, header, index) => {
+                    obj[header] = values[index] || ''; // Store each header as a separate variable
+                    return obj;
+                }, {});
+            });
+        }
+
+        // Function to parse a single row of CSV
+        function parseCSVRow(row) {
+            const values = [];
+            let current = '';
+            let inQuotes = false;
+            let quoteChar = '';
+
+            for (let i = 0; i < row.length; i++) {
+                const char = row[i];
+
+                if (char === '"' || char === "'") {
+                    if (inQuotes && char === quoteChar) {
+                        inQuotes = false;
+                        quoteChar = '';
+                    } else if (!inQuotes) {
+                        inQuotes = true;
+                        quoteChar = char;
+                    } else {
+                        current += char;
+                    }
+                } else if (char === ',' && !inQuotes) {
+                    values.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            values.push(current.trim());
+
+            return values;
+        }
+
+        // Event listener for CSV file upload
+        document.getElementById('csvFile').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            statusDiv.style.display = 'none';
+            sendButton.disabled = true;
+            selectedRowIndex = 0;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    csvData = parseCSV(e.target.result);
+
+                    if (csvData.length === 0) {
+                        throw new Error('CSV file is empty or improperly formatted');
+                    }
+
+                    const headers = Object.keys(csvData[0]);
+
+                    renderCSVTable(headers);
+                    document.getElementById('csvDataContainer').style.display = 'block';
+                    document.getElementById('csvVariables').innerHTML = `
+                        Available variables: ${headers.map(h => `<code>{{${h}}}</code>`).join(' ')}
+                    `;
+
+                    updatePreview();
+                    sendButton.disabled = false;
+                } catch (error) {
+                    showError(`CSV Error: ${error.message}`);
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        // Event listener for input changes in the email body textarea
+        document.getElementById('emailBody').addEventListener('input', updatePreview);
+
+        // Function to render the CSV data table
+        function renderCSVTable(headers) {
+            const table = document.getElementById('csvTable');
+            table.innerHTML = '';
+
+            // Create header row
+            const thead = table.createTHead();
+            const headerRow = thead.insertRow();
+            headers.forEach(header => {
+                const th = document.createElement('th');
+                th.textContent = header;
+                headerRow.appendChild(th);
+            });
+
+            // Create body rows
+            const tbody = document.createElement('tbody');
+            table.appendChild(tbody);
+
+            csvData.forEach((row, index) => {
+                const tr = tbody.insertRow();
+                tr.dataset.index = index;
+                tr.addEventListener('click', function () {
+                    document.querySelectorAll('.data-table tr.selected').forEach(row => {
+                        row.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    selectedRowIndex = index;
+                    updatePreview();
+                });
+
+                headers.forEach(header => {
+                    const td = tr.insertCell();
+                    td.textContent = row[header];
+                });
+            });
+
+            tbody.querySelector('tr').classList.add('selected');
+        }
+
+        // Function to update email preview based on selected row's data
+        function updatePreview() {
+            if (!csvData.length) return;
+
+            try {
+                const template = document.getElementById('emailBody').value;
+                const selectedData = csvData[selectedRowIndex];
+                let previewHtml = template;
+
+                // Replace variables in the template with corresponding values from the selected row
+                Object.keys(selectedData).forEach(key => {
+                    const regex = new RegExp(`{{${key}}}`, 'g');
+                    previewHtml = previewHtml.replace(regex, selectedData[key]);
+                });
+
+                document.getElementById('preview').innerHTML = previewHtml;
+            } catch (error) {
+                showError('Error generating preview');
+            }
+        }
+
+        // Function to send emails
+        async function sendEmails() {
+            if (!csvData.length) return showError('Please upload a CSV file');
+            if (!document.getElementById('emailBody').value.trim()) return showError('Please enter email content');
+
+            sendButton.disabled = true;
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status';
+            statusDiv.textContent = 'Sending emails...';
+
+            try {
+                const promises = csvData.map(async (entry) => {
+                    let emailHtml = document.getElementById('emailBody').value;
+                    Object.keys(entry).forEach(key => {
+                        const regex = new RegExp(`{{${key}}}`, 'g');
+                        emailHtml = emailHtml.replace(regex, entry[key]);
+                    });
+
+                    // Replace with your actual API call
+                    await fetch(`https://onrequestsendemail-ia3j5g7vma-as.a.run.app?cred=${cred}`, {
+                        method: "POST",
+                        dataType: "json",
+                        body: JSON.stringify({
+                            to: entry.Email,
+                            sub: document.getElementById('subject').value,
+                            body: emailHtml,
+                            from: joCred[cred]
+                        })
+                    });
+                });
+
+                await Promise.all(promises);
+                showSuccess(`Successfully sent ${csvData.length} emails!`);
+            } catch (error) {
+                showError(`Error sending emails: ${error.message}`);
+            } finally {
+                sendButton.disabled = false;
+            }
+        }
+
+        // Helper function to show success message
+        function showSuccess(message) {
+            statusDiv.className = 'status success';
+            statusDiv.innerHTML = `✓ ${message}`;
+        }
+
+        // Helper function to show error message
+        function showError(message) {
+            statusDiv.className = 'status error';
+            statusDiv.innerHTML = `✗ ${message}`;
+            statusDiv.style.display = 'block';
+        }
+    </script>
+
+</body>
+
+</html>

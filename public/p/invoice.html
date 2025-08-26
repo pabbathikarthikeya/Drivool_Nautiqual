@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #fff;
+            color: #333;
+        }
+
+        .invoice-container {
+            width: 210mm;
+            margin: 0 auto;
+            background: #fff;
+            padding: 0px 40px;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            position: relative;
+            margin-bottom: 30px;
+            padding-top: 210px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin: 0;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        .header::before,
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 232px;
+            width: 230px;
+            height: 1px;
+            background: #000;
+        }
+
+        .header::before {
+            left: 5%;
+        }
+
+        .header::after {
+            right: 5%;
+        }
+
+        .company-info {
+            position: absolute;
+            top: 100px;
+            right: 40px;
+            text-align: left;
+            font-size: 1em;
+        }
+
+        .company-info table {
+            border-collapse: collapse;
+        }
+
+        .company-info td {
+            padding: 2px 8px;
+            border: none;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .details>div {
+            width: 48%;
+        }
+
+        .table-container {
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+
+            padding: 8px;
+            text-align: left;
+            font-size: 0.9em;
+        }
+
+        th {
+            background-color: #f8f8f8;
+            font-weight: bold;
+        }
+
+        .summary {
+            text-align: right;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+
+        .bank-details {
+            margin-top: 150px;
+            font-size: 0.9em;
+        }
+
+        .terms {
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+
+        .terms h2,
+        .bank-details h2 {
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .terms p {
+            margin: 5px 0;
+            line-height: 1.4;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .invoice-container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+
+        thead th {
+            font-size: 1em;
+            font-weight: bold;
+            text-align: left;
+            padding: 10px;
+
+            background-color: #949494b3;
+            color: #ffffff;
+        }
+
+        .search-bar {
+            margin: 10px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-bar input {
+            padding: 8px;
+            BORDER: 1px solid #00000045;
+            border-radius: 25px;
+            min-width: 200px;
+        }
+
+        .dropdown {
+
+            max-height: 100px;
+            overflow-y: auto;
+            display: none;
+            border-radius: 5px;
+            position: absolute;
+            background: #eee;
+            width: calc(100% - 20px);
+        }
+
+        .dropdown div:not(:last-child) {
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 5px;
+            border-bottom: 1px solid #0000001c;
+            color: #333;
+        }
+
+        .dropdown div:last-child {
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 5px;
+            color: #333;
+        }
+
+        .dropdown div:hover {
+            background: #f0f0f0;
+        }
+
+        .top-header {
+            z-index: 1;
+            position: sticky;
+            /* Make the header sticky */
+            top: 0;
+            /* Stick to the top of the viewport */
+            background-color: #333;
+            /* Set a background color */
+            color: #fff;
+            /* Set text color */
+            padding: 10px;
+            /* Add some padding */
+            text-align: center;
+            /* Center the text */
+        }
+
+        .left-pan {
+            position: relative;
+            top: 100px;
+            left: 50px;
+        }
+
+        .summary {
+            width: 100%;
+            max-width: 200px;
+            margin: 10px 0;
+            border-collapse: collapse;
+            float: right;
+        }
+
+        .summary td {
+            padding: 8px 12px;
+        }
+
+        .summary tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .summary tr:nth-child(3) {
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .action-btn {
+            background-color: #3f6ad8;
+            /* Base background color */
+            border: none;
+            display: inline-block;
+            box-sizing: border-box;
+            margin: 0.333em;
+            padding: 0.5em 1em;
+            border-radius: 25px;
+            /* Rounded corners */
+            cursor: pointer;
+            font-size: 0.88em;
+            line-height: 1.6em;
+            box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.21);
+            /* Subtle shadow */
+            color: white;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            /* Prevent text overflow */
+            user-select: none;
+            text-decoration: none;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+            /* Smooth transitions */
+        }
+
+        /* Hover State */
+        .action-btn:hover {
+            background-color: #345bb5;
+            /* Darker blue */
+            box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.3);
+            /* Slightly stronger shadow */
+            transform: translateY(-2px);
+            /* Subtle lift effect */
+        }
+
+        /* Active State */
+        .action-btn:active {
+            background-color: #2c4a99;
+            /* Even darker blue for action */
+            box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.2);
+            /* Reduced shadow */
+            transform: translateY(0);
+            /* Reset lift effect */
+        }
+    </style>
+</head>
+
+<body>
+    <div id="invoice-container" class="invoice-container"></div>
+
+    <script>
+        const appType = getUrlParameter("appType");
+        const tenant = getUrlParameter("tenant");
+        let page = getUrlParameter("page");
+        const uid = getUrlParameter("uid");
+        const action = getUrlParameter("action");
+        const id = getUrlParameter("id"); // Optional for some actions
+        const url = getUrlParameter("url");
+        function getUrlParameter(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name);
+        }
+
+
+        const header = JSON.parse(localStorage.getItem("InvoiceHeader"))
+        const customers = JSON.parse(localStorage.getItem("manage-customers"))
+        const products = Object.values(JSON.parse(localStorage.getItem("manage-offerings")))
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        function calculateItemTotal(item) {
+            const subtotal = item.qty * item.unitPrice;
+            const tax = subtotal * item.taxRate;
+            return subtotal + tax;
+        }
+
+        function formatCurrency(amount) {
+            return parseFloat(amount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        const generateInvoice = () => {
+
+            const template = `
+            <div class="top-header">
+              <div class="actions">
+                    <button class="action-btn" id="addCategoryBtn">Add Category</button>
+                    <button class="action-btn" id="addItemBtn">Add Item</button>
+                    <button class="action-btn" id="raiseInvoice">Raise Invoice</button>
+                     <div class="search-bar" style="display : none;">
+                        <input type="text" id="search" placeholder="Search Customer...">
+                    <div id="dropdown" class="dropdown"></div>
+                    </div>
+              </div>
+            </div>
+            <div class="left-pan"><img src="${header.logo_url}" width="70" class="logo" /></div>
+
+                <div class="company-info">
+                    <table>
+                         <tr>
+                            <td><strong>Order Id. </strong></td>
+                            <td></td>
+                        </tr>
+                         <tr>
+                           <td><strong>Invoice Id.</strong></td>
+                            <td></td>
+                        </tr>
+                         <tr>
+                           <td><strong>Invoice Date</strong></td>
+                            <td></td>
+                        </tr>
+                         <tr>
+                            <td colspan="2"></td>
+                        </tr>
+                          <tr>
+                            <td colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><strong>${header.company}</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>
+                                GSTIN:</strong>
+                                </td>
+                            <td>${header.GSTIN}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Address:
+                                </strong>
+                                </td>
+                            <td>${header.address.line1}</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>${header.address.line2}</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>${header.address.city}, ${header.address.state} - ${header.address.postal_code}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>
+                                Email: </strong>
+                                </td>
+                            <td>${header.email}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>
+                                Whatsapp:</strong>
+                                </td>
+                            <td>${header.whatsapp}</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="header">
+                    <h1>TAX INVOICE</h1>
+                </div>
+                   
+                              <table id="details" class="details" style="display: none; border-collapse: collapse; width: 100%; border:none;">
+            <tbody>
+                <tr>
+                    <td colspan="2" style="padding: 8px; font-size: 25px;"><strong>Bill To:</strong></td>
+                     <td style="width:50px;"></td>
+                     <td colspan="2" style="padding: 8px; font-size: 25px;"><strong>Deliver To:</strong></td>
+                <tr>
+                <tr>
+                    <td colspan="2" style=" padding: 8px; font-size: 20px;"><strong id="bill-name"></strong></td>
+                    <td></td>
+                    <td colspan="2" style=" padding: 8px; font-size: 20px;"><strong id="deliver-name"></strong></td>
+                    
+                <tr>
+                <tr>
+                    <td style=" padding: 8px;"><strong>Address</strong></td>
+                    <td style=" padding: 8px;" id="bill-address"></td>
+                    <td style="width:50px;"></td>
+                    <td style=" padding: 8px;"><strong>Address</strong></td>
+                    <td style=" padding: 8px;" id="deliver-address"></td>
+                </tr>
+                <tr>
+                    <td style=" padding: 8px;"><strong></strong></td>
+                    <td style=" padding: 8px;">
+                        <span id="bill-state"></span>, <span id="bill-city"></span>, <span id="bill-pincode"></span>
+                    </td>
+                   <td style="width:50px;"></td>
+                    <td style=" padding: 8px;"><strong></strong></td>
+                    <td style=" padding: 8px;">
+                        <span id="deliver-state"></span>, <span id="deliver-city"></span>, <span id="deliver-pincode"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style=" padding: 8px;"><strong>Email</strong></td>
+                    <td style=" padding: 8px;" id="primary-email"></td>
+                </tr>
+                <tr>
+                    <td style=" padding: 8px;"><strong>Phone</strong></td>
+                    <td style=" padding: 8px;" id="primary-phone"></td>
+                </tr>
+                <tr>
+                   
+                </tr>
+                <tr>
+                   
+                </tr>
+    </tbody>
+</table>
+
+    <table id="invoiceTable">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>HSN/SAC</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Tax Rate</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Rows will be dynamically added here -->
+        </tbody>
+        </table>
+                 </div>
+            
+                </div>
+
+      <table class="summary" >
+            <tr>
+                <td><strong>Sub Total:</strong></td>
+                <td style="text-align: right !important;">₹<span id="subtotal">0</span></td>
+            </tr>
+            <tr>
+                <td><strong>GST:</strong></td>
+                <td style="text-align: right !important;"><span id="gst">0</span></td>
+            </tr>
+            <tr style="font-size: 1.1em;">
+                <td><strong>Total:</strong></td>
+                <td style="text-align: right !important;">₹<span  id="total">0</span></td>
+            </tr>
+        </table>
+
+                <div class="bank-details">
+                    <h2>Bank Details for Electronic Fund Transfer:</h2>
+
+                  <table>
+                <tr>
+                    <td><strong>Account Name</strong></td>
+                    <td>${header.bank_details.account_name}</td>
+                </tr>
+                <tr>
+                    <td><strong>Bank Name</strong></td>
+                    <td>${header.bank_details.bank_name}</td>
+                </tr>
+                <tr>
+                    <td><strong>Bank A/C No</strong></td>
+                    <td>${header.bank_details.account_number}</td>
+                </tr>
+                <tr>
+                    <td><strong>IFSC Code</strong></td>
+                    <td>${header.bank_details.ifsc_code}</td>
+                </tr>
+                <tr>
+                    <td><strong>Branch Name</strong></td>
+                    <td>${header.bank_details.branch_name}</td>
+                </tr>
+                </table>
+                </div>
+
+                <div class="terms">
+                    <h2>Terms and Conditions:</h2>
+                    <ul id="terms-container"></ul>
+                </div>
+
+                <div class="footer">
+                    <p>Thank you for your business!</p>
+                </div>
+            `;
+
+            return template;
+        };
+
+        document.getElementById('invoice-container').innerHTML = generateInvoice();
+        document.getElementById('terms-container').innerHTML = header['terms_and_conditions']
+            .map(term => `<li>${term}</li>`)
+            .join('');
+        if (action === "create") {
+            document.querySelector(".search-bar").style.display = "flex";
+            const searchInput = document.getElementById("search");
+            const dropdown = document.getElementById("dropdown");
+
+            searchInput.addEventListener("input", (e) => {
+                const query = e.target.value.toLowerCase();
+                dropdown.innerHTML = "";
+                if (query) {
+                    const matches = Object.values(customers).filter((c) =>
+                        c.customerName.toLowerCase().includes(query)
+                    );
+                    if (matches.length) {
+                        dropdown.style.display = "block";
+                        matches.forEach((c) => {
+                            const option = document.createElement("div");
+                            option.textContent = `${c.id} - ${c.customerName}`;
+                            option.addEventListener("click", () => {
+                                searchInput.value = `${c.id} - ${c.customerName}`;
+                                dropdown.style.display = "none";
+                                getCustomerDetail(c.id)
+                            });
+                            dropdown.appendChild(option);
+                        });
+                    } else {
+                        dropdown.style.display = "none";
+                    }
+                } else {
+                    dropdown.style.display = "none";
+                }
+            });
+        }
+
+        const updateDetails = (data) => {
+            document.getElementById("bill-name").textContent = data.customerName;
+            document.getElementById("bill-address").textContent = data.billingDetails.address;
+            document.getElementById("bill-city").textContent = data.billingDetails.city;
+            document.getElementById("bill-state").textContent = data.billingDetails.state;
+            document.getElementById("bill-pincode").textContent = data.billingDetails.pincode;
+            document.getElementById("primary-email").textContent = data.primaryContact.email;
+            document.getElementById("primary-phone").textContent = data.primaryContact.phone;
+
+            document.getElementById("deliver-name").textContent = data.customerName;
+            document.getElementById("deliver-address").textContent = data.shippingDetails.address;
+            document.getElementById("deliver-city").textContent = data.shippingDetails.city;
+            document.getElementById("deliver-state").textContent = data.shippingDetails.state;
+            document.getElementById("deliver-pincode").textContent = data.shippingDetails.pincode;
+            document.getElementById("details").style.display = "flex"
+        };
+        var selectedCustomer;
+        async function getCustomerDetail(custId) {
+            selectedCustomer = custId
+            try {
+                const result = await (async (appType, tenant, page, uid) => {
+                    try {
+                        const response = await fetch(
+                            `${url}?appType=${appType}&tenant=${tenant}&page=${page}&uid=${uid}&id=${custId}`,
+                            { method: "GET" }
+                        );
+                        if (response.ok) {
+                            const data = await response.json();
+                            updateDetails(data);
+                            localStorage.setItem(page, JSON.stringify(data));
+                            return data;
+                        } else {
+                            const errorText = await response.text();
+                            console.error("Server error:", errorText);
+                            return null;
+                        }
+                    } catch (error) {
+                        console.error("Network error:", error);
+                        return null;
+                    }
+                })(appType, tenant, 'details-customer', uid); // Call the function immediately
+                // Handle the result
+                if (result) {
+                    return result
+                    console.log("Fetched data:", result);
+                } else {
+                    console.log("Failed to fetch data.");
+                }
+            } catch (error) {
+                console.error("Error during function execution:", error);
+            }
+        }
+
+        const taxRates = [0.05, 0.12, 0.18]; // 5%, 12%, 18%
+        let currentCategory = '';
+        const tbody = document.getElementById('invoiceTable').querySelector('tbody');
+
+        function createDropdown(options, defaultOption = "Select") {
+            return `
+        <select>
+          <option disabled selected>${defaultOption}</option>
+          ${options.map(option => {
+                if (typeof option === "object") {
+                    return `<option value='${JSON.stringify(option)}'>${option.title}</option>`;
+                } else {
+                    return `<option value="${option}">${(option * 100).toFixed(0)}%</option>`;
+                }
+            }).join('')}
+        </select>
+      `;
+        }
+
+        function formatCurrency(value) {
+            return value.toFixed(2);
+        }
+
+        function calculateItemTotal(qty, unitPrice, taxRate) {
+            return qty * unitPrice * (1 + taxRate);
+        }
+
+        document.getElementById('addCategoryBtn').addEventListener('click', () => {
+            const category = prompt("Enter category name:");
+            if (category) {
+                currentCategory = category;
+                const categoryRow = document.createElement('tr');
+                categoryRow.classList.add('category-row');
+                categoryRow.innerHTML = `<td style="font-weight: bold; text-align: left; background-color: #f2f2f2;" colspan="7">${category}</td>`;
+                tbody.appendChild(categoryRow);
+            }
+        });
+
+        document.getElementById('addItemBtn').addEventListener('click', () => {
+            if (!currentCategory) {
+                alert("Please add a category first.");
+                return;
+            }
+
+            const row = document.createElement('tr');
+
+            row.innerHTML = `
+        <td>${createDropdown(products, "Select Product")}</td>
+        <td><input style="max-width:75px;" type="text" disabled></td>
+        <td><input style="max-width:75px;" type="number" min="1" value="1"></td>
+        <td ><input style="max-width:75px;" type="number" min="0" value="0"></td>
+        <td>${createDropdown(taxRates)}</td>
+        <td><span class="total">0.00</span></td>
+        <td><button class="deleteBtn">Delete</button></td>
+      `;
+            tbody.appendChild(row);
+
+            const descriptionDropdown = row.querySelector('select:first-child');
+            descriptionDropdown.addEventListener('change', (e) => {
+                const selectedProduct = JSON.parse(e.target.value);
+                row.querySelector('input[type="text"]').value = selectedProduct.hsnSac;
+                const inputs = row.querySelectorAll('input[type="number"]');
+                const unitPriceInput = inputs[1];
+                unitPriceInput.value = selectedProduct.unitPrice;
+                updateRowTotal(row);  // Recalculate total when product is selected
+            });
+
+            row.querySelectorAll('input, select').forEach(input => {
+                input.addEventListener('input', () => updateRowTotal(row));
+            });
+
+            row.querySelector('.deleteBtn').addEventListener('click', () => {
+                row.remove();
+                const inputs = row.querySelectorAll('input[type="number"], select'); // Get all input and select elements
+                const qty = parseFloat(inputs[1].value) || 0;
+                const unitPrice = parseFloat(inputs[2].value) || 0;
+                const taxRate = parseFloat(inputs[3].value) || 0;
+                qtxunitPrice.push(-qty * unitPrice)
+                gst.push(-qty * unitPrice * taxRate)
+                updateSummary()
+            });
+        });
+
+        let qtxunitPrice = []
+        let gst = []
+        function updateRowTotal(row) {
+            const inputs = row.querySelectorAll('input[type="number"], select'); // Get all input and select elements
+            const qty = parseFloat(inputs[1].value) || 0;
+            const unitPrice = parseFloat(inputs[2].value) || 0;
+            const taxRate = parseFloat(inputs[3].value) || 0;
+
+            if (qty > 0 && unitPrice > 0 && taxRate > 0) {
+                qtxunitPrice.push(qty * unitPrice)
+                gst.push(qty * unitPrice * taxRate)
+
+                const total = calculateItemTotal(qty, unitPrice, taxRate);
+                row.querySelector('.total').textContent = `₹${formatCurrency(total)}`;
+            } else {
+                row.querySelector('.total').textContent = "₹0.00";
+            }
+
+
+            updateSummary();
+        }
+
+        var summary = {}
+        function updateSummary() {
+            const subtotal = qtxunitPrice.reduce((accumulator, currentValue) => accumulator + currentValue, 0)
+            const sumgst = gst.reduce((accumulator, currentValue) => accumulator + currentValue, 0)
+            summary['subTotal'] = subtotal
+            summary['tax'] = sumgst
+            summary['total'] = subtotal + sumgst
+
+            document.getElementById('subtotal').textContent = `${formatCurrency(subtotal)}`;
+            document.getElementById('gst').textContent = `${formatCurrency(sumgst)}`;
+            document.getElementById('total').textContent = `${formatCurrency(subtotal + sumgst)}`;
+
+        }
+
+
+        function generateTableJSON() {
+            const categories = [];
+            let currentCategory = null;
+
+            Array.from(tbody.children).forEach(row => {
+                if (row.classList.contains('category-row')) {
+                    const categoryName = row.textContent.trim();
+                    currentCategory = { category: categoryName, items: [] };
+                    categories.push(currentCategory);
+                } else {
+                    const cells = row.querySelectorAll('td');
+                    const descriptionDropdown = cells[0].querySelector('select');
+                    const description =
+                        descriptionDropdown.options[descriptionDropdown.selectedIndex]?.text || '';
+                    const hsnSac = cells[1].querySelector('input').value;
+                    const qty = parseFloat(cells[2].querySelector('input').value) || 0;
+                    const unitPrice = parseFloat(cells[3].querySelector('input').value) || 0;
+                    const taxRate = parseFloat(
+                        cells[4].querySelector('select').value
+                    ) || 0;
+                    const total = parseFloat(
+                        cells[5].querySelector('.total').textContent.replace('₹', '')
+                    ) || 0;
+
+                    if (currentCategory && description) {
+                        currentCategory.items.push({
+                            description,
+                            hsnSac,
+                            qty,
+                            unitPrice,
+                            taxRate,
+                            total
+                        });
+                    }
+                }
+            });
+            var invoiceJson = {}
+            invoiceJson['basket'] = categories
+            invoiceJson['summary'] = summary
+            invoiceJson['customer'] = JSON.parse(localStorage.getItem('details-customer'))
+            invoiceJson['custId'] = selectedCustomer
+
+            console.log(JSON.stringify({ categories }, null, 2));
+            (async function () {
+                try {
+                    page = 'details-invoice'
+                    const apiUrl = `${url}?appType=${appType}&tenant=${tenant}&page=${page}&uid=${uid}&action=${action}`;
+                    const response = await fetch(apiUrl, {
+                        method: "POST",
+                        dataType: "json",
+                        body: JSON.stringify(invoiceJson)
+                    });
+
+                    if (response.ok) {
+                        alert(action === 'edit' ? "Offering updated successfully!" : "New offering created successfully!");
+                        e.target.reset();
+                    } else {
+                        alert("Failed to save offering. Please try again.");
+                    }
+                } catch (error) {
+                    console.error("Error saving offering:", error);
+                    alert("An error occurred while saving the offering.");
+                }
+            })()
+        }
+
+        document.getElementById('raiseInvoice').addEventListener('click', generateTableJSON);
+
+    </script>
+</body>
+
+</html>

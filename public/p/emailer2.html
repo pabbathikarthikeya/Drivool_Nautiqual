@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchoolBusTrack Pro Email Marketing Suite</title>
+    <style>
+        :root {
+            --primary-blue: #2c3e50;
+            --accent-blue: #3498db;
+            --safety-red: #e74c3c;
+            --success-green: #27ae60;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui;
+            margin: 0;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Template Sidebar */
+        .template-sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .template-card {
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .template-card:hover {
+            transform: translateX(5px);
+            border-color: var(--accent-blue);
+        }
+
+        /* Editor Section */
+        .editor-container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .editor-toolbar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 10px 0;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 15px;
+        }
+
+        .editor-toolbar button {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .editor-toolbar button:hover {
+            background: #f8f9fa;
+        }
+
+        #emailEditor {
+            min-height: 500px;
+            border: 2px solid #eee;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        /* Preview Panel */
+        .preview-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .preview-content {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        /* Dynamic Fields */
+        .dynamic-fields {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .field-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: var(--accent-blue);
+            color: white;
+            border-radius: 4px;
+            margin: 2px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Template Sidebar -->
+        <div class="template-sidebar">
+            <h3>Email Templates</h3>
+            <div class="template-card" data-template="welcome">
+                <h4>🚌 Welcome Email</h4>
+                <p>New parent onboarding</p>
+            </div>
+            <div class="template-card" data-template="safety-update">
+                <h4>🛡️ Safety Update</h4>
+                <p>Important safety measures</p>
+            </div>
+            <div class="template-card" data-template="gps-launch">
+                <h4>📍 GPS Tracking Launch</h4>
+                <p>Announce new tracking features</p>
+            </div>
+            <div class="template-card" data-template="route-change">
+                <h4>🔄 Route Update</h4>
+                <p>Notify about bus route changes</p>
+            </div>
+        </div>
+
+        <!-- Main Editor -->
+        <div class="editor-container">
+            <h2>Compose Email</h2>
+
+            <div class="dynamic-fields">
+                <h4>Insert Dynamic Fields:</h4>
+                <span class="field-badge" onclick="insertField('parent_name')">{Parent Name}</span>
+                <span class="field-badge" onclick="insertField('student_name')">{Student Name}</span>
+                <span class="field-badge" onclick="insertField('bus_number')">{Bus Number}</span>
+                <span class="field-badge" onclick="insertField('stop_time')">{Stop Time}</span>
+            </div>
+
+            <div class="editor-toolbar">
+                <button onclick="formatText('bold')"><strong>B</strong></button>
+                <button onclick="formatText('italic')"><em>I</em></button>
+                <button onclick="formatText('underline')"><u>U</u></button>
+                <button onclick="insertBullets()">• List</button>
+                <button onclick="insertLink()">🔗 Link</button>
+            </div>
+
+            <div id="emailEditor" contenteditable="true"></div>
+
+            <div style="margin-top: 20px;">
+                <button style="background: var(--success-green); color: white;" onclick="sendEmail()">Send
+                    Email</button>
+                <button style="background: var(--accent-blue); color: white;" onclick="saveDraft()">Save Draft</button>
+            </div>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="preview-panel">
+            <h3>Live Preview</h3>
+            <div class="preview-content" id="livePreview">
+                <!-- Preview will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Detailed School Bus Email Templates
+        const emailTemplates = {
+            'welcome': `
+                <div style="max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif;">
+                    <header style="background: var(--primary-blue); padding: 30px; text-align: center;">
+                        <img src="bus-icon.png" alt="Bus" style="height: 60px;">
+                        <h1 style="color: white; margin: 15px 0;">Welcome to SafeTrack School Bus System</h1>
+                    </header>
+
+                    <main style="padding: 25px;">
+                        <p>Dear {Parent Name},</p>
+
+                        <p>We're excited to welcome you to our enhanced school transportation system! 
+                        Track your child's bus in real-time with these features:</p>
+
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                            <h3 style="color: var(--primary-blue);">Key Features:</h3>
+                            <ul>
+                                <li>Real-time GPS tracking of bus {Bus Number}</li>
+                                <li>Instant delay notifications</li>
+                                <li>Driver contact information</li>
+                                <li>Route history access</li>
+                            </ul>
+                        </div>
+
+                        <div style="text-align: center; margin: 30px 0;">
+                            <a href="#" style="background: var(--accent-blue); color: white; 
+                               padding: 12px 25px; text-decoration: none; border-radius: 5px;">
+                               Access Parent Portal
+                            </a>
+                        </div>
+
+                        <p>Need help? Contact our support team:<br>
+                        📞 (555) 123-4567<br>
+                        📧 support@safetrack.com</p>
+                    </main>
+                </div>
+            `,
+
+            'safety-update': `
+                <div style="max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif;">
+                    <header style="background: var(--safety-red); padding: 30px; text-align: center;">
+                        <h1 style="color: white;">IMPORTANT SAFETY UPDATE</h1>
+                    </header>
+
+                    <main style="padding: 25px;">
+                        <p>Dear Parents,</p>
+
+                        <div style="border-left: 4px solid var(--safety-red); padding-left: 20px;">
+                            <h3 style="color: var(--safety-red);">New Safety Protocols:</h3>
+                            <ul>
+                                <li>Enhanced driver training program</li>
+                                <li>Mandatory vehicle inspections</li>
+                                <li>Emergency response system</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: #fff3f3; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                            <h4>Action Required:</h4>
+                            <p>Please review the updated safety guidelines for bus {Bus Number} 
+                            in your parent portal.</p>
+                        </div>
+                    </main>
+                </div>
+            `,
+
+            'gps-launch': `
+                <div style="max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif;">
+                    <header style="background: var(--success-green); padding: 30px; text-align: center;">
+                        <h1 style="color: white;">NEW REAL-TIME TRACKING AVAILABLE!</h1>
+                    </header>
+
+                    <main style="padding: 25px;">
+                        <p>Dear {Parent Name},</p>
+
+                        <div style="text-align: center; margin: 20px 0;">
+                            <img src="gps-tracker.png" alt="GPS Tracker" style="max-width: 300px;">
+                        </div>
+
+                        <h3 style="color: var(--success-green);">Track Bus {Bus Number} in Real-Time:</h3>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0;">
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                                <h4>Live Features:</h4>
+                                <ul>
+                                    <li>Real-time location</li>
+                                    <li>Speed monitoring</li>
+                                    <li>Route deviations</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                                <h4>Parent Benefits:</h4>
+                                <ul>
+                                    <li>Estimated arrival times</li>
+                                    <li>Push notifications</li>
+                                    <li>Historical data</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; margin: 25px 0;">
+                            <a href="#" style="background: var(--success-green); color: white; 
+                               padding: 12px 25px; text-decoration: none; border-radius: 5px;">
+                               Start Tracking Now
+                            </a>
+                        </div>
+                    </main>
+                </div>
+            `
+        };
+
+        // Template Selection
+        document.querySelectorAll('.template-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const template = card.dataset.template;
+                document.getElementById('emailEditor').innerHTML = emailTemplates[template];
+                updatePreview();
+            });
+        });
+
+        // Rich Text Editing Functions
+        function formatText(command) {
+            document.execCommand(command, false, null);
+            updatePreview();
+        }
+
+        function insertBullets() {
+            document.execCommand('insertHTML', false, '<ul><li>List Item</li></ul>');
+            updatePreview();
+        }
+
+        function insertLink() {
+            const url = prompt('Enter URL:');
+            if (url) {
+                document.execCommand('createLink', false, url);
+                updatePreview();
+            }
+        }
+
+        // Dynamic Field Insertion
+        function insertField(field) {
+            const fieldTag = `{${field.replace('_', ' ').toUpperCase()}}`;
+            document.execCommand('insertHTML', false, fieldTag);
+            updatePreview();
+        }
+
+        // Real-time Preview
+        function updatePreview() {
+            const content = document.getElementById('emailEditor').innerHTML;
+            document.getElementById('livePreview').innerHTML = content;
+        }
+
+        // Save Draft Functionality
+        function saveDraft() {
+            const draft = document.getElementById('emailEditor').innerHTML;
+            localStorage.setItem('emailDraft', draft);
+            alert('Draft saved successfully!');
+        }
+
+        // Send Email Simulation
+        function sendEmail() {
+            const content = document.getElementById('emailEditor').innerHTML;
+            if (!content.trim()) {
+                alert('Please compose an email before sending!');
+                return;
+            }
+
+            // Simulate email sending
+            console.log('Email content:', content);
+            alert('Email sent successfully!');
+        }
+
+        // Initialize Editor
+        window.onload = () => {
+            const draft = localStorage.getItem('emailDraft');
+            if (draft) {
+                document.getElementById('emailEditor').innerHTML = draft;
+                updatePreview();
+            }
+        };
+
+        // Auto-update preview on input
+        document.getElementById('emailEditor').addEventListener('input', updatePreview);
+    </script>
+</body>
+
+</html>

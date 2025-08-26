@@ -1,0 +1,556 @@
+Tag_Id,Vehicle_Number,Name,Vehicle_Type,Contact_Number,Email_id,Registerd_on_app,Status,Tag_Expiry,Tag_Lost,Charge_Status,Tag_Lock_Feature,Category,Flat_Number,Tag_Type
+10329153,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329152,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329151,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329150,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329149,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329148,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329147,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329146,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329145,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329144,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329143,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329142,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329141,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329140,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329139,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329138,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329137,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329136,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329135,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329134,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329133,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329132,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329131,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329130,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329129,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329128,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329127,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329126,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329125,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329124,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329123,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329122,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329121,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329120,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329119,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329118,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329117,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329116,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329115,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329114,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329113,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329112,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329111,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329110,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329109,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329108,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329107,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329106,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329105,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10329104,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633462,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633461,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633460,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633459,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633458,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633457,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633456,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633455,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633454,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633453,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633452,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633451,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633450,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633449,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633448,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633447,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633446,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633445,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633444,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633443,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633442,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633441,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633440,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633439,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633438,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633437,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633436,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633435,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633434,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633433,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633432,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633431,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633430,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633429,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633428,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633427,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633426,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633425,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633424,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633423,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633422,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633421,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633420,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633419,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633418,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633417,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633416,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633415,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633414,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+11633413,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+9854440,KAXXXX8569,Harish KN,Motorcycle,7259560207,harishivu3@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360466,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360465,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360464,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360463,KAXXXX4292,Shiv  Veerashetty,Motorcycle,9902096915,shiv.veerashetty@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360462,BRXXXX9438,rishabh   sinha ,Motorcycle,9771352837,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360461,MHXXXX8087,  ,Motorcycle,9677273360,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360460,KAXXXX8490,DINOSH   Daniel ,Motorcycle,9986815873,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360459,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360458,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360457,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360456,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360455,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360454,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360453,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360452,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360451,KAXXXX4636,  ,Motorcycle,9845680543,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360450,KAXXXX1284,  ,Motorcycle,9886137416,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360449,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360448,HRXXXX1839,,Motorcycle,9993255699,anup.pandit1307@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360447,KAXXXX7841,  ,Motorcycle,9677273360,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360446,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360445,KAXXXX1101,Rajesh Kumar Kammara,Motorcycle,9901678181,Rajesh.december9@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360444,KAXXXX9962,  ,Motorcycle,9448976628,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360443,KAXXXX0113,  ,Motorcycle,9161658093,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360442,KAXXXX5584,Jitesh Prakash Sinha   ,Motorcycle,7022770033,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360441,KAXXXX6066,  ,Motorcycle,8559800051,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360440,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360439,KAXXX7225,Vishal,Motorcycle,9741128292,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360438,KAXXXX1347,Udaya Chander S  ,Motorcycle,9900152600,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360437,MHXXXX9772,  ,Motorcycle,9945417363,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360436,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360435,KAXXXX6916,  ,Motorcycle,9901099260,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360434,KAXXXX3662,  ,Motorcycle,8699519186,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360433,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360432,,,Motorcycle,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+10360431,KLXXXX6713,  ,Motorcycle,9447363142,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360430,KAXXXX2054,  ,Motorcycle,8861915915,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360429,KAXXXX5534,  ,Motorcycle,9741554855,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360428,KAXXXX5264,,Motorcycle,9900678415,jojiisac@yahoo.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360427,KAXXXX9211,Navin  Dalmia,Motorcycle,9986587711,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360426,KAXXXX6177,  ,Motorcycle,9845816610,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360425,KAXXXX0462,  ,Motorcycle,9740997514,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360424,KAXXXX4776,  ,Motorcycle,9746292527,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360423,KAXXXX8861,  ,Motorcycle,9002817999,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360422,KAXXXX9332,  ,Motorcycle,8970050422,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360421,KAXXXX8609,  ,Motorcycle,8970050422,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360420,KAXXXX6937,  ,Motorcycle,9905432979,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360419,KAXXXX3368,  ,Motorcycle,9845466876,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360418,KAXXXX2989,Debasish Pany,Motorcycle,9945782271,debasishp812003@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+10360417,KAXXX4017,  ,Motorcycle,9535844881,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412291,KAXXXX0338,  ,Car,9845042349,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412290,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412256,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412255,GJXXXX2842,None,Car,9429589802,None,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412254,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412253,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412252,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412251,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412250,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412249,KAXXXX1568,Soham Sengupta,Car,7260815355,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412248,MPXXXX8949,  ,Car,7890410402,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412247,KAXXXX1143,Ram Barolia,Car,8294419333,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412246,KAXXXX1404,TEJAS CHANDRAKANT PATIL,Car,7722042629,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412245,KAXXXX6463,ROHINI CHILUVURI  ,Car,7981070250,rohinichiluvuri@yahoo.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412244,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412243,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412242,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412241,KAXXXX0623,  ,Car,7899776555,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412240,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412239,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412238,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412237,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412236,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412235,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412234,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412233,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412232,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412231,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412230,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412229,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412228,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412227,KAXXXX7146,Nishanth  k,Car,8105473159,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412226,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412225,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412224,KAXXXX5315,ANJALI MURALIDHARAN,Car,9902677114,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412223,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412222,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412221,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412220,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412219,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412218,KAXXXX0832,KAPIL KULSHRESTHA  ,Car,7899829098,Kkapil24@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412217,KAXXXX2586,Amit  Godbole ,Car,9740520436,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412216,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412215,HRXXXX4263,,Car,9993255699,anup.pandit1307@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412214,KAXXXX0425,KAPIL KULSHRESTHA,Car,7899829098,Kkapil24@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412213,MHXXXX8980,  ,Car,9819322021,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412212,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+7412211,KAXXXX6106,Maharaja  Gokulavasan,Car,9738069814,maharaja.gokulavasan@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412210,KAXXXX2258,  ,Car,9886798343,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+7412209,KAXXXX5741,  ,Car,9845680543,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+2800179,KAXXXX4750,Babu P+,Car,9066329385,Babu.s@myparkppus.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749238,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749237,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749236,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749235,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749234,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749233,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749232,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749231,KAXXXX1580,  ,Car,9845953771,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749230,KAXXXX4578,  ,Car,9845953771,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749229,KAXXXX2051,Sagarika,Car,7708529120,None,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749228,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749227,KLXXXX6009,  ,Car,9447363142,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749226,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749225,22XXX581F,  ,Car,9677273360,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749224,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749223,KAXXXX5085,  ,Car,9123869221,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749222,KAXXXX9524,  ,Car,9849332942,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749221,KAXXXX1257,  ,Car,9620951906,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749220,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749219,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749218,KAXXXX4817,,Car,9873895544,siddharthgaurbsr@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749217,KAXXXX1749,  ,Car,7356870159,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749216,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749215,KAXXXX8758,  ,Car,9744552380,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749214,KAXXXX6342,  ,Car,9900092076,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749213,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749212,KAXXXX8445,  ,Car,9899189167,,TRUE,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749211,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749210,KLXXXX9564,  ,Car,7226892635,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749209,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749208,KAXXXX6051,  ,Car,9902504590,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749207,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749206,24XXX826D,  ,Car,9986002514,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749205,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749204,KAXXXX9367,Sanya  ,Car,9449812721,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749203,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749202,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749201,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749200,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749199,KAXXXX1889,Stella  V,Car,9986531502,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749198,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749197,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749196,KAXXXX4756,  ,Car,9886722547,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749195,KAXXXX0790, ,Car,9742932693,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749194,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749193,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+1749192,KAXXXX8946,SHIVENDRA MEHRA  ,Motorcycle,9873470960,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749191,,,Car,,,,FALSE,,TRUE,General,TRUE,resident,,RFID
+1749190,KLXXXX3313,  ,Car,9742932693,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+1749189,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+201282,,,Car,,,,FALSE,,TRUE,General,TRUE,resident,,RFID
+314595,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+207929,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283699,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283698,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283697,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283696,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283695,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283694,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283693,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283692,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283691,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283690,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283689,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283688,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283687,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283686,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283685,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283684,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283683,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283682,KAXXXX6794,Srinivas  Pasupula,Car,9844714936,srinivaspasupula@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283681,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283680,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+283679,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283678,KAXXXX9680, ,Car,7892256452,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283677,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+283676,KAXXXX6721, ,Car,9845800955,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283675,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283674,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283673,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283672,KAXXXX1690, ,Car,8618292076,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283671,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283670,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283669,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283668,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283667,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283666,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283665,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283664,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283663,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283662,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283661,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283660,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283659,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283658,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283657,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283656,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283655,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283654,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283653,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283652,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283651,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283650,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283649,TSXXXX0653, ,Car,9885908043,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283648,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283647,APXXXX4188, ,Car,9901374063,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283646,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283645,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+283644,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283643,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283642,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283641,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283640,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283639,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+283638,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283637,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283636,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283635,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283634,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283633,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283632,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283631,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283630,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283629,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283628,KAXXXX0440,Ankit Agarwal,Car,9535155884,meet2ankit@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283627,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283626,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+283625,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283624,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283623,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283622,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283621,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283620,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283619,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283618,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283617,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283616,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283615,KAXXXX6348, ,Car,9901700422,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283614,KAXXXX7406,SRINIVAS VENTRAPRAGADA,Car,9980277022,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283613,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283612,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283611,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283610,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283609,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283608,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283607,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283606,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283605,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283604,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283603,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283602,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283601,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283600,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283599,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283598,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283597,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283596,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283595,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283594,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283593,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283592,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283591,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283590,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283589,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283588,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283587,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283586,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283585,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283584,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283583,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283582,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283581,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283580,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283579,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283578,KAXXXX8854,Yogendra  Shrivastava,Car,9739593812,yogendra.shri@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283577,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283576,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283575,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283574,KAXXXX0627,Balaji Elumalai,Car,9611348359,balajisayshello@gmail.com,TRUE,FALSE,,FALSE,General,TRUE,resident,,RFID
+283573,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283572,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283571,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+283570,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283569,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283568,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283567,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283566,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+283565,,,Car,,,,FALSE,,TRUE,General,TRUE,resident,,RFID
+283564,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283563,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283562,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283561,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283560,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283559,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+283558,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283557,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283556,KAXXXX9862, ,Car,9986070453,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283555,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283554,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+283553,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283552,KAXXXX3368, ,Car,9980477874,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283551,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283550,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283549,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283548,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283547,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283546,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283545,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283544,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283543,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283542,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283541,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283540,,,Car,,,,FALSE,,TRUE,General,TRUE,resident,,RFID
+283539,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283538,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283537,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283536,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283535,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283534,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283533,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283532,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283531,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283530,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283529,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283528,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+283527,KAXXXX8274,  ,Car,9886798343,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283526,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283525,KAXXXX9543,  ,Car,9886798343,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283524,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283523,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283522,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283521,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283520,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283519,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283518,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283517,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283516,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283515,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+283514,WBXX1277,Prabhat  Pandey,Car,9748196103,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+283513,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283512,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283511,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283510,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283509,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+283508,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283507,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283506,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283505,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+283504,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283503,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283502,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283501,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+283500,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261325,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261324,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261323,KAXXXX8681, ,Car,9686899333,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+261322,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261321,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261320,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261319,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261318,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261317,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261316,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261315,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261314,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261313,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261312,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261311,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261310,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261309,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261308,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261307,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261306,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261305,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261304,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261303,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261302,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261301,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261300,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261299,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261298,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261297,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261296,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261295,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261294,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261293,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261292,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261291,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261290,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261289,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261288,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261287,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261286,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261285,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261284,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261283,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261282,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261281,KLXXX1065,Jithin Antony,Car,9986833452,jithinantony@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+261280,KAXXXX4604,Shiv  Veerashetty,Car,9902096915,shivasharanappa.veerashetty@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+261279,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261278,KAXXXX8632,Navin Dalmia,Car,9986587711,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+261277,KAXXXX2832,Amitesh  ,Car,9886878306,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+261276,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261275,KAXXXX7573, ,Car,9995738628,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+261274,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261273,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+261272,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261271,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+261270,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261269,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261268,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261267,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261266,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261265,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261264,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261263,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261262,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261261,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261260,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261259,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261258,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+261257,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261256,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261255,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+261254,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261253,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261252,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261251,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261250,KAXXXX7303,Pramodkumar  Pallati,Car,9886521524,pramodhtcp@gmail.com,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+261249,KAXXXX6499,SHIVENDRA MEHRA,Car,9873470960,,TRUE,TRUE,,FALSE,General,TRUE,resident,,RFID
+261248,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261247,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261246,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261245,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261244,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261243,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261242,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261241,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261240,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+261239,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261238,,,Car,,,,TRUE,,TRUE,General,TRUE,resident,,RFID
+261237,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261236,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261235,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261234,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261233,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261232,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261231,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261230,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261229,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261228,,,Car,,,,FALSE,,FALSE,General,TRUE,resident,,RFID
+261227,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID
+261226,,,Car,,,,TRUE,,FALSE,General,TRUE,resident,,RFID

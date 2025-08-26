@@ -1,0 +1,28 @@
+{
+    "prospect": {
+      "totalProspects": 80,
+      "deadLeads": 30,
+      "activeLeads": 50,
+      "contractsInProcess": 25,
+      "activeCustomers": 15
+    },
+    "order": {
+      "openOrders": 10,
+      "fulfilledUninvoiced": 7,
+      "invoiced": 15,
+      "tenants": 5
+    },
+    "tag": {
+      "totalTagsIssued": 500,
+      "tagsActive": 450,
+      "tagsPending": 50,
+      "tagsDeactivated": 5
+    },
+    "user": {
+      "totalUsers": 300,
+      "activeUsers": 120,
+      "newRegistrations": 10,
+      "blockedUsers": 3
+    }
+  }
+  

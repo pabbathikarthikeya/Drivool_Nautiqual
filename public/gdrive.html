@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Upload to Google Drive</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #4285F4;
+            text-align: center;
+        }
+
+        .upload-container {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #4285F4;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #3367D6;
+        }
+
+        #file-list {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: #4285F4;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Document Upload to Google Drive</h1>
+
+    <div class="upload-container">
+        <div class="form-group">
+            <label for="folder-id">Google Drive Folder ID:</label>
+            <input type="text" id="folder-id"
+                placeholder="Enter the Google Drive folder ID where files should be uploaded">
+        </div>
+
+        <div class="form-group">
+            <label for="file-description">File Description:</label>
+            <input type="text" id="file-description" placeholder="Enter a description for the files">
+        </div>
+
+        <div class="form-group">
+            <label for="file-input">Select Files:</label>
+            <input type="file" id="file-input" multiple accept=".pdf">
+        </div>
+
+        <button id="upload-btn">Upload Files</button>
+    </div>
+
+    <div id="file-list"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const fileInput = document.getElementById('file-input');
+            const uploadBtn = document.getElementById('upload-btn');
+            const folderIdInput = document.getElementById('folder-id');
+            const fileDescriptionInput = document.getElementById('file-description');
+            const fileList = document.getElementById('file-list');
+
+            uploadBtn.addEventListener('click', async function () {
+                const files = fileInput.files;
+                const folderId = folderIdInput.value.trim();
+                const description = fileDescriptionInput.value.trim();
+
+                if (!folderId) {
+                    alert('Please enter a Google Drive folder ID');
+                    return;
+                }
+
+                if (files.length === 0) {
+                    alert('Please select at least one file');
+                    return;
+                }
+
+                uploadBtn.disabled = true;
+                uploadBtn.textContent = 'Uploading...';
+                fileList.innerHTML = '';
+
+                try {
+                    const uploadPromises = Array.from(files).map(file => {
+                        return uploadFile(file, folderId, description);
+                    });
+
+                    await Promise.all(uploadPromises);
+
+                    const statusDiv = document.createElement('div');
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = 'All files uploaded successfully!';
+                    fileList.appendChild(statusDiv);
+                } catch (error) {
+                    const statusDiv = document.createElement('div');
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = 'Error uploading files: ' + error.message;
+                    fileList.appendChild(statusDiv);
+                } finally {
+                    uploadBtn.disabled = false;
+                    uploadBtn.textContent = 'Upload Files';
+                }
+            });
+
+            async function uploadFile(file, folderId, description) {
+                return new Promise((resolve, reject) => {
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+
+                    const fileInfo = document.createElement('div');
+                    fileInfo.textContent = file.name;
+
+                    const progressContainer = document.createElement('div');
+                    progressContainer.className = 'progress-bar';
+                    const progressBar = document.createElement('div');
+                    progressBar.className = 'progress';
+                    progressContainer.appendChild(progressBar);
+
+                    const statusText = document.createElement('div');
+                    statusText.textContent = 'Waiting...';
+
+                    fileItem.appendChild(fileInfo);
+                    fileItem.appendChild(statusText);
+                    fileItem.appendChild(progressContainer);
+                    fileList.appendChild(fileItem);
+
+                    const reader = new FileReader();
+
+                    reader.onload = async function (e) {
+                        const fileContent = e.target.result.split(',')[1]; // Get base64 part
+
+                        const fileData = {
+                            n: file.name,
+                            Descr: description,
+                            FolderRef: folderId,
+                            url: e.target.result
+                        };
+
+                        const requestData = {
+                            data: [fileData]
+                        };
+
+                        try {
+                            statusText.textContent = 'Uploading...';
+
+                            // Update progress (simulated since we can't track actual upload progress with this endpoint)
+                            let progress = 0;
+                            const progressInterval = setInterval(() => {
+                                progress += 5;
+                                if (progress > 90) clearInterval(progressInterval);
+                                progressBar.style.width = progress + '%';
+                            }, 200);
+
+                            const response = await fetch('http://localhost:5001/nautiqal/asia-southeast1/gDriveUpload', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify(requestData)
+                            });
+
+                            clearInterval(progressInterval);
+                            progressBar.style.width = '100%';
+
+                            if (!response.ok) {
+                                throw new Error('Upload failed');
+                            }
+
+                            const result = await response.json();
+
+                            if (result.files && result.files[0].error) {
+                                throw new Error(result.files[0].error);
+                            }
+
+                            statusText.textContent = 'Uploaded successfully!';
+                            statusText.style.color = 'green';
+                            resolve();
+                        } catch (error) {
+                            console.error('Full fetch error:', error);
+                            statusText.textContent = 'Error: ' + error.message;
+                            statusText.style.color = 'red';
+                            progressBar.style.backgroundColor = '#dc3545';
+                            reject(error);
+                        }
+                    };
+
+                    reader.onerror = function () {
+                        statusText.textContent = 'Error reading file';
+                        statusText.style.color = 'red';
+                        reject(new Error('File read error'));
+                    };
+
+                    reader.readAsDataURL(file);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Our Service</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff, #acb6e5);
+            margin: 0;
+            padding: 0;
+            /* text-align: center; */
+        }
+
+        .email-container {
+            background-color: #ffffff;
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #333;
+            font-size: 24px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #007BFF;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        .number-plate {
+            width: 350px;
+            height: 80px;
+            background-color: #f8f8f8;
+            border: 8px solid black;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+            font-family: 'Arial Black', sans-serif;
+            color: #222;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 15px rgba(0, 0, 0, 0.6);
+            position: relative;
+            letter-spacing: 4px;
+            background: linear-gradient(to bottom, #fff 0%, #ddd 100%);
+            margin: 20px auto;
+        }
+
+        .number-plate::before {
+            content: 'IND';
+            position: absolute;
+            left: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: blue;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: #007BFF;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <h2>Welcome, <span class="highlight">{{Name}}</span>!</h2>
+        <p>Thank you for registering your vehicle with {{tenant}} database. We’re excited to have you on board.</p>
+        <p>At our service, we strive to provide a seamless experience for vehicle owners by ensuring smooth parking
+            management and hassle-free access to our facilities.</p>
+
+        <table>
+            <tr>
+                <th>Registration Detail</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td>{{email}}</td>
+            </tr>
+            <tr>
+                <td>Contact Number</td>
+                <td>{{phone}}</td>
+            </tr>
+            <tr>
+                <td>Flat Number</td>
+                <td>{{flat}}</td>
+            </tr>
+            <tr>
+                <td>Parking Slot</td>
+                <td>{{parking}}</td>
+            </tr>
+            <tr>
+                <td>Vehicle Type</td>
+                <td>{{type}}</td>
+            </tr>
+        </table>
+
+        <div class="number-plate">{{plate}}</div>
+        <p>Your registration is now complete! Your RFID tag will be automatically mapped to your vehicle, ensuring
+            authentication each time you approach the entrance or exit. Don't forget to explore our application to learn
+            how you can authenticate your guests using their vehicle's license plate number. Enjoy our innovation.</p>
+
+        <p>Best Regards,</p>
+        <p><strong>The {{tenant}} Parking Management Team</strong></p>
+    </div>
+</body>
+
+</html>

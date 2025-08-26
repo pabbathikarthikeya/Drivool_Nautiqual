@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Crew Tenure Visualization</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <div class="container">
+        <h1>Crew Tenure Visualization</h1>
+
+        <div class="controls">
+            <div>
+                <label for="shipFilter">Filter by Ship:</label>
+                <select id="shipFilter">
+                    <option value="all">All Ships</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="rankFilter">Filter by Rank:</label>
+                <select id="rankFilter">
+                    <option value="all">All Ranks</option>
+                </select>
+            </div>
+
+            <button id="forecastBtn">Show Forecast Requirements</button>
+            <div class="controls">
+                <!-- Existing controls... -->
+                <button id="addCrewBtn">Add New Crew Member</button>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #38a169;"></div>
+                <span>Past Tenure (Onboard)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #9ae6b4;"></div>
+                <span>Future Tenure (Proposed)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #dd6b20;"></div>
+                <span>Leave</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #3182ce;"></div>
+                <span>Training</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #6b46c1;"></div>
+                <span>Ship Change</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #9f7aea;"></div>
+                <span>Promotion</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #edf2f7;"></div>
+                <span>Available for Assignment</span>
+            </div>
+        </div>
+
+        <div class="sync-scroll">
+            <div class="scroll-container" id="timelineContainer">
+                <div class="scroll-hint">← Scroll horizontally to view past and future periods →</div>
+                <div class="timeline" id="timeline"></div>
+                <div class="timeline-indicator" id="timelineIndicator"></div>
+                <div class="timeline-indicator-label" id="timelineIndicatorLabel"></div>
+            </div>
+
+            <div class="chart-scroll-container" id="chartContainer">
+                <div class="chart-content">
+                    <div class="fixed-columns">
+                        <div class="header-row">
+                            <div class="header-name">Crew Name</div>
+                            <div class="header-rank">Rank</div>
+                            <div class="header-ship">Current Ship</div>
+                        </div>
+                        <div id="fixedCrewInfo"></div>
+                    </div>
+                    <div class="scrollable-columns">
+                        <div class="header-row">
+                            <div class="header-tenure">Tenure Timeline</div>
+                            <div class="header-duration">Duration</div>
+                        </div>
+                        <div id="scrollableCrewInfo"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="forecastResults">
+            <h2>Forecasted Crew Requirements</h2>
+            <div id="forecastChart"></div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip" style="display: none;"></div>
+
+    <!-- Assignment Modal -->
+    <div id="assignmentModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="assignmentModalTitle">Manage Assignments for <span id="crewMemberName"></span></h2>
+
+            <div class="timeline-visual">
+                <div class="timeline-visual-inner" id="timelineVisual">
+                    <!-- Timeline periods will be added here -->
+                </div>
+            </div>
+
+            <div class="assignment-details">
+                <h3>Assignment Details</h3>
+                <form id="assignmentForm">
+                    <div class="assignment-form">
+                        <div class="form-group">
+                            <label for="assignmentShip">Ship</label>
+                            <select id="assignmentShip" required>
+                                <option value="">-- Select Ship --</option>
+                                ${ships.map(ship => `<option value="${ship.id}">${ship.name}</option>`).join('')}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assignmentRank">Rank</label>
+                            <input type="text" id="assignmentRank" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assignmentStart">Start Date</label>
+                            <input type="date" id="assignmentStart" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assignmentEnd">End Date</label>
+                            <input type="date" id="assignmentEnd" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="assignmentNotes">Notes</label>
+                            <textarea id="assignmentNotes" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="saveAssignment">Save Assignment</button>
+                            <button type="button" id="cancelAssignment">Cancel</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="existing-assignments">
+                <h3>Existing Assignments</h3>
+                <table id="assignmentsTable">
+                    <thead>
+                        <tr>
+                            <th>Ship</th>
+                            <th>Rank</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Assignments will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Crew Modal -->
+    <div id="crewModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add New Crew Member</h2>
+            <form id="crewForm">
+                <input type="hidden" id="crewId">
+
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nationality">Nationality:</label>
+                    <input type="text" id="nationality">
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth:</label>
+                    <input type="date" id="dob">
+                </div>
+
+                <div class="form-group">
+                    <label for="rank">Rank:</label>
+                    <input type="text" id="rank" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="license">License Number:</label>
+                    <input type="text" id="license">
+                </div>
+                <h3>Assignments</h3>
+                <div id="assignmentPeriods">
+                    <!-- Current and future assignments will be added here -->
+                </div>
+                <button type="button" id="addAssignmentPeriod">Add Assignment Period</button>
+
+                <h3>Onboard Periods</h3>
+                <div id="onboardPeriods">
+                    <!-- Periods will be added here -->
+                </div>
+                <button type="button" id="addOnboardPeriod">Add Onboard Period</button>
+
+                <h3>Training Periods</h3>
+                <div id="trainingPeriods">
+                    <!-- Training will be added here -->
+                </div>
+                <button type="button" id="addTrainingPeriod">Add Training Period</button>
+
+                <div class="form-actions">
+                    <button type="submit">Save</button>
+                    <button type="button" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./script.js"></script>
+
+</body>
+
+</html>

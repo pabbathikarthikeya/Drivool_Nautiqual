@@ -1,0 +1,9 @@
+stopId,stopName,routeId,routeName,location,sequenceNumber,arrivalTime,departureTime,isTerminal,amenities,accessible,zone
+STOP001,Main Street,ROUTE001,Downtown Express,"{lat: 40.712776, lng: -74.005974}",1,6:00 AM,6:05 AM,TRUE,"Seating, Shelter",TRUE,Downtown
+STOP002,Central Park,ROUTE001,Downtown Express,"{lat: 40.713776, lng: -74.006974}",2,6:15 AM,6:20 AM,FALSE,Shelter,TRUE,Uptown
+STOP003,City Center,ROUTE001,Downtown Express,"{lat: 40.714776, lng: -74.007974}",3,6:30 AM,,TRUE,"Wi-Fi, Restrooms",TRUE,City Zone
+STOP004,Suburb Station,ROUTE002,Suburban Link,"{lat: 40.715776, lng: -74.008974}",1,5:30 AM,5:35 AM,TRUE,Seating,TRUE,Suburb
+STOP005,Downtown Hub,ROUTE002,Suburban Link,"{lat: 40.716776, lng: -74.009974}",20,6:20 AM,,TRUE,Wi-Fi,TRUE,Downtown
+STOP006,City Square,ROUTE003,City Circular,"{lat: 40.717776, lng: -74.010974}",1,6:00 AM,6:10 AM,TRUE,"Shelter, Restrooms",TRUE,City Center
+STOP007,Broadway,ROUTE003,City Circular,"{lat: 40.718776, lng: -74.011974}",12,6:45 AM,6:50 AM,FALSE,Seating,TRUE,Uptown
+STOP008,City Square,ROUTE003,City Circular,"{lat: 40.717776, lng: -74.010974}",25,7:30 AM,,TRUE,"Shelter, Restrooms",TRUE,City Center

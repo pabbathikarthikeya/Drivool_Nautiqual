@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crew Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 30px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    canvas {
+      max-width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>DASHBOARD</h1>
+  <div class="dashboard-grid" id="dashboardGrid">
+  </div>
+
+  <script>
+    const chartData = {
+      "recruitmentFunnel": {
+        "title": "Recruitment Funnel",
+        "type": "bar",
+        "data": {
+          "labels": ["Newly Reg", "Screening", "Available", "Shortlisted", "Test/Interview", "Approved", "Offered Sent", "Off. Accepted"],
+          "datasets": [
+            {
+              "label": "New Applicants",
+              "data": [90, 30, 20, 10, 8, 5, 2, 1],
+              "backgroundColor": "#004c97"
+            },
+            {
+              "label": "Existing Seafarers",
+              "data": [0, 20, 15, 8, 7, 4, 1, 1],
+              "backgroundColor": "#e30613"
+            }
+          ]
+        },
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": "top" }
+          },
+          "scales": {
+            "x": { "stacked": true },
+            "y": { "stacked": true }
+          }
+        }
+      },
+      "rankDistribution": {
+        "title": "Approved Candidates by Rank",
+        "type": "doughnut",
+        "data": {
+          "labels": ["Captain", "Chief Engineer", "Officer", "ETO", "Others"],
+          "datasets": [{
+            "data": [30, 25, 20, 15, 10],
+            "backgroundColor": ["#42a5f5", "#66bb6a", "#ffa726", "#ab47bc", "#ef5350"]
+          }]
+        },
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": "right" },
+            "tooltip": {
+              "callbacks": {
+                "label": function (ctx) {
+                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                  const val = ctx.raw;
+                  const pct = ((val / total) * 100).toFixed(1);
+                  return `${ctx.label}: ${val} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      },
+      "crewDistribution": {
+        "title": "Funnel Distribution by Sourcing Center",
+        "type": "doughnut",
+        "data": {
+          "labels": ["India", "Philippines", "Russia", "Bangladesh", "Thailand"],
+          "datasets": [{
+            "data": [60, 45, 30, 20, 15],
+            "backgroundColor": ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd"]
+          }]
+        },
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": "right" },
+            "tooltip": {
+              "callbacks": {
+                "label": function (ctx) {
+                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                  const val = ctx.raw;
+                  const pct = ((val / total) * 100).toFixed(1);
+                  return `${ctx.label}: ${val} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      },
+      "crewAnniversaries": {
+        "title": "Retention by Nationality",
+        "type": "bar",
+        "data": {
+          "labels": ["India", "Philippines", "Russia", "Bangladesh", "Thailand"],
+          "datasets": [
+            {
+              "label": "0–5 Years",
+              "data": [40, 30, 25, 15, 10],
+              "backgroundColor": "#b2df8a"
+            },
+            {
+              "label": "5–10 Years",
+              "data": [25, 20, 15, 10, 7],
+              "backgroundColor": "#33a02c"
+            },
+            {
+              "label": "10+ Years",
+              "data": [15, 10, 10, 5, 3],
+              "backgroundColor": "#1b5e20"
+            }
+          ]
+        },
+        "options": {
+          "responsive": true,
+          "plugins": { "legend": { "position": "top" } },
+          "scales": { "x": { "stacked": true }, "y": { "stacked": true } }
+        }
+      },
+      "crewDetails": {
+        "title": "Crew Status by Country",
+        "type": "bar",
+        "data": {
+          "labels": ["India", "Philippines", "Russia", "Bangladesh", "Thailand"],
+          "datasets": [
+            {
+              "label": "Active",
+              "data": [100, 80, 60, 40, 30],
+              "backgroundColor": "#42a5f5"
+            },
+            {
+              "label": "On Leave",
+              "data": [20, 10, 10, 5, 5],
+              "backgroundColor": "#66bb6a"
+            },
+            {
+              "label": "Terminated",
+              "data": [5, 8, 6, 4, 3],
+              "backgroundColor": "#ef5350"
+            }
+          ]
+        },
+        "options": {
+          "responsive": true,
+          "plugins": { "legend": { "position": "top" } },
+          "scales": { "x": { "stacked": true }, "y": { "stacked": true } }
+        }
+      },
+      "recruitmentCost": {
+        "title": "Recruitment Cost by Sourcing Center",
+        "type": "doughnut",
+        "data": {
+          "labels": ["India", "Philippines", "Russia", "Bangladesh", "Thailand"],
+          "datasets": [
+            {
+              "label": "Recruitment Cost (USD)",
+              "data": [12000, 9500, 7000, 6000, 6500],
+              "backgroundColor": ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd"]
+            }
+          ]
+        },
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": "right" },
+            "tooltip": {
+              "callbacks": {
+                "label": function (context) {
+                  const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                  const value = context.parsed;
+                  const percentage = ((value / total) * 100).toFixed(1);
+                  return `${context.label}: $${value} (${percentage}%)`;
+                }
+              }
+            }
+          }
+        }
+      },
+      "requirementByRank": {
+        "title": "Crew Requirement by Rank",
+        "type": "bar",
+        "data": {
+          "labels": ['Captain', 'Chief Officer', '2nd Officer', '3rd Officer', 'Chief Engineer', '2nd Engineer', '3rd Engineer', 'ETO', 'Wiper', 'Others'],
+          "datasets": [
+            {
+              "label": 'Required',
+              "data": [30, 25, 20, 18, 28, 24, 22, 15, 10, 12],
+              "backgroundColor": '#42a5f5'
+            },
+            {
+              "label": 'Shortlisted',
+              "data": [10, 15, 12, 10, 18, 16, 14, 8, 6, 5],
+              "backgroundColor": '#66bb6a'
+            },
+            {
+              "label": 'Approved',
+              "data": [5, 10, 8, 6, 12, 10, 9, 6, 4, 3],
+              "backgroundColor": '#ef5350'
+            }
+          ]
+        },
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": 'top' }
+          },
+          "scales": { "x": { "stacked": true }, "y": { "stacked": true } }
+        }
+      },
+      "requirementByMonth": {
+        "title": "Crew Requirement by Month",
+        "type": "bar",
+        "data": {
+          "labels": ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          "datasets": [
+            {
+              "label": 'Captain',
+              "data": [3, 2, 4, 3, 5, 4, 3, 4, 3, 5, 4, 3],
+              "backgroundColor": '#1f77b4'
+            },
+            {
+              "label": 'Chief Officer',
+              "data": [2, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 2],
+              "backgroundColor": '#ff7f0e'
+            },
+            {
+              "label": '2nd Officer',
+              "data": [2, 1, 2, 2, 2, 3, 2, 2, 2, 2, 1, 2],
+              "backgroundColor": '#2ca02c'
+            },
+            {
+              "label": 'Chief Engineer',
+              "data": [4, 3, 5, 4, 4, 5, 3, 4, 3, 5, 4, 4],
+              "backgroundColor": '#d62728'
+            },
+            {
+              "label": '2nd Engineer',
+              "data": [3, 3, 4, 3, 4, 3, 3, 3, 4, 4, 3, 3],
+              "backgroundColor": '#9467bd'
+            }
+          ]
+        },
+        "options": {
+          "responsive": true,
+          "plugins": { "legend": { "position": 'top' } },
+          "scales": { "x": { "stacked": true }, "y": { "stacked": true } }
+        }
+      },
+      "requirementByVessel": {
+        "title": "Crew Requirement by Vessel Type",
+        "type": "bar",
+        "data": {
+          "labels": ['Bulk Carrier', 'Oil Tanker', 'LNG Carrier', 'Chemical Tanker', 'Container Ship'],
+          "datasets": [
+            {
+              "label": 'Officers',
+              "data": [25, 30, 20, 15, 35],
+              "backgroundColor": '#1f77b4'
+            },
+            {
+              "label": 'Ratings',
+              "data": [20, 25, 15, 10, 30],
+              "backgroundColor": '#ff7f0e'
+            }
+          ]
+        },
+        "options": {
+          "responsive": true,
+          "plugins": {
+            "legend": { "position": 'top' }
+          },
+          "scales": {
+            "x": {
+              "stacked": true
+            },
+            "y": {
+              "stacked": true
+            }
+          }
+        }
+      }
+    };
+
+    function createChartCard(chartId, chartTitle) {
+      const dashboardGrid = document.getElementById('dashboardGrid');
+
+      const card = document.createElement('div');
+      card.classList.add('card');
+
+      const h3 = document.createElement('h3');
+      h3.textContent = chartTitle;
+      card.appendChild(h3);
+
+      const canvas = document.createElement('canvas');
+      canvas.id = chartId;
+      card.appendChild(canvas);
+
+      dashboardGrid.appendChild(card);
+      return canvas;
+    }
+
+    // Function to render charts based on the provided data
+    function renderCharts() {
+      for (const key in chartData) {
+        if (chartData.hasOwnProperty(key)) {
+          const chartConfig = chartData[key];
+          const canvas = createChartCard(key + 'Chart', chartConfig.title);
+          new Chart(canvas, {
+            type: chartConfig.type,
+            data: chartConfig.data,
+            options: chartConfig.options
+          });
+        }
+      }
+    }
+
+    // Call renderCharts when the DOM is fully loaded
+    document.addEventListener('DOMContentLoaded', renderCharts);
+  </script>
+</body>
+
+</html>

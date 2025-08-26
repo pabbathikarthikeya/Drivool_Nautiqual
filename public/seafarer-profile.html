@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seaman's Record</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0056b3;
+            margin-bottom: 30px;
+            font-size: 2.6em;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #007bff;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        h2 {
+            color: #0056b3;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.9em;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 0;
+            font-size: 0.85em;
+            line-height: 1.3;
+            min-width: 900px;
+            /* Minimum width before scrolling kicks in */
+        }
+
+        th,
+        td {
+            border: 1px solid #e9ecef;
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #e9f5ff;
+            color: #0056b3;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            white-space: nowrap;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fcfd;
+        }
+
+        /* Set minimum widths for critical columns */
+        td:nth-child(1),
+        th:nth-child(1) {
+            width: 40px;
+        }
+
+        /* No. column */
+        td:nth-child(2),
+        th:nth-child(2) {
+            min-width: 120px;
+        }
+
+        /* Vessel/Document name */
+        td:nth-child(3),
+        th:nth-child(3) {
+            min-width: 80px;
+        }
+
+        /* Rank/Grade */
+        td:nth-child(6),
+        th:nth-child(6),
+        td:nth-child(7),
+        th:nth-child(7) {
+            width: 90px;
+        }
+
+        /* Date columns */
+        .personal-info,
+        .family-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px 25px;
+            margin-bottom: 20px;
+            padding: 15px 10px;
+            border: 1px dashed #e0e0e0;
+            border-radius: 8px;
+            background-color: #fdfdfd;
+        }
+
+        .info-item {
+            padding: 0 15px;
+            line-height: 1.4;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #555;
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.95em;
+        }
+
+        .documents-section,
+        .sea-service-section {
+            margin-top: 40px;
+        }
+
+        .status {
+            color: #28a745;
+            font-weight: bold;
+            background-color: #e6ffed;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            font-size: 0.9em;
+        }
+
+        #header-info {
+            display: grid;
+            /* grid-template-columns: 1fr auto; */
+            align-items: end;
+            margin-bottom: 25px;
+        }
+
+        #header-info p {
+            font-size: 0.95em;
+            text-align: right;
+            color: #666;
+            padding-right: 15px;
+        }
+
+        #header-info table {
+            margin-bottom: 0;
+            background-color: #fdfdfd;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            font-size: 1em;
+        }
+
+        #header-info th,
+        #header-info td {
+            border: none;
+            padding: 10px 15px;
+            width: 50%;
+            height: auto;
+            white-space: normal;
+        }
+
+        #header-info tr:nth-child(even) {
+            background-color: transparent;
+        }
+
+        #total-sea-service {
+            text-align: right;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #0056b3;
+            margin-top: 20px;
+            padding-right: 10px;
+        }
+
+        .profile-picture-container {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #0000004d;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            margin: 0 auto 15px;
+            display: block;
+        }
+
+        .profile-picture-upload {
+            display: none;
+        }
+
+        .upload-button {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+        }
+
+        .upload-button:hover {
+            background-color: #0056b3;
+        }
+
+        .action-buttons {
+            text-align: right;
+            margin-bottom: 20px;
+            padding-right: 10px;
+        }
+
+        .action-button {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-left: 10px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .action-button:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .action-button:active {
+            transform: translateY(0);
+        }
+
+        .action-button.print-button {
+            background-color: #28a745;
+        }
+
+        .action-button.print-button:hover {
+            background-color: #218838;
+        }
+
+        .action-button.pdf-button {
+            background-color: #dc3545;
+        }
+
+        .action-button.pdf-button:hover {
+            background-color: #c82333;
+        }
+
+        /* Tabs styling */
+        .tabs {
+            display: flex;
+            margin-bottom: 0;
+            padding-left: 0;
+            list-style: none;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .tabs li {
+            margin-bottom: -1px;
+        }
+
+        .tabs a {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #495057;
+            background-color: transparent;
+            border: 1px solid transparent;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+        }
+
+        .tabs a.active {
+            color: #0056b3;
+            background-color: #fff;
+            border-color: #dee2e6 #dee2e6 #fff;
+            font-weight: bold;
+        }
+
+        .tabs a:hover:not(.active) {
+            border-color: #e9ecef #e9ecef #dee2e6;
+            background-color: #f8f9fa;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Media query for print styles */
+        @media print {
+            body {
+                background-color: #fff;
+                margin: 0;
+                padding: 0;
+                font-size: 12pt;
+            }
+
+            .container {
+                box-shadow: none;
+                border: none;
+                margin: 0;
+                padding: 10px;
+                width: 100%;
+                max-width: none;
+            }
+
+            .action-buttons,
+            .upload-button,
+            .profile-picture-upload {
+                display: none !important;
+            }
+
+            h1,
+            h2 {
+                color: #000 !important;
+            }
+
+            h1::after {
+                background-color: #ccc !important;
+            }
+
+            .table-container {
+                overflow-x: visible;
+                width: 100%;
+            }
+
+            table {
+                width: 100%;
+                font-size: 8pt !important;
+                min-width: auto !important;
+                page-break-inside: auto;
+            }
+
+            th,
+            td {
+                border-color: #ccc !important;
+                padding: 4px 6px !important;
+                height: auto !important;
+            }
+
+            th {
+                background-color: #f0f0f0 !important;
+                color: #000 !important;
+                font-size: 7.5pt !important;
+            }
+
+            tr {
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+
+            tr:nth-child(even) {
+                background-color: #f9f9f9 !important;
+            }
+
+            .status {
+                background-color: transparent !important;
+                color: #000 !important;
+                border: 1px solid #ccc;
+            }
+
+            .personal-info,
+            .family-info-grid {
+                border: 1px solid #ccc;
+                background-color: #fff;
+                padding: 10px 0;
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .info-item {
+                padding: 0 5px !important;
+            }
+
+            #header-info {
+                grid-template-columns: 1fr auto !important;
+            }
+
+            #header-info p {
+                padding-right: 0 !important;
+            }
+
+            .profile-picture-container {
+                border-bottom: none !important;
+            }
+
+            .profile-picture {
+                border: 2px solid #ccc !important;
+                box-shadow: none !important;
+                width: 120px !important;
+                height: 120px !important;
+            }
+
+            /* Print styles for tabs */
+            .tabs {
+                display: none !important;
+            }
+
+            .tab-content {
+                display: block !important;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="action-buttons">
+            <button class="action-button pdf-button" onclick="downloadPDF()">Download as PDF</button>
+            <button class="action-button print-button" onclick="window.print()">Print</button>
+        </div>
+
+        <h1 id="title">SEAMAN'S RECORD</h1>
+
+        <div class="profile-picture-container">
+            <img id="profile-img" class="profile-picture" src="" alt="Profile Picture">
+            <input type="file" id="profile-picture-upload" class="profile-picture-upload" accept="image/*">
+            <label for="profile-picture-upload" class="upload-button">Upload Photo</label>
+        </div>
+
+        <div id="header-info"></div>
+        <div id="personal-details"></div>
+        <div id="family-info"></div>
+        <div id="education"></div>
+
+        <!-- Tabs for Documents and Sea Service -->
+        <div class="tabs-section">
+            <h2>Records</h2>
+            <ul class="tabs">
+                <li><a href="#documents" class="tab-link active">Documents</a></li>
+                <li><a href="#sea-service" class="tab-link">Sea Service</a></li>
+            </ul>
+
+            <div id="documents" class="tab-content active">
+                <div class="table-container">
+                    <table id="documents-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Document Certificate</th>
+                                <th>Document Number</th>
+                                <th>Grade</th>
+                                <th>Issued On</th>
+                                <th>Expiry Date</th>
+                                <th>Place of Issue</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documents-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="sea-service" class="tab-content">
+                <div class="table-container">
+                    <table class="sea-service-table" id="sea-service-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Name of Vessel</th>
+                                <th>Rank/Rating</th>
+                                <th>Type of Vessel/Engine</th>
+                                <th>GRT/Power</th>
+                                <th>Sign On</th>
+                                <th>Sign Off</th>
+                                <th>Total Service</th>
+                                <th>Reason of Discharge</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sea-service-body"></tbody>
+                    </table>
+                </div>
+                <div id="total-sea-service"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variable to store seaman data
+        let seamanData = {};
+        const params = new URLSearchParams(window.location.search);
+
+        // Function to handle tab switching
+        function setupTabs() {
+            const tabLinks = document.querySelectorAll('.tab-link');
+
+            tabLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    // Remove active class from all tabs and content
+                    document.querySelectorAll('.tab-link').forEach(tab => {
+                        tab.classList.remove('active');
+                    });
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+
+                    // Add active class to clicked tab and corresponding content
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('href');
+                    document.querySelector(tabId).classList.add('active');
+                });
+            });
+        }
+
+        // Function to fetch seaman data from API
+        async function fetchSeamanData() {
+            try {
+                const url = `https://fetch-f26bf2kkyq-as.a.run.app/?uid=${params.get('uid')}&tenant=${params.get('tenant')}&appType=${params.get('appType')}&page=${params.get('page')}&id=${params.get('id')}`
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                seamanData = await response.json();
+                return seamanData;
+            } catch (error) {
+                console.error('Error fetching seaman data:', error);
+                // You might want to show an error message to the user here
+                return null;
+            }
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            return dateString;
+        }
+
+        function populateHeaderInfo() {
+            const headerInfo = document.getElementById('header-info');
+            headerInfo.innerHTML = `
+            <p><strong>Date last update:</strong> ${seamanData.last_update}</p>
+            <div>
+                <table>
+                    <tr>
+                        <td><strong>Assigning Vessel:</strong> ${seamanData.assigning_vessel}</td>
+                        <td><strong>Status:</strong> <span class="status">${seamanData.status}</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rank / Rating:</strong> ${seamanData.rank_rating}</td>
+                        <td></td>
+                    </tr>
+                </table>
+            </div>
+        `;
+        }
+
+        function populatePersonalDetails() {
+            const personalDetails = document.getElementById('personal-details');
+            const pd = seamanData.personal_details;
+            const profileImg = document.getElementById('profile-img');
+            profileImg.src = pd.img
+
+            personalDetails.innerHTML = `
+            <h2>Personal Information</h2>
+            <div class="personal-info">
+                <div class="info-item"><span class="info-label">Name in English:</span> ${pd.name}</div>
+                <div class="info-item"><span class="info-label">HK ID Card No.:</span> ${pd.hk_id_card_no || 'N/A'}</div>
+                <div class="info-item"><span class="info-label">Address:</span> ${pd.address}</div>
+                <div class="info-item"><span class="info-label">Mobile No.:</span> ${pd.mobile_no.join(' / ')}</div>
+                <div class="info-item"><span class="info-label">Email Address:</span> ${pd.email}</div>
+                <div class="info-item"><span class="info-label">Date of Birth:</span> ${pd.date_of_birth}</div>
+                <div class="info-item"><span class="info-label">Age:</span> ${pd.age}</div>
+                <div class="info-item"><span class="info-label">Place of Birth:</span> ${pd.place_of_birth}</div>
+                <div class="info-item"><span class="info-label">Nationality:</span> ${pd.nationality}</div>
+                <div class="info-item"><span class="info-label">Religion:</span> ${pd.religion}</div>
+                <div class="info-item"><span class="info-label">Marital Status:</span> ${pd.marital_status}</div>
+                <div class="info-item"><span class="info-label">Height:</span> ${pd.height ? pd.height.toFixed(2) + ' cm' : 'N/A'}</div>
+                <div class="info-item"><span class="info-label">Weight:</span> ${pd.weight ? pd.weight.toFixed(2) + ' kg' : 'N/A'}</div>
+                <div class="info-item"><span class="info-label">Blood Group:</span> ${pd.blood_group}</div>
+                <div class="info-item"><span class="info-label">SSS Number:</span> ${pd.sss_number}</div>
+                <div class="info-item"><span class="info-label">TIN Number:</span> ${pd.tin_number || 'N/A'}</div>
+                <div class="info-item"><span class="info-label">Pagibig Number:</span> ${pd.pagibig_number}</div>
+                <div class="info-item"><span class="info-label">PhilHealth Number:</span> ${pd.philhealth_number}</div>
+            </div>
+        `;
+        }
+
+        function populateFamilyInfo() {
+            const familyInfo = document.getElementById('family-info');
+            const pd = seamanData.personal_details;
+
+            let dependentsHtml = '';
+            if (pd.dependents && pd.dependents.length > 0) {
+                pd.dependents.forEach(dep => {
+                    dependentsHtml += `<div class="info-item"><span class="info-label">Dependent:</span> ${dep.name} (DOB: ${dep.date_of_birth})</div>`;
+                });
+            } else {
+                dependentsHtml += '<div class="info-item">No dependents listed.</div>';
+            }
+
+            familyInfo.innerHTML = `
+            <h2>Family Information</h2>
+            <div class="personal-info">
+                <div class="info-item"><span class="info-label">Father's Name:</span> ${pd.fathers_name || 'N/A'}</div>
+                <div class="info-item"><span class="info-label">Mother's Name:</span> ${pd.mothers_name || 'N/A'}</div>
+                <div class="info-item"><span class="info-label">Next of Kin:</span> ${pd.next_of_kin.name || 'N/A'}</div>
+                <div class="info-item"><span class="info-label">Relationship:</span> ${pd.next_of_kin.relationship || 'N/A'}</div>
+                <div class="info-item"><span class="info-label">Address:</span> ${pd.next_of_kin.address || 'N/A'}</div>
+                <div class="info-item"><span class="info-label">Mobile No.:</span> ${pd.next_of_kin.mobile_no ? pd.next_of_kin.mobile_no.join(' / ') : 'N/A'}</div>
+                <div class="info-item"><span class="info-label">Email Address:</span> ${pd.next_of_kin.email || 'N/A'}</div>
+                ${dependentsHtml}
+            </div>
+        `;
+        }
+
+        function populateEducation() {
+            const education = document.getElementById('education');
+            education.innerHTML = `
+            <h2>Education</h2>
+            <p>${seamanData.education || 'N/A'}</p>
+        `;
+        }
+
+        function populateDocumentsTable() {
+            const documentsBody = document.getElementById('documents-body');
+            documentsBody.innerHTML = '';
+
+            if (seamanData.documents && seamanData.documents.length > 0) {
+                seamanData.documents.forEach(doc => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                    <td>${doc.no}</td>
+                     <td><a href="https://drive.google.com/file/d/${doc.gdrive}/view" target="_blank">${doc.document_certificate}</a></td>
+                    <td>${doc.document_number}</td>
+                    <td>${doc.grade || 'N/A'}</td>
+                    <td>${formatDate(doc.issued_on)}</td>
+                    <td>${formatDate(doc.expiry_date)}</td>
+                    <td>${doc.place_of_issue || 'N/A'}</td>
+                `;
+                    documentsBody.appendChild(row);
+                });
+            } else {
+                documentsBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No documents available.</td></tr>';
+            }
+        }
+
+        function populateSeaServiceTable() {
+            const seaServiceBody = document.getElementById('sea-service-body');
+            seaServiceBody.innerHTML = '';
+            const vessels = seamanData.sea_service.vessels;
+
+            if (vessels && vessels.length > 0) {
+                vessels.forEach(vessel => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                    <td>${vessel.no}</td>
+                    <td>${vessel.name_of_vessel}</td>
+                    <td>${vessel.rank_or_rating}</td>
+                    <td>${vessel.type_of_vessel_engine}</td>
+                    <td>${vessel.grt_or_power}</td>
+                    <td>${vessel.sign_on}</td>
+                    <td>${vessel.sign_off}</td>
+                    <td>${vessel.total_sea_service}</td>
+                    <td>${vessel.reason_of_discharge || 'N/A'}</td>
+                `;
+                    seaServiceBody.appendChild(row);
+                });
+            } else {
+                seaServiceBody.innerHTML = '<tr><td colspan="9" style="text-align: center;">No sea service records available.</td></tr>';
+            }
+
+            document.getElementById('total-sea-service').innerHTML = `
+            <p><strong>Total sea service:</strong> 15 years, 4 months, 23 days</p>
+        `;
+        }
+
+        function downloadPDF() {
+            const element = document.querySelector('.container');
+            if (!element) {
+                console.error("Error: '.container' element not found. Cannot generate PDF.");
+                return;
+            }
+            const opt = {
+                margin: [10, 5, 10, 5], // Top, Right, Bottom, Left (in mm)
+                filename: 'seaman_record.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    scrollY: 0,
+                    logging: false,
+                    useCORS: true
+                },
+                jsPDF: {
+                    unit: 'mm',
+                    format: 'a4',
+                    orientation: 'portrait'
+                },
+                pagebreak: {
+                    mode: ['avoid-all', 'css', 'legacy'],
+                    before: '.sea-service-section'
+                }
+            };
+
+            // Create a clone of the element to manipulate for PDF
+            const elementClone = element.cloneNode(true);
+
+            // Apply special styles for PDF
+            const style = document.createElement('style');
+            style.textContent = `
+            @page { size: A4; margin: 10mm; }
+            body { font-size: 9pt; }
+            table { font-size: 8pt !important; }
+            th { font-size: 7.5pt !important; }
+            .table-container { overflow: visible !important; width: 100% !important; }
+            table { width: 100% !important; min-width: auto !important; }
+            td, th { padding: 3px 5px !important; }
+        `;
+            elementClone.appendChild(style);
+
+            // Temporarily add to body to calculate dimensions
+            elementClone.style.position = 'absolute';
+            // elementClone.style.left = '-9999px';
+            document.body.appendChild(elementClone);
+            setTimeout(() => {
+                html2pdf().set(opt).from(elementClone).save().then(() => {
+                    document.body.removeChild(elementClone);
+                });
+            }, 1500);
+        }
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            const profilePicInput = document.getElementById('profile-picture-upload');
+            const profileImg = document.getElementById('profile-img');
+
+            profilePicInput.addEventListener('change', function (event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        profileImg.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Set up tabs
+            setupTabs();
+
+            // Fetch data first, then initialize the page
+            try {
+                await fetchSeamanData();
+
+                // Initialize the page with the fetched data
+                populateHeaderInfo();
+                populatePersonalDetails();
+                populateFamilyInfo();
+                populateEducation();
+                populateDocumentsTable();
+                populateSeaServiceTable();
+            } catch (error) {
+                console.error('Failed to initialize page:', error);
+                // You might want to show an error message to the user here
+            }
+        });
+    </script>
+</body>
+
+</html>

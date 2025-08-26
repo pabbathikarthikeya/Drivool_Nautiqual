@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Dashboard</title>
+    <!-- Chart.js library for charting -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Basic body styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Using Inter font */
+            margin: 20px;
+            background-color: #f5f7fa;
+            /* Light grey background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Center content horizontally */
+        }
+
+        /* Dashboard main title and subtitle styling */
+        .dashboard-main-title {
+            text-align: center;
+            color: #2c3e50;
+            /* Dark blue-grey text */
+            margin-bottom: 10px;
+            font-size: 2.8em;
+            /* Larger title */
+            font-weight: 700;
+        }
+
+        .dashboard-main-subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1.3em;
+        }
+
+        /* Container for main dashboard categories */
+        .category-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            margin-bottom: 30px;
+        }
+
+        /* Styling for each category (e.g., Crew Database, Crew Planning) */
+        .category-container {
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            /* Clear floats */
+        }
+
+        .category-header {
+            font-size: 1.8em;
+            color: #34495e;
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Container for rows of stats or charts within a category */
+        .dashboard-row {
+            display: flex;
+            flex-wrap: wrap;
+            /* Allows items to wrap to the next line on smaller screens */
+            justify-content: center;
+            /* Center items in the row */
+            gap: 20px;
+            /* Gap between chart containers */
+            margin-bottom: 20px;
+            width: 100%;
+            /* Take full width */
+        }
+
+        /* Styling for individual stat cards */
+        .stat-card {
+            flex: 1 1 calc(25% - 20px);
+            /* 4 stats per row */
+            min-width: 220px;
+            /* Minimum width for each stat card */
+            max-width: calc(25% - 20px);
+            background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+            /* Default gradient */
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card .icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+            opacity: 0.8;
+        }
+
+        .stat-card .details {
+            flex-grow: 1;
+        }
+
+        .stat-card .details .title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .details hr {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            margin: 8px 0;
+        }
+
+        .stat-card .details .subtitle {
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+
+        .stat-card .details .value {
+            font-size: 2em;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        /* Styling for individual chart containers (reusing from previous dashboard) */
+        .chart-container {
+            flex: 1 1 calc(33.33% - 20px);
+            /* Allows 3 charts per row with 20px gap */
+            min-width: 300px;
+            /* Minimum width for each chart on smaller screens */
+            max-width: calc(33.33% - 20px);
+            /* Max width for each chart */
+            background: white;
+            border-radius: 12px;
+            /* More rounded corners */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            /* More prominent shadow */
+            padding: 20px;
+            margin: 10px;
+            /* Margin around each container */
+            box-sizing: border-box;
+            /* Include padding and border in the element's total width and height */
+            transition: transform 0.2s ease-in-out;
+            /* Smooth hover effect */
+        }
+
+        .chart-container:hover {
+            transform: translateY(-5px);
+            /* Lift effect on hover */
+        }
+
+        /* Styling for chart titles within containers */
+        .chart-title {
+            font-size: 1.2em;
+            /* Slightly larger chart titles */
+            color: #34495e;
+            /* Medium blue-grey text */
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Canvas styling - Chart.js scales canvas, so we set container height */
+        .chart-container canvas {
+            max-height: 250px;
+            /* Limit height of canvas for consistent look */
+            width: 100% !important;
+            /* Ensure canvas fills container */
+            height: auto !important;
+        }
+
+        /* Responsive adjustments for stat cards */
+        @media (max-width: 1200px) {
+            .stat-card {
+                flex: 1 1 calc(33.33% - 20px);
+                /* 3 stats per row */
+                max-width: calc(33.33% - 20px);
+            }
+
+            .chart-container {
+                flex: 1 1 calc(50% - 20px);
+                /* 2 charts per row on medium screens */
+                max-width: calc(50% - 20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stat-card {
+                flex: 1 1 calc(50% - 20px);
+                /* 2 stats per row on small screens */
+                max-width: calc(50% - 20px);
+            }
+
+            .chart-container {
+                flex: 1 1 100%;
+                /* 1 chart per row on small screens */
+                max-width: 100%;
+                margin: 10px 0;
+                /* Adjust margin for full width */
+            }
+
+            .dashboard-row {
+                padding: 0 10px;
+                /* Add some padding to rows on small screens */
+            }
+
+            .dashboard-main-title {
+                font-size: 2em;
+                /* Adjust title size for small screens */
+            }
+
+            .dashboard-main-subtitle {
+                font-size: 1em;
+            }
+
+            .category-header {
+                font-size: 1.5em;
+            }
+
+            .stat-card {
+                min-width: unset;
+                /* Allow stat card to shrink more if needed */
+                flex: 1 1 100%;
+                /* Full width for single column on very small screens */
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stat-card {
+                flex: 1 1 100%;
+                /* Single column layout for very small screens */
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="dashboard-main-title" id="mainDashboardTitle"></h1>
+    <p class="dashboard-main-subtitle" id="mainDashboardSubtitle"></p>
+
+    <div id="page-container">
+        <!-- Content for ERP Dashboard categories will be injected here -->
+        <!-- And the Fleet Insights charts will also be added here -->
+    </div>
+
+    <script>
+        // Global variables for dashboard data and API endpoint
+        let dashboardContent = {
+            title: "ERP Dashboard",
+            subtitle: "Maritime Workforce Management Overview",
+            categories: [
+                {
+                    id: "crewDatabase",
+                    header: "Crew Database",
+                    stats: [
+                        { id: "totalSeafarers", title: "Total Seafarers", subtitle: "Active seafarers in database", value: "1,250", icon: "fas fa-user-tie", background: "linear-gradient(135deg, #1a73e8 0%, #4285f4 100%)" },
+                        { id: "expiringDocs", title: "Expiring Documents", subtitle: "Certificates expiring in 30 days", value: "87", icon: "fas fa-file-contract", background: "linear-gradient(135deg, #ea4335 0%, #f28b82 100%)" },
+                        { id: "crewOnLeave", title: "Crew On Leave", subtitle: "Currently available for assignment", value: "320", icon: "fas fa-umbrella-beach", background: "linear-gradient(135deg, #34a853 0%, #81c995 100%)" },
+                        { id: "newHires", title: "New Hires", subtitle: "Added this month", value: "45", icon: "fas fa-user-plus", background: "linear-gradient(135deg, #8b5cf6 0%, #d8b4fe 100%)" },
+                    ],
+                },
+                {
+                    id: "crewPlanning",
+                    header: "Crew Planning",
+                    stats: [
+                        { id: "activeAssignments", title: "Active Assignments", subtitle: "Crew currently onboard vessels", value: "780", icon: "fas fa-ship", background: "linear-gradient(135deg, #1a73e8 0%, #4285f4 100%)" },
+                        { id: "upcomingReliefs", title: "Upcoming Reliefs", subtitle: "Crew changes in next 14 days", value: "112", icon: "fas fa-exchange-alt", background: "linear-gradient(135deg, #fbbc05 0%, #ffcc80 100%)" },
+                        { id: "unfilledPositions", title: "Unfilled Positions", subtitle: "Critical vacancies needing crew", value: "23", icon: "fas fa-exclamation-triangle", background: "linear-gradient(135deg, #ea4335 0%, #f28b82 100%)" },
+                        { id: "standbyPool", title: "Standby Pool", subtitle: "Crew ready for immediate deployment", value: "95", icon: "fas fa-user-clock", background: "linear-gradient(135deg, #6b7280 0%, #9ca3af 100%)" },
+                    ],
+                },
+                {
+                    id: "compliance",
+                    header: "Compliance",
+                    stats: [
+                        { id: "stcwCompliant", title: "STCW Compliant", subtitle: "Percentage of compliant crew", value: "98%", icon: "fas fa-check-circle", background: "linear-gradient(135deg, #34a853 0%, #81c995 100%)" },
+                        { id: "visaIssues", title: "Visa Issues", subtitle: "Pending visa applications", value: "15", icon: "fas fa-passport", background: "linear-gradient(135deg, #fbbc05 0%, #ffcc80 100%)" },
+                        { id: "medicalExpired", title: "Medical Expired", subtitle: "Crew with expired medicals", value: "8", icon: "fas fa-file-medical", background: "linear-gradient(135deg, #ea4335 0%, #f28b82 100%)" },
+                        { id: "auditFindings", title: "Audit Findings", subtitle: "Open compliance findings", value: "5", icon: "fas fa-clipboard-list", background: "linear-gradient(135deg, #6b7280 0%, #9ca3af 100%)" },
+                    ],
+                },
+                {
+                    id: "operations",
+                    header: "Operations",
+                    stats: [
+                        { id: "travelPending", title: "Travel Pending", subtitle: "Crew awaiting travel arrangements", value: "64", icon: "fas fa-plane", background: "linear-gradient(135deg, #1a73e8 0%, #4285f4 100%)" },
+                        { id: "embarkingToday", title: "Embarking Today", subtitle: "Crew joining vessels", value: "28", icon: "fas fa-anchor", background: "linear-gradient(135deg, #34a853 0%, #81c995 100%)" },
+                        { id: "disembarkingToday", title: "Disembarking Today", subtitle: "Crew leaving vessels", value: "22", icon: "fas fa-home", background: "linear-gradient(135deg, #fbbc05 0%, #ffcc80 100%)" },
+                        { id: "incidentsReported", title: "Incidents Reported", subtitle: "This month", value: "3", icon: "fas fa-exclamation-triangle", background: "linear-gradient(135deg, #ea4335 0%, #f28b82 100%)" },
+                    ],
+                },
+                {
+                    id: "financial",
+                    header: "Financial",
+                    stats: [
+                        { id: "payrollProcessed", title: "Payroll Processed", subtitle: "This month's payroll runs", value: "1,250", icon: "fas fa-money-bill-wave", background: "linear-gradient(135deg, #34a853 0%, #81c995 100%)" },
+                        { id: "allotments", title: "Allotments", subtitle: "Monthly family payments", value: "890", icon: "fas fa-hand-holding-usd", background: "linear-gradient(135deg, #1a73e8 0%, #4285f4 100%)" },
+                        { id: "travelCosts", title: "Travel Costs", subtitle: "This month's expenses", value: "$48,750", icon: "fas fa-plane-departure", background: "linear-gradient(135deg, #fbbc05 0%, #ffcc80 100%)" },
+                        { id: "trainingCosts", title: "Training Costs", subtitle: "This month's expenses", value: "$32,400", icon: "fas fa-graduation-cap", background: "linear-gradient(135deg, #8b5cf6 0%, #d8b4fe 100%)" },
+                    ],
+                },
+                {
+                    id: "recruitment",
+                    header: "Recruitment",
+                    stats: [
+                        { id: "openPositions", title: "Open Positions", subtitle: "Currently recruiting for", value: "42", icon: "fas fa-bullhorn", background: "linear-gradient(135deg, #1a73e8 0%, #4285f4 100%)" },
+                        { id: "applicants", title: "New Applicants", subtitle: "This month", value: "156", icon: "fas fa-users", background: "linear-gradient(135deg, #34a853 0%, #81c995 100%)" },
+                        { id: "interviews", title: "Interviews Scheduled", subtitle: "Next 7 days", value: "27", icon: "fas fa-handshake", background: "linear-gradient(135deg, #fbbc05 0%, #ffcc80 100%)" },
+                        { id: "hiringRate", title: "Hiring Rate", subtitle: "Offers to interviews", value: "38%", icon: "fas fa-percentage", background: "linear-gradient(135deg, #8b5cf6 0%, #d8b4fe 100%)" },
+                    ],
+                },
+            ],
+            displayType: "Dashboard",
+            fetchData: async (appType, tenant, page, uid) => {
+                try {
+                    const functionUrl = { fetch: 'https://fetch-f26bf2kkyq-as.a.run.app/' }; // Ensure this URL is correctly defined
+                    const response = await fetch(
+                        `${functionUrl.fetch}?appType=${appType}&tenant=${tenant}&page=${page}&uid=${uid}`,
+                        {
+                            method: "GET",
+                            headers: {
+                                Accept: "application/json",
+                            },
+                        }
+                    );
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        console.log("Content-Type:", response.headers.get("content-type"));
+                        return data;
+                    } else {
+                        const errorText = await response.text();
+                        console.error("Server error:", errorText);
+                        // Assuming 'status' is a global element for messages in the original ERP setup
+                        // You might need to adjust this if 'status' is not globally available or if you want
+                        // to display errors differently in the integrated dashboard.
+                        const statusElement = document.getElementById('mainDashboardTitle'); // Re-purposing title for error
+                        if (statusElement) {
+                            statusElement.textContent = "Error fetching data!";
+                            statusElement.style.color = "red";
+                        }
+                        return null; // Return null on error
+                    }
+                } catch (error) {
+                    console.error("Network error:", error);
+                    const statusElement = document.getElementById('mainDashboardTitle');
+                    if (statusElement) {
+                        statusElement.textContent = "An unexpected error occurred.";
+                        statusElement.style.color = "red";
+                    }
+                    return null; // Return null on error
+                }
+            },
+        };
+
+        // Global variable to hold the fetched ship data for charts
+        let shipData = [];
+
+        // Define a set of consistent colors for charts
+        const chartColors = [
+            '#3498db', '#2ecc71', '#f1c40f', '#e74c3c', '#9b59b6', // Primary colors
+            '#1abc9c', '#d35400', '#c0392b', '#7f8c8d', '#f39c12', // Secondary colors
+            '#8e44ad', '#27ae60', '#c8d6e5', '#ff6b6b', '#ffa502' // Additional colors
+        ];
+
+        // Global chart instances to destroy and recreate on resize
+        let fleetCompositionChart, crewDonutChart, statusDonutChart, ageBarChart, flagDonutChart, scatterPlotChart;
+
+        /**
+         * Renders the Fleet Composition by Ship Type as a Pie Chart using Chart.js.
+         */
+        function renderFleetCompositionPieChart() {
+            const canvas = document.getElementById('pieChart');
+            if (!canvas) return; // Ensure canvas exists
+            if (fleetCompositionChart) fleetCompositionChart.destroy(); // Destroy existing chart
+
+            const typeCounts = {};
+            shipData.forEach(ship => {
+                typeCounts[ship.type] = (typeCounts[ship.type] || 0) + 1;
+            });
+
+            const ctx = canvas.getContext('2d');
+            fleetCompositionChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(typeCounts),
+                    datasets: [{
+                        data: Object.values(typeCounts),
+                        backgroundColor: chartColors,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed;
+                                    }
+                                    const total = context.dataset.data.reduce((sum, val) => sum + val, 0);
+                                    const percentage = ((context.parsed / total) * 100).toFixed(1) + '%';
+                                    return label + ' (' + percentage + ')';
+                                }
+                            },
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Renders the Crew Size Distribution by Vessel Type as a Donut Chart using Chart.js.
+         */
+        function renderCrewDonutChart() {
+            const canvas = document.getElementById('crewDonutChart');
+            if (!canvas) return; // Ensure canvas exists
+            if (crewDonutChart) crewDonutChart.destroy(); // Destroy existing chart
+
+            const crewSizeByType = {};
+            shipData.forEach(ship => {
+                crewSizeByType[ship.type] = (crewSizeByType[ship.type] || 0) + ship.number_of_crew;
+            });
+
+            const ctx = canvas.getContext('2d');
+            crewDonutChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(crewSizeByType),
+                    datasets: [{
+                        data: Object.values(crewSizeByType),
+                        backgroundColor: chartColors,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed;
+                                    }
+                                    const total = context.dataset.data.reduce((sum, val) => sum + val, 0);
+                                    const percentage = ((context.parsed / total) * 100).toFixed(1) + '%';
+                                    return label + ' (' + percentage + ')';
+                                }
+                            },
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Renders the Current Operational Status as a Donut Chart using Chart.js.
+         */
+        function renderOperationalStatusDonutChart() {
+            const canvas = document.getElementById('statusDonutChart');
+            if (!canvas) return; // Ensure canvas exists
+            if (statusDonutChart) statusDonutChart.destroy(); // Destroy existing chart
+
+            const statusCounts = {};
+            shipData.forEach(ship => {
+                statusCounts[ship.current_status] = (statusCounts[ship.current_status] || 0) + 1;
+            });
+
+            const ctx = canvas.getContext('2d');
+            statusDonutChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(statusCounts),
+                    datasets: [{
+                        data: Object.values(statusCounts),
+                        backgroundColor: ['#2ecc71', '#f1c40f', '#e74c3c', '#3498db'], // Specific colors for status
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed;
+                                    }
+                                    const total = context.dataset.data.reduce((sum, val) => sum + val, 0);
+                                    const percentage = ((context.parsed / total) * 100).toFixed(1) + '%';
+                                    return label + ' (' + percentage + ')';
+                                }
+                            },
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Renders the Fleet Age Distribution as a Bar Chart using Chart.js.
+         */
+        function renderFleetAgeBarChart() {
+            const canvas = document.getElementById('ageBarChart');
+            if (!canvas) return; // Ensure canvas exists
+            if (ageBarChart) ageBarChart.destroy(); // Destroy existing chart
+
+            const currentYear = new Date().getFullYear();
+            const ageCounts = {};
+            shipData.forEach(ship => {
+                const age = currentYear - ship.year_built;
+                ageCounts[age] = (ageCounts[age] || 0) + 1;
+            });
+
+            const sortedAges = Object.keys(ageCounts).sort((a, b) => parseInt(a) - parseInt(b));
+            const sortedCounts = sortedAges.map(age => ageCounts[age]);
+
+            const ctx = canvas.getContext('2d');
+            ageBarChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: sortedAges.map(age => `${age} Years`), // Add "Years" to labels
+                    datasets: [{
+                        label: 'Number of Ships',
+                        data: sortedCounts,
+                        backgroundColor: '#9b59b6', // Single color for bar chart
+                        borderColor: '#7f8c8d',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Ship Age (Years)',
+                                font: {
+                                    family: 'Inter',
+                                    size: 14
+                                }
+                            },
+                            ticks: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Ships',
+                                font: {
+                                    family: 'Inter',
+                                    size: 14
+                                }
+                            },
+                            ticks: {
+                                precision: 0, // Ensure integer ticks for count
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false // Set to false to remove legend
+                        },
+                        tooltip: {
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Renders the Flag State Distribution as a Donut Chart using Chart.js.
+         */
+        function renderFlagDonutChart() {
+            const canvas = document.getElementById('flagDonutChart');
+            if (!canvas) return; // Ensure canvas exists
+            if (flagDonutChart) flagDonutChart.destroy(); // Destroy existing chart
+
+            const flagCounts = {};
+            shipData.forEach(ship => {
+                flagCounts[ship.flag] = (flagCounts[ship.flag] || 0) + 1;
+            });
+
+            const ctx = canvas.getContext('2d');
+            flagDonutChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(flagCounts),
+                    datasets: [{
+                        data: Object.values(flagCounts),
+                        backgroundColor: chartColors,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed;
+                                    }
+                                    const total = context.dataset.data.reduce((sum, val) => sum + val, 0);
+                                    const percentage = ((context.parsed / total) * 100).toFixed(1) + '%';
+                                    return label + ' (' + percentage + ')';
+                                }
+                            },
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Renders the Crew Size vs. Deadweight as a Scatter Plot using Chart.js.
+         */
+        function renderScatterPlot() {
+            const canvas = document.getElementById('scatterPlot');
+            if (!canvas) return; // Ensure canvas exists
+            if (scatterPlotChart) scatterPlotChart.destroy(); // Destroy existing chart
+
+            const scatterData = shipData.map(ship => ({
+                x: ship.deadweight_tonnage_mt,
+                y: ship.number_of_crew,
+                r: 5 + (ship.gross_tonnage_gt / Math.max(...shipData.map(d => d.gross_tonnage_gt))) * 15, // Scale radius based on GT
+                shipname: ship.shipname,
+                type: ship.type,
+                gross_tonnage_gt: ship.gross_tonnage_gt
+            }));
+
+            // Group data by ship type for different datasets
+            const datasets = [];
+            const types = [...new Set(shipData.map(ship => ship.type))];
+            types.forEach((type, index) => {
+                datasets.push({
+                    label: type,
+                    data: scatterData.filter(d => d.type === type),
+                    backgroundColor: chartColors[index % chartColors.length],
+                    borderColor: 'white',
+                    borderWidth: 1,
+                    pointStyle: 'circle' // Use circle as point style
+                });
+            });
+
+            const ctx = canvas.getContext('2d');
+            scatterPlotChart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            title: {
+                                display: true,
+                                text: 'Deadweight Tonnage (MT)',
+                                font: {
+                                    family: 'Inter',
+                                    size: 14
+                                }
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            position: 'left',
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Crew',
+                                font: {
+                                    family: 'Inter',
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    const dataPoint = context.raw;
+                                    return [
+                                        `Ship: ${dataPoint.shipname}`,
+                                        `Type: ${dataPoint.type}`,
+                                        `Deadweight: ${dataPoint.x} MT`,
+                                        `Crew: ${dataPoint.y}`,
+                                        `Gross Tonnage: ${dataPoint.gross_tonnage_gt}`
+                                    ];
+                                }
+                            },
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        },
+                    }
+                }
+            });
+        }
+
+        /**
+         * Fetches ship data from the API and then renders the charts.
+         */
+        async function fetchAndRenderFleetCharts() {
+            try {
+                // Specific endpoint for vessel listings
+                const fleetApiUrl = 'https://fetch-f26bf2kkyq-as.a.run.app/?uid=hA7DjPQIuaSky4Ye92kIFM5n4j33&tenant=fleet_management&appType=shipping&page=vessel-listings';
+                const response = await fetch(fleetApiUrl);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                shipData = await response.json();
+
+                // Once data is fetched, render all charts
+                renderFleetCompositionPieChart();
+                renderCrewDonutChart();
+                renderOperationalStatusDonutChart();
+                renderFleetAgeBarChart();
+                renderFlagDonutChart();
+                renderScatterPlot();
+
+            } catch (error) {
+                console.error("Error fetching ship data for charts:", error);
+                // Optionally display an error message specific to charts
+            }
+        }
+
+
+        // Main function to render the ERP Dashboard and then integrate charts
+        async function renderERPDashboard() {
+            const mainDashboardTitle = document.getElementById("mainDashboardTitle");
+            const mainDashboardSubtitle = document.getElementById("mainDashboardSubtitle");
+            const pageContainer = document.getElementById("page-container");
+
+            mainDashboardTitle.textContent = dashboardContent.title;
+            mainDashboardSubtitle.textContent = dashboardContent.subtitle;
+            pageContainer.innerHTML = ""; // Clear previous content
+
+            // Fetch dynamic data for ERP dashboard stats
+            const dynamicValues = await dashboardContent.fetchData(
+                'erp', // Assuming appType for ERP data
+                'fleet_management', // Assuming tenant for ERP data
+                'workforce-management', // Assuming page for ERP data
+                'hA7DjPQIuaSky4Ye92kIFM5n4j33' // Assuming uid for ERP data
+            );
+
+            // Merge dynamic values into the dashboard content structure
+            function mergeDashboardData(template, dynamicValues) {
+                if (!dynamicValues) return template; // Return template if no dynamic values
+
+                const mergedCategories = template.categories.map((category) => {
+                    const updatedStats = category.stats.map((stat) => {
+                        const dynamicCategory = dynamicValues[category.id]; // Match category dynamically
+                        return {
+                            ...stat,
+                            value: dynamicCategory?.[stat.id] !== undefined ? dynamicCategory[stat.id] : stat.value, // Use dynamic value or fallback to template
+                        };
+                    });
+                    return { ...category, stats: updatedStats };
+                });
+                return { ...template, categories: mergedCategories };
+            }
+
+            const mergedDashboardContent = mergeDashboardData(dashboardContent, dynamicValues);
+
+            // Render ERP Dashboard categories and stat cards
+            mergedDashboardContent.categories.forEach((category) => {
+                const categoryContainer = document.createElement("div");
+                categoryContainer.classList.add("category-container");
+
+                const categoryHeader = document.createElement("h3");
+                categoryHeader.textContent = category.header;
+                categoryHeader.classList.add("category-header");
+                categoryContainer.appendChild(categoryHeader);
+
+                const statsRow = document.createElement("div");
+                statsRow.classList.add("dashboard-row"); // Use dashboard-row for stats too
+
+                category.stats.forEach((stat) => {
+                    const statCard = document.createElement("div");
+                    statCard.classList.add("stat-card");
+                    statCard.style.background = stat.background || "#ccc";
+                    statCard.innerHTML = `
+                        <div class="icon">
+                            <i class="${stat.icon || ""}"></i>
+                        </div>
+                        <div class="details">
+                            <div class="title">${stat.title || "N/A"}</div>
+                            <hr>
+                            <div class="subtitle">${stat.subtitle || ""}</div>
+                            <div class="value">${stat.value || "0"}</div>
+                        </div>
+                    `;
+                    statsRow.appendChild(statCard);
+                });
+                categoryContainer.appendChild(statsRow);
+                pageContainer.appendChild(categoryContainer);
+            });
+
+            // --- Add Fleet Insights Charts Category ---
+            const fleetInsightsCategoryContainer = document.createElement("div");
+            fleetInsightsCategoryContainer.classList.add("category-container");
+
+            const fleetInsightsHeader = document.createElement("h3");
+            fleetInsightsHeader.textContent = "Fleet Insights";
+            fleetInsightsHeader.classList.add("category-header");
+            fleetInsightsCategoryContainer.appendChild(fleetInsightsHeader);
+
+            const fleetChartsRow = document.createElement("div");
+            fleetChartsRow.classList.add("dashboard-row"); // Use dashboard-row for charts
+
+            // Append canvas elements for charts
+            fleetChartsRow.innerHTML = `
+                <div class="chart-container">
+                    <h3 class="chart-title">Fleet Composition by Ship Type</h3>
+                    <canvas id="pieChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Crew Size Distribution by Vessel Type</h3>
+                    <canvas id="crewDonutChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Current Operational Status</h3>
+                    <canvas id="statusDonutChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Fleet Age Distribution</h3>
+                    <canvas id="ageBarChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Flag State Distribution</h3>
+                    <canvas id="flagDonutChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Crew Size vs. Deadweight</h3>
+                    <canvas id="scatterPlot"></canvas>
+                </div>
+            `;
+            fleetInsightsCategoryContainer.appendChild(fleetChartsRow);
+            pageContainer.appendChild(fleetInsightsCategoryContainer);
+
+            // Now, fetch and render the charts after their canvases are in the DOM
+            fetchAndRenderFleetCharts();
+        }
+
+        // Initial rendering when the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', renderERPDashboard);
+
+        // Re-render all parts of the dashboard on window resize
+        // This will destroy and recreate all charts and stat cards to adjust to new sizes
+        window.addEventListener('resize', renderERPDashboard);
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Data Viewer</title>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyC14u1-YfsNQqu_AjJg9HIlQG908_87L8E",
+            authDomain: "admintrek.firebaseapp.com",
+            databaseURL: "https://admintrek-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "admintrek",
+            storageBucket: "admintrek.firebasestorage.app",
+            messagingSenderId: "309257798195",
+            appId: "1:309257798195:web:bf69c93d9956ee96555946",
+            measurementId: "G-N8GNJQZ7T8"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Function to get URL parameters
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                appType: params.get("appType"),
+                tenant: params.get("tenant")
+            };
+        }
+
+        // Function to fetch data from Firebase
+        function fetchControllers() {
+            const controllersRef = ref(database, "/hardware/rwa/sumadhura_sawan/BBControllers/default");
+            onValue(controllersRef, (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    populateDropdown(data);
+                }
+            });
+        }
+
+        // Populate the dropdown with Firebase data
+        function populateDropdown(data) {
+            const dropdown = document.getElementById("vehicleSelect");
+            dropdown.innerHTML = '<option value="">Select Scanner</option>'; // Clear existing options
+            Object.entries(data).forEach(([key, item]) => {
+                const option = document.createElement("option");
+                option.value = key;
+                option.textContent = item.name;
+                dropdown.appendChild(option);
+            });
+
+            // Add event listener after populating
+            dropdown.addEventListener("change", updateDataRef);
+        }
+
+        // Change dataRef based on selected vehicle
+        function updateDataRef() {
+            const selectedKey = document.getElementById("vehicleSelect").value;
+            if (!selectedKey) return;
+
+            const { appType, tenant } = getUrlParams();
+            const dataRef = ref(database, `/hardware/${appType}/${tenant}/BBCState/${selectedKey}/Camera`);
+
+            onValue(dataRef, async (snapshot) => {
+                const data = snapshot.val();
+                const secondContainer = document.getElementById("secondContainer");
+                const noDataMessage = document.getElementById("noDataMessage");
+
+                if (data && data[1]) {
+                    document.querySelectorAll(".data").forEach(el => el.style.display = "table-row");
+                    document.getElementById("vehicleImage").style.display = "block";
+                    document.getElementById("vehicleImage").src = data[1].image;
+                    document.getElementById("number").innerText = data[1].number;
+                    document.getElementById("reader_no").innerText = data[1].reader_no;
+                    document.getElementById("rfid").innerText = data[1].rfid;
+                    document.getElementById("time").innerText = new Date(data[1].time * 1000).toLocaleString();
+
+                    const vehicleDetails = await fetchVehicleDetails(data[1].number);
+                    updateVehicleDetails(vehicleDetails);
+
+                    secondContainer.style.display = "block";
+                    noDataMessage.style.display = "none";
+                } else {
+                    document.querySelectorAll(".data").forEach(el => el.style.display = "none");
+                    document.getElementById("vehicleImage").style.display = "none";
+                    noDataMessage.style.display = "block";
+                    secondContainer.style.display = "none";
+                }
+            });
+        }
+
+        // Fetch vehicle details from API
+        async function fetchVehicleDetails(vehicleNumber) {
+            const { appType, tenant } = getUrlParams();
+            const apiUrl = `https://fetch-ia3j5g7vma-as.a.run.app/?appType=${appType}&tenant=${tenant}&page=vehicles&uid=dmsq1cYQQfSHbQpk9PoWgel0PY82&id=${vehicleNumber.replace(/\s+/g, '').trim()}`;
+            const response = await fetch(apiUrl);
+            const data = await response.json();
+            return data.error ? {} : data;
+        }
+
+        // Update vehicle details table
+        function updateVehicleDetails(details) {
+            document.getElementById("contact_number").innerText = details.contact_number || '';
+            document.getElementById("created").innerText = details.created || '';
+            document.getElementById("email_id").innerText = details.email_id || '';
+            document.getElementById("fastag_mapping_status").innerText = details.fastag_mapping_status || '';
+            document.getElementById("flat_number").innerText = details.flat_number || '';
+            document.getElementById("name").innerText = details.name || '';
+            document.getElementById("parking_slot").innerText = details.parking_slot || '';
+            document.getElementById("registered_on_app").innerText = details.registered_on_app || '';
+            document.getElementById("slot_allocation_type").innerText = details.slot_allocation_type || '';
+            document.getElementById("sync_status").innerText = details.sync_status || '';
+            document.getElementById("tag_id").innerText = details.tag_id || '';
+            document.getElementById("vehicle_number").innerText = details.vehicle_number || '';
+            document.getElementById("vehicle_status").innerText = details.vehicle_status || '';
+            document.getElementById("vehicle_type").innerText = details.vehicle_type || '';
+        }
+
+        // Initialize
+        window.onload = fetchControllers;
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            background-color: #f4f4f4;
+            flex-direction: column;
+            padding: 20px;
+            /* Add padding to body */
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            /* Limit the width of the container */
+            margin: 10px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 26px;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            border-radius: 25px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            /* Initially hide the vehicle image */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            font-size: 18px;
+            color: #333;
+        }
+
+        th {
+            background-color: #474dbf;
+            color: white;
+        }
+
+        td {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        td strong {
+            color: #5E35B1;
+        }
+
+        td span {
+            font-weight: 500;
+        }
+
+        .container:last-of-type {
+            margin-top: 20px;
+            /* Add some space between containers */
+        }
+
+        #noDataMessage {
+            display: none;
+            color: red;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Real-time Scan</h2>
+
+        <!-- Dropdown to select vehicle by name -->
+        <select id="vehicleSelect">
+            <option value="">Select Scanner</option>
+        </select>
+
+        <img id="vehicleImage" src="" alt="Vehicle Image">
+
+        <!-- First table displaying vehicle details -->
+        <table>
+            <tr class="data" style="display: none;">
+                <td><strong>Number:</strong></td>
+                <td id="number"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Reader</strong></td>
+                <td id="reader_no"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>RFID:</strong></td>
+                <td id="rfid"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Time:</strong></td>
+                <td id="time"></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Second block for additional vehicle details in a separate container -->
+    <div id="secondContainer" class="container" style="display: none;">
+        <h2>Mapped Resident</h2>
+        <table>
+            <tr class="data" style="display: none;">
+                <td><strong>Contact Number:</strong></td>
+                <td id="contact_number"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Created:</strong></td>
+                <td id="created"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Email ID:</strong></td>
+                <td id="email_id"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Fastag Mapping Status:</strong></td>
+                <td id="fastag_mapping_status"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Flat Number:</strong></td>
+                <td id="flat_number"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Name:</strong></td>
+                <td id="name"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Parking Slot:</strong></td>
+                <td id="parking_slot"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Registered on App:</strong></td>
+                <td id="registered_on_app"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Slot Allocation Type:</strong></td>
+                <td id="slot_allocation_type"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Sync Status:</strong></td>
+                <td id="sync_status"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Tag ID:</strong></td>
+                <td id="tag_id"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Vehicle Number:</strong></td>
+                <td id="vehicle_number"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Vehicle Status:</strong></td>
+                <td id="vehicle_status"></td>
+            </tr>
+            <tr class="data" style="display: none;">
+                <td><strong>Vehicle Type:</strong></td>
+                <td id="vehicle_type"></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- No data message -->
+    <div class="container" id="noDataMessage">Not mapped or not a resident</div>
+</body>
+
+</html>

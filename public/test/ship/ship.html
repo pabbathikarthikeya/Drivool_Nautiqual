@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="docTitle">MV Ocean Explorer - Crew Analytics Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #3498db;
+            /* Brighter blue */
+            --secondary: #00bfff;
+            /* Vibrant cyan */
+            --success: #2ecc71;
+            /* Energetic green */
+            --warning: #f39c12;
+            /* Sunny orange */
+            --danger: #e74c3c;
+            /* Strong red */
+            --info: #34c9eb;
+            /* Lively light blue */
+            --light: #ecf0f1;
+            /* Lighter off-white */
+            --dark: #2c3e50;
+            /* Darker gray/blue */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+            background-color: #f0f8ff;/ Light blue background /
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 20px auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-info {
+            text-align: right;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e6f0ff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        th,
+        td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e6f0ff;
+        }
+
+        th {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background-color: #e0f7fa;/ Light cyan hover / transform: scale(1.005);
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.1);/ Primary color shadow /
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .status-onboard {
+            background-color: rgba(46, 204, 113, 0.2);/ Lighter green / color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .status-pending {
+            background-color: rgba(243, 156, 18, 0.2);/ Lighter orange / color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .status-overdue {
+            background-color: rgba(231, 76, 60, 0.2);/ Lighter red / color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--primary);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.15);/ Primary color shadow /
+        }
+
+        .kpi-title {
+            font-size: 1rem;
+            color: #777;/ Slightly lighter gray / margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .kpi-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 10px 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .kpi-trend {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #555;/ Darker gray / margin-top: 5px;
+        }
+
+        .trend-up {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .trend-down {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .chart-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-title {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .crew-status-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .status-card {
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .status-card:hover {
+            transform: scale(1.03);
+        }
+
+        .status-card h3 {
+            color: white;
+            margin-top: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .status-card .count {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 15px 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .crew-table-container {
+            max-height: 500px;
+            overflow-y: auto;
+            margin-top: 20px;
+            border: 1px solid #e6f0ff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #777;/ Slightly lighter gray / font-size: 0.9rem;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .badge-success {
+            background-color: rgba(46, 204, 113, 0.2);/ Lighter green / color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .badge-warning {
+            background-color: rgba(243, 156, 18, 0.2);/ Lighter orange / color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .badge-danger {
+            background-color: rgba(231, 76, 60, 0.2);/ Lighter red / color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .badge-info {
+            background-color: rgba(52, 201, 235, 0.2);/ Lighter light blue / color: var(--info);
+            border: 1px solid var(--info);
+        }
+
+        .experience-level {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .junior {
+            background-color: #e1f5fe;/ Lightest blue / color: var(--info);
+            border: 1px solid #b3e5fc;
+        }
+
+        .mid {
+            background-color: #fffde7;/ Lightest yellow / color: var(--warning);
+            border: 1px solid #fff9c4;
+        }
+
+        .senior {
+            background-color: #e8f5e9;/ Lightest green / color: var(--success);
+            border: 1px solid #c8e6c9;
+        }
+
+        .expert {
+            background-color: #f3e5f5;/ Lightest purple / color: #9c27b0;/ Purple */ border: 1px solid #e1bee7;
+        }
+
+        @media (max-width: 768px) {
+
+            .chart-container,
+            .crew-status-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .kpi-container {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1 id="vesselName"></h1>
+                <p style="font-size: 1.1rem; opacity: 0.9;">Crew Analytics Dashboard</p>
+            </div>
+            <div class="header-info">
+                <p style="margin-bottom: 5px;">Last updated: <strong id="lastUpdated"></strong></p>
+                <p>Next crew change: <strong id="nextCrewChangeDate"></strong> <span class="badge badge-info"
+                        id="nextCrewChangeBadge"></span></p>
+            </div>
+        </header>
+
+        <div class="section">
+            <div class="section-title">
+                <h2>Crew Status Overview</h2>
+                <div id="crewStatusBadges">
+                </div>
+            </div>
+
+            <div class="crew-status-cards" id="crewStatusCards">
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-card">
+                    <h3 class="chart-title">Crew Nationality Distribution</h3>
+                    <canvas id="nationalityChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Crew Age Distribution</h3>
+                    <canvas id="ageChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <h2>Crew Performance Metrics</h2>
+                <div id="kpiOverviewBadges">
+                </div>
+            </div>
+
+            <div class="kpi-container" id="kpiContainer">
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <h2>Crew List & Rotation Schedule</h2>
+                <div id="crewListBadges">
+                </div>
+            </div>
+
+            <div class="crew-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank/Position</th>
+                            <th>Name</th>
+                            <th>Nationality</th>
+                            <th>Age</th>
+                            <th>Experience</th>
+                            <th>Contract End</th>
+                            <th>Days Onboard</th>
+                            <th>Rotation Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="crewTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <h2>Crew Experience & Rank Analysis</h2>
+                <div>
+                    <span class="badge badge-info">Experience Distribution</span>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-card">
+                    <h3 class="chart-title">Rank Distribution by Experience Level</h3>
+                    <canvas id="rankExperienceChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Average Experience by Department</h3>
+                    <canvas id="deptExperienceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p id="footerText1"></p>
+            <p id="footerText2"></p>
+        </footer>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>

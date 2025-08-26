@@ -1,0 +1,55 @@
+{
+      "recruitmentFunnel": {
+        "datasets": [
+          { "new_applicants": [90, 30, 20, 10, 8, 5, 2, 1] },
+          { "existing_seafarers": [0, 20, 15, 8, 7, 4, 1, 1] }
+        ]
+      },
+      "rankDistribution": {
+        "datasets": [{ "approved_candidates": [30, 25, 20, 15, 10] }]
+      },
+      "crewDistribution": {
+        "datasets": [{ "funnel_distribution": [60, 45, 30, 20, 15] }]
+      },
+      "crewAnniversaries": {
+        "datasets": [
+          { "zero_to_five_years": [40, 30, 25, 15, 10] },
+          { "five_to_ten_years": [25, 20, 15, 10, 7] },
+          { "ten_plus_years": [15, 10, 10, 5, 3] }
+        ]
+      },
+      "crewDetails": {
+        "datasets": [
+          { "active": [100, 80, 60, 40, 30] },
+          { "on_leave": [20, 10, 10, 5, 5] },
+          { "terminated": [5, 8, 6, 4, 3] }
+        ]
+      },
+      "recruitmentCost": {
+        "datasets": [
+          { "cost_usd": [12000, 9500, 7000, 6000, 6500] }
+        ]
+      },
+      "requirementByRank": {
+        "datasets": [
+          { "required": [30, 25, 20, 18, 28, 24, 22, 15, 10, 12] },
+          { "shortlisted": [10, 15, 12, 10, 18, 16, 14, 8, 6, 5] },
+          { "approved": [5, 10, 8, 6, 12, 10, 9, 6, 4, 3] }
+        ]
+      },
+      "requirementByMonth": {
+        "datasets": [
+          { "captain": [3, 2, 4, 3, 5, 4, 3, 4, 3, 5, 4, 3] },
+          { "chief_officer": [2, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 2] },
+          { "second_officer": [2, 1, 2, 2, 2, 3, 2, 2, 2, 2, 1, 2] },
+          { "chief_engineer": [4, 3, 5, 4, 4, 5, 3, 4, 3, 5, 4, 4] },
+          { "second_engineer": [3, 3, 4, 3, 4, 3, 3, 3, 4, 4, 3, 3] }
+        ]
+      },
+      "requirementByVessel": {
+        "datasets": [
+          { "officers": [25, 30, 20, 15, 35] },
+          { "ratings": [20, 25, 15, 10, 30] }
+        ]
+      }
+    }

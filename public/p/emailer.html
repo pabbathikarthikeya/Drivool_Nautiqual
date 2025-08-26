@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Sender</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+
+        select,
+        input,
+        button {
+            padding: 10px;
+            margin-bottom: 15px;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+
+        .editable {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            width: 100%;
+            max-width: 600px;
+            height: 250px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+
+        .editable[contenteditable="true"] {
+            border: 1px solid #007BFF;
+            background-color: #f0f8ff;
+        }
+
+        .email-preview {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+        }
+
+        .email-preview h2 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Email Sender</h1>
+    <form id="emailForm">
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" placeholder="Enter recipient email" required>
+
+        <label for="subject">Select Subject:</label>
+        <select id="subject">
+            <option value="">-- Select a subject --</option>
+        </select>
+
+        <label>Email Body:</label>
+        <div id="emailBody" class="editable" contenteditable="false"></div>
+
+        <button type="button" id="editBtn">Edit</button>
+        <button type="submit">Send Email</button>
+    </form>
+
+    <div class="email-preview" id="emailPreview">
+        <h2>Email Preview</h2>
+        <p><strong>To:</strong> <span id="previewEmail">[Recipient Email]</span></p>
+        <p><strong>Subject:</strong> <span id="previewSubject">[Subject]</span></p>
+        <div><strong>Body:</strong>
+            <div id="previewBody" style="margin-top: 10px;">[Email Body]</div>
+        </div>
+    </div>
+
+    <script>
+        const subjectDropdown = document.getElementById('subject');
+        const emailBodyDiv = document.getElementById('emailBody');
+        const editButton = document.getElementById('editBtn');
+        const previewEmail = document.getElementById('previewEmail');
+        const previewSubject = document.getElementById('previewSubject');
+        const previewBody = document.getElementById('previewBody');
+
+        // Simulate JSON file data
+        const emailData = {
+            "subjects": [
+                "Meeting Reminder",
+                "Project Update",
+                "Invoice Details",
+                "Event Invitation"
+            ],
+            "bodies": {
+                "Meeting Reminder": `
+         <!DOCTYPE html>     <html lang="en">     <head><meta charset="UTF-8">      <meta name="viewport" content="width=device-width, initial-scale=1.0">      <meta http-equiv="X-UA-Compatible" content="ie=edge">      <style scoped>          .on-the-fly-behavior{            font-family: Georgia,Times,Times New Roman,serif;         box-shadow: #cccccc 0 0 10px 0; position: relative;          top: 0px;          font-weight: 100; line-height: 25px;          font-size: 14px; width: 60%; border-radius: 10px;         margin: 0 20%;  background-color:#f4f4f4;       }     @media (max-width: 755px) {          .on-the-fly-behavior {               width: 92%; border-radius: 10px; margin: 0 1%; background-color: #eee;          }     }      .elogo{         top: 0%;right: 0%;position: absolute;     }       .pad{     padding: 5px 15px;     min-width: fit-content;     background-color: #213770;     color: white;     }     ebutton {         background-color: white;margin-left: 5px; border-radius: 25px;          padding: 1px 3px; border: 1px solid #dcdcdc00; box-shadow: rgba(0, 0, 0, 0.356) 0 0 5px 0;      }      ebutton:hover {         box-shadow: rgba(0, 0, 0, 0.356) 0 0 10px 0;     }      ebutton:active{         outline: none; border: none;     }      ebutton:focus {         outline:0;     }      .espace{         padding:4%;     }      .imagehead{width:100%; border-radius:10px;}      .image180{              -webkit-transform: rotate(180deg);          -moz-transform: rotate(180deg);                -o-transform: rotate(180deg);              -ms-transform: rotate(180deg);             transform: rotate(180deg);          }      .footer{position: absolute; right: 1%; bottom: 1%; z-index: 2; width: 20%; }      </style>      </head>      <body>          <div class='on-the-fly-behavior' >             <div style="text-align: right;" >                  <img width="60px" src="https://Amposyspayment.web.app/simrecharge/img/Amposys/logo.png">                                  </div>              <section class="espace">                  Dear %customer%,                  <br>Your GPS recharge is successful.                  <br>                 Recharge details:                 <hr>                                 <div style="font-size:12px;color:grey;line-height: 130%;">                  <span style="color:#12a38b; margin-right: 10px;display:block"> <strong >Order Id :</strong> %orderid% </span>                  <span style="color:#12a38b; margin-right: 10px;display:block"> <strong >GPS Id :</strong> %device% </span>                                     <span style="color:#12a38b; margin-right: 10px;display:block"> <strong >Time :</strong> %rtime%</span>                                  <span style="color:#12a38b; margin-right: 10px;display:block"> <strong >Plan :</strong> %rplan% </span>                  <span style="color:#12a38b; margin-right: 10px;"> <strong >Amount :</strong> Rs%amount%/- </span>                  </div>                                                  <hr>                                       If you have any queries or concerns, please contact us.                   <br>                                  <strong>Email: </strong> info@Amposys.com,                     <br>                                 <strong>Whatsapp:</strong> 8050570441                  <br><br>                  Regards <br>                  Team Amposys                  <hr>                     <div style="font-size:10px;color:grey;line-height: 110%;">                                This email was sent from a notification-only address that cannot accept incoming email. Please do not reply to this message.                  </div>             </section>                            </div>      </body>      </html>
+        `,
+                "Project Update": `
+          <blockquote class="gmail_quote" style="margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div class="adM">
+	
+	
+</div><div style="margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#000000"><div class="adM"><span style="display:none"></span></div><center> 
+<div>                                                          
+		<table id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408contentOuter" style="background-color:#ffffff;background-color:#ffffff;font-size:12px;text-align:center;border:0px;padding:0px;border-collapse:collapse" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff"> 
+			<tbody><tr> 
+				<td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px;border-collapse:collapse">&nbsp;</td>
+				<td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px;border-collapse:collapse" align="center">
+					<table id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408contentInner" style="border-collapse:collapse;border:1px solid #e3dfcb;font-size:12px;border-collapse:collapse;background-color:#fcfcfc;background-color:#fcfcfc;margin:0px auto;border:0px" width="600" cellspacing="0" cellpadding="0" border="0" bgcolor="#fcfcfc"> 
+					<tbody><tr> 
+					<td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;text-align:left;border:0px;padding:0px;border-collapse:collapse;min-height:570px" valign="top" height="570">
+					    <div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408page-container">
+    <table id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408page-container" style="font-size:12px;border:0px;padding:0px;border-collapse:collapse" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tbody><tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_bdHzDxp7QLGiXx4AC_-zmQ" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+          <div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_bdHzDxp7QLGiXx4AC_-zmQ" style="word-wrap:break-word;overflow:hidden;padding-right:0px;background-color:#ffffff"><span>
+	    	<table style="font-size:12px;padding:0px;border:0px;border-collapse:collapse;word-break:break-word" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#FFFFFF">
+	  	
+            <tbody><tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:7px 15px;border-collapse:collapse;line-height:1.7;border-top:0px none;border-bottom:0px none">
+             	    		<div style="background-color:#ffffff"><p style="font-family:Arial,verdana;line-height:1.7;font-size:12px;padding:0px;margin:0;text-align:right"><font size="2" color="#484c55">Not displaying correctly?</font></p><p style="font-family:Arial,verdana;line-height:1.7;font-size:12px;padding:0px;margin:0;text-align:right"><font size="2" color="#00a982"><a alt="View in Browser" href="https://zc1.maillist-manage.com/ua/optout?od=11287ecaa0f4bd&amp;rd=14689ad1e4616a00&amp;sd=14689ad1e461674c&amp;n=11699e4c26db649" rel="noopener" style="text-decoration:underline;color:inherit" title="View in Browser" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://zc1.maillist-manage.com/ua/optout?od%3D11287ecaa0f4bd%26rd%3D14689ad1e4616a00%26sd%3D14689ad1e461674c%26n%3D11699e4c26db649&amp;source=gmail&amp;ust=1738053819324000&amp;usg=AOvVaw20J-GzAkNhLck_eh7n89Nr">View in Browser</a></font></p></div>
+			</td></tr>
+		</tbody></table>
+       	  </span></div>
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_IQH4FNccRyWMkrTQvgVi9Q" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+
+	    	<table style="font-size:12px;border:0px;padding:0px;width:100%;border-collapse:collapse;word-break:break-word;background-color:transparent" cellspacing="0" cellpadding="0" border="0" bgcolor="transparent">
+	    <tbody><tr>
+		<td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse;border-top:none none none;border-bottom:none none none">
+            	<div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_IQH4FNccRyWMkrTQvgVi9Q" style="word-wrap:break-word;overflow:hidden;padding:0px;background-color:transparent">
+			<div>
+		        <table style="font-size:12px;text-align:left;padding:0px;border:0px;border-collapse:collapse;word-break:break-word;width:100%;text-align:left" cellspacing="0" cellpadding="0" border="0" align="left">
+                    <tbody><tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;text-align:center;border:0px;padding:0px;border-collapse:collapse">
+			<img alt="" size="B" src="https://ci3.googleusercontent.com/meips/ADKq_NZRlrs7tYzxbZfw97FMtcBzMHXhVVcFq2cgubyi_BVBh5u-MigeIMVmKQk1UXM45jFOE5_Rf-_swvYm_HERBTu-14ija9tcDuxqHi6hAkGQSY6A=s0-d-e1-ft#https://campaign-image.com/zohocampaigns/holiday29_banner.png" style="border:0px solid initial;text-align:left" width="600" vspace="0" hspace="0" height="auto" align="left" class="CToWUd a6T" data-bit="iit" tabindex="0"><div class="a6S" dir="ltr" style="opacity: 0.01; left: 576.263px; top: 493.7px;"><span data-is-tooltip-wrapper="true" class="a5q" jsaction="JIbuQc:.CLIENT"><button class="VYBDae-JX-I VYBDae-JX-I-ql-ay5-ays CgzRE" jscontroller="PIVayb" jsaction="click:h5M12e; clickmod:h5M12e;pointerdown:FEiYhc;pointerup:mF5Elf;pointerenter:EX0mI;pointerleave:vpvbp;pointercancel:xyn4sd;contextmenu:xexox;focus:h06R8; blur:zjh6rb;mlnRJb:fLiPzd;" data-idom-class="CgzRE" data-use-native-focus-logic="true" jsname="hRZeKc" aria-label="Download attachment " data-tooltip-enabled="true" data-tooltip-id="tt-c119" data-tooltip-classes="AZPksf" id="" jslog="91252; u014N:cOuCgd,Kr2w4b,xr6bB; 4:WyIjbXNnLWY6MTU3ODQ5MjEzMjg3OTAwNzEwNCJd; 43:WyJpbWFnZS9qcGVnIl0."><span class="OiePBf-zPjgPe VYBDae-JX-UHGRz"></span><span class="bHC-Q" jscontroller="LBaJxb" jsname="m9ZlFb" soy-skip="" ssk="6:RWVI5c"></span><span class="VYBDae-JX-ank-Rtc0Jf" jsname="S5tZuc" aria-hidden="true"><span class="notranslate bzc-ank" aria-hidden="true"><svg viewBox="0 -960 960 960" height="20" width="20" focusable="false" class=" aoH"><path d="M480-336L288-528l51-51L444-474V-816h72v342L621-579l51,51L480-336ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72H696v-72h72v72q0,29.7-21.16,50.85T695.96-192H263.72Z"></path></svg></span></span><div class="VYBDae-JX-ano"></div></button><div class="ne2Ple-oshW8e-J9" id="tt-c119" role="tooltip" aria-hidden="true">Download</div></span></div>
+			</td></tr>
+			<tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px;text-align:left;margin:0px auto;border-collapse:collapse" width="600">
+                <div style="text-align:center;margin:0px auto;padding:0px"></div>
+			</td></tr></tbody></table>
+		</div>
+            </div>
+            </td></tr></tbody></table>
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_a00khmkkTp2STrezL1jamw" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	 
+
+	          <div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_a00khmkkTp2STrezL1jamw" style="word-wrap:break-word;overflow:hidden;background-color:transparent">
+					
+					 <table style="padding:0px;border:0px;border-collapse:collapse;font-size:5px;word-break:break-word;height:undefined" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="transparent">
+
+	                        <tbody><tr><td style="font-family:Arial,Helvetica,sans-serif;padding:0px;border:0px;border-collapse:collapse;font-size:5px;height:undefined;border-top:none none none;border-bottom:none none none">
+
+	                        &nbsp;&nbsp;&nbsp;
+
+	                        </td></tr>
+
+	                </tbody></table>
+
+	          </div>
+
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_iRkNmFYJQGSI459UM1mYkQ" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+          <div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_iRkNmFYJQGSI459UM1mYkQ"><span>
+	    	<table style="font-size:12px;padding:0px;border:0px;border-collapse:collapse;word-break:break-word" width="100%" cellspacing="0" cellpadding="0" border="0">
+	  	
+            <tbody><tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:7px 15px;border-collapse:collapse;line-height:1.7;border-top:0px none;border-bottom:0px none">
+             	    		<div style="line-height:1.7"><p style="font-family:Arial,verdana;font-size:12px;padding:0px;margin:0;line-height:1.7;text-align:center"><font size="3" face="Tahoma, Geneva, sans-serif" color="#4c4a4b"></font></p><span style="line-height:1.7"><font size="2"><p style="font-family:Arial,verdana;line-height:1.7;font-size:12px;padding:0px;margin:0;background-color:#ffffff;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:normal;letter-spacing:normal;line-height:21pt;margin:0px;padding:0px;text-align:justify;text-decoration-color:initial;text-decoration-style:initial;text-indent:0px;text-transform:none;white-space:normal;word-spacing:0px;color:#000000"><span style="line-height:1.7;text-align:left;background-color:transparent"><font style="line-height:21pt" color="#101010"></font></span></p><span><p><span></span></p></span><span><p><span>Hi,&nbsp;</span></p><p><span>&nbsp;</span></p><p><span>This is chandra Prakash. I am co-founder of&nbsp;<a href="https://zc1.maillist-manage.com/click.zc?od=11287ecaa0f4bd&amp;repDgs=14689ad1e4616a00&amp;linkDgs=14689ad1e461675a" rel="noopener" style="text-decoration:underline" title="Amposys" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://zc1.maillist-manage.com/click.zc?od%3D11287ecaa0f4bd%26repDgs%3D14689ad1e4616a00%26linkDgs%3D14689ad1e461675a&amp;source=gmail&amp;ust=1738053819324000&amp;usg=AOvVaw2hWbGaKseO7-B6BAX7qF2m"><span>Amposys</span></a>.We make <span class="il">school</span> bus <span class="il">tracking</span> <span class="il">GPS</span> <span class="il">Application</span>. This is something most advanced entirely different in technology than you might have seen. We have built it on UBER technology and want you to use and see it for a free test trial.&nbsp;</span></p></span><br></font></span><div><span style="line-height:1.7"><p style="font-family:Arial,verdana;line-height:1.7;font-size:12px;padding:0px;margin:0;background-color:#ffffff;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:normal;letter-spacing:normal;line-height:21pt;margin:0px;padding:0px;text-align:justify;text-decoration-color:initial;text-decoration-style:initial;text-indent:0px;text-transform:none;white-space:normal;word-spacing:0px;color:#000000"><span style="line-height:1.7;text-align:left;background-color:transparent"><font size="3" face="MS Serif, New York, serif"><font style="line-height:21pt" color="#101010"></font></font></span></p></span><p style="font-family:Arial,verdana;font-size:12px;padding:0px;margin:0;line-height:1.7;text-align:center"><font size="2" face="Tahoma, Geneva, sans-serif" color="#4c4a4b"></font></p></div></div>
+			</td></tr>
+		</tbody></table>
+       	  </span></div>
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_SxzLHnSWTtC7f2SdQmhfuA" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	 
+
+	          <div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_SxzLHnSWTtC7f2SdQmhfuA" style="word-wrap:break-word;overflow:hidden;background-color:transparent">
+					
+					 <table style="padding:0px;border:0px;border-collapse:collapse;font-size:5px;word-break:break-word;height:22px" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="transparent">
+
+	                        <tbody><tr><td style="font-family:Arial,Helvetica,sans-serif;padding:0px;border:0px;border-collapse:collapse;font-size:5px;height:22px;border-top:none none none;border-bottom:none none none">
+
+	                        &nbsp;&nbsp;&nbsp;
+
+	                        </td></tr>
+
+	                </tbody></table>
+
+	          </div>
+
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_GlMzwjR2Sxi6Xr_d2RCLpg" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+
+	    	<table style="font-size:12px;border:0px;padding:0px;width:100%;border-collapse:collapse;word-break:break-word;background-color:transparent" cellspacing="0" cellpadding="0" border="0" bgcolor="transparent">
+	    <tbody><tr>
+		<td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse;border-top:none none none;border-bottom:none none none">
+            	<div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_GlMzwjR2Sxi6Xr_d2RCLpg" style="word-wrap:break-word;overflow:hidden;padding:0px;background-color:transparent">
+			<div>
+		        <table style="font-size:12px;text-align:left;padding:0px;border:0px;border-collapse:collapse;word-break:break-word;width:100%;text-align:left" cellspacing="0" cellpadding="0" border="0" align="left">
+                    <tbody><tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;text-align:center;border:0px;padding:7px 15px;border-collapse:collapse">
+			<img alt="" size="C" src="https://ci3.googleusercontent.com/meips/ADKq_Na2M6Ez6VSCKNXhYwViJsgg7fMnuX5-iuE3pJ5tFocb1LKnfCMJ3JNYSgbcKWv0KtzwIxftC2Q6GAMRI-e0t9owCkoiVoZUlt7ft5dAHCOPyIFtYBfKXqg2FFZSL2rXXYNZlgk=s0-d-e1-ft#https://campaign-image.com/zohocampaigns/317674000000029019_zc_v1_picture8.png" style="border:0px solid initial;text-align:left" width="554" vspace="0" hspace="0" height="289" align="left" class="CToWUd a6T" data-bit="iit" tabindex="0"><div class="a6S" dir="ltr" style="opacity: 0.01; left: 545.263px; top: 1018.04px;"><span data-is-tooltip-wrapper="true" class="a5q" jsaction="JIbuQc:.CLIENT"><button class="VYBDae-JX-I VYBDae-JX-I-ql-ay5-ays CgzRE" jscontroller="PIVayb" jsaction="click:h5M12e; clickmod:h5M12e;pointerdown:FEiYhc;pointerup:mF5Elf;pointerenter:EX0mI;pointerleave:vpvbp;pointercancel:xyn4sd;contextmenu:xexox;focus:h06R8; blur:zjh6rb;mlnRJb:fLiPzd;" data-idom-class="CgzRE" data-use-native-focus-logic="true" jsname="hRZeKc" aria-label="Download attachment " data-tooltip-enabled="true" data-tooltip-id="tt-c118" data-tooltip-classes="AZPksf" id="" jslog="91252; u014N:cOuCgd,Kr2w4b,xr6bB; 4:WyIjbXNnLWY6MTU3ODQ5MjEzMjg3OTAwNzEwNCJd; 43:WyJpbWFnZS9qcGVnIl0."><span class="OiePBf-zPjgPe VYBDae-JX-UHGRz"></span><span class="bHC-Q" jscontroller="LBaJxb" jsname="m9ZlFb" soy-skip="" ssk="6:RWVI5c"></span><span class="VYBDae-JX-ank-Rtc0Jf" jsname="S5tZuc" aria-hidden="true"><span class="notranslate bzc-ank" aria-hidden="true"><svg viewBox="0 -960 960 960" height="20" width="20" focusable="false" class=" aoH"><path d="M480-336L288-528l51-51L444-474V-816h72v342L621-579l51,51L480-336ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72H696v-72h72v72q0,29.7-21.16,50.85T695.96-192H263.72Z"></path></svg></span></span><div class="VYBDae-JX-ano"></div></button><div class="ne2Ple-oshW8e-J9" id="tt-c118" role="tooltip" aria-hidden="true">Download</div></span></div>
+			</td></tr>
+			<tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px;text-align:left;margin:0px auto;border-collapse:collapse" width="554">
+                <div style="text-align:center;margin:0px auto;padding:0px"></div>
+			</td></tr></tbody></table>
+		</div>
+            </div>
+            </td></tr></tbody></table>
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_5-hL-69mSG6xWcOIaeLl1g" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+          <div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_5-hL-69mSG6xWcOIaeLl1g"><span>
+	    	<table style="font-size:12px;padding:0px;border:0px;border-collapse:collapse;word-break:break-word" width="100%" cellspacing="0" cellpadding="0" border="0">
+	  	
+            <tbody><tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:7px 15px;border-collapse:collapse;line-height:1.7;border-top:0px none;border-bottom:0px none">
+             	    		<div><p style="margin:0;padding:0;line-height:1.7;font-family:Arial,verdana;font-size:12px;padding:0px"><span><span style="background-color:#ffffff;color:rgba(0,0,0,0.7);display:inline!important;float:none;font-family:garamond,serif;font-size:15px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:normal;letter-spacing:normal;text-align:left;text-decoration-color:initial;text-decoration-style:initial;text-indent:0px;text-transform:none;white-space:pre-wrap;word-spacing:0px"><span></span></span></span></p><p style="margin:0;padding:0;line-height:1.7;font-family:Arial,verdana;font-size:12px;padding:0px"><span>Ask any parent about morning stress. Gettingready for work. Getting your kids ready for <span class="il">school</span>. So what if – at least whenit came to making sure your kids didn’t miss the bus – you could remove anyadded stress? No more worrying at the office if they’re standing in the dark,or cold, for an untold amount of time. No more worry if they’ve made it toschool safely. And no more worry in the afternoons, wondering if they’ve madeit home safely.</span></p><p style="margin:0;padding:0;line-height:1.7;font-family:Arial,verdana;font-size:12px;padding:0px"></p></div>
+			</td></tr>
+		</tbody></table>
+       	  </span></div>
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_JiHDQVQlQiOuV3nUOmB9gg" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+
+	    	<table cellspacing="0" cellpadding="0" border="0">
+	    <tbody><tr>
+		<td>
+            	<div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_JiHDQVQlQiOuV3nUOmB9gg">
+			<div>
+		        <table style="font-size:12px;text-align:left;padding:0px;border:0px;border-collapse:collapse;word-break:break-word;width:100%;text-align:center" cellspacing="0" cellpadding="0" border="0" align="center">
+                    <tbody><tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;text-align:center;border:0px;padding:7px 15px;border-collapse:collapse">
+			<img alt="" size="C" src="https://ci3.googleusercontent.com/meips/ADKq_NafOL_mXPwcD0nsAqWEId3NGisIlAO8zvfu7_2DsH51d54JZ_VTp9fLcc6mWOAmx3IU5UjzbXvFof7WvE5O4_8OIDShSt30340GzYe9naPD0mTzb7zrqSsrrg5ru9UGUpzl-WCN3BoLCq5J9Ihqq7YKi98=s0-d-e1-ft#https://campaign-image.com/zohocampaigns/317674000000029019_zc_v2_productheader_ce_school.png" style="border:0px solid black;text-align:center" width="413" vspace="0" hspace="0" height="100" align="middle" class="CToWUd a6T" data-bit="iit" tabindex="0"><div class="a6S" dir="ltr" style="opacity: 0.01; left: 404.263px; top: 1248.04px;"><span data-is-tooltip-wrapper="true" class="a5q" jsaction="JIbuQc:.CLIENT"><button class="VYBDae-JX-I VYBDae-JX-I-ql-ay5-ays CgzRE" jscontroller="PIVayb" jsaction="click:h5M12e; clickmod:h5M12e;pointerdown:FEiYhc;pointerup:mF5Elf;pointerenter:EX0mI;pointerleave:vpvbp;pointercancel:xyn4sd;contextmenu:xexox;focus:h06R8; blur:zjh6rb;mlnRJb:fLiPzd;" data-idom-class="CgzRE" data-use-native-focus-logic="true" jsname="hRZeKc" aria-label="Download attachment " data-tooltip-enabled="true" data-tooltip-id="tt-c117" data-tooltip-classes="AZPksf" id="" jslog="91252; u014N:cOuCgd,Kr2w4b,xr6bB; 4:WyIjbXNnLWY6MTU3ODQ5MjEzMjg3OTAwNzEwNCJd; 43:WyJpbWFnZS9qcGVnIl0."><span class="OiePBf-zPjgPe VYBDae-JX-UHGRz"></span><span class="bHC-Q" jscontroller="LBaJxb" jsname="m9ZlFb" soy-skip="" ssk="6:RWVI5c"></span><span class="VYBDae-JX-ank-Rtc0Jf" jsname="S5tZuc" aria-hidden="true"><span class="notranslate bzc-ank" aria-hidden="true"><svg viewBox="0 -960 960 960" height="20" width="20" focusable="false" class=" aoH"><path d="M480-336L288-528l51-51L444-474V-816h72v342L621-579l51,51L480-336ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72H696v-72h72v72q0,29.7-21.16,50.85T695.96-192H263.72Z"></path></svg></span></span><div class="VYBDae-JX-ano"></div></button><div class="ne2Ple-oshW8e-J9" id="tt-c117" role="tooltip" aria-hidden="true">Download</div></span></div>
+			</td></tr>
+			<tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px;text-align:left;margin:0px auto;border-collapse:collapse" width="413">
+                <div style="text-align:center;margin:0px auto;padding:0px"></div>
+			</td></tr></tbody></table>
+		</div>
+            </div>
+            </td></tr></tbody></table>
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_ENmkSsjOQH2yLJYPwrxdIg" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+          <div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_ENmkSsjOQH2yLJYPwrxdIg"><span>
+	    	<table style="font-size:12px;padding:0px;border:0px;border-collapse:collapse;word-break:break-word" width="100%" cellspacing="0" cellpadding="0" border="0">
+	  	
+            <tbody><tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:7px 15px;border-collapse:collapse;line-height:1.7;border-top:0px none;border-bottom:0px none">
+             	    		<div><p style="margin:0;padding:0;line-height:1.7;font-family:Arial,verdana;font-size:12px;padding:0px"><br></p><p style="margin:0;padding:0;line-height:1.7;font-family:Arial,verdana;font-size:12px;padding:0px">Here is your chance to get a world class IT system to your <span class="il">school</span> without any effective cost.</p><p style="margin:0;padding:0;line-height:1.7;font-family:Arial,verdana;font-size:12px;padding:0px"><span></span></p><p>&nbsp;<br></p><p><span><a alt="Video1:uSchoolDemo" href="https://zc1.maillist-manage.com/click.zc?od=11287ecaa0f4bd&amp;repDgs=14689ad1e4616a00&amp;linkDgs=14689ad1e4616758" rel="noopener" title="Video1:uSchoolDemo" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://zc1.maillist-manage.com/click.zc?od%3D11287ecaa0f4bd%26repDgs%3D14689ad1e4616a00%26linkDgs%3D14689ad1e4616758&amp;source=gmail&amp;ust=1738053819325000&amp;usg=AOvVaw00WM2MHoFzLWrEkJKJyE8R"><span>Video 1: uSchool Demo</span></a></span></p><p><span><span><span><a href="https://zc1.maillist-manage.com/click.zc?od=11287ecaa0f4bd&amp;repDgs=14689ad1e4616a00&amp;linkDgs=14689ad1e4616756" rel="noopener" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://zc1.maillist-manage.com/click.zc?od%3D11287ecaa0f4bd%26repDgs%3D14689ad1e4616a00%26linkDgs%3D14689ad1e4616756&amp;source=gmail&amp;ust=1738053819325000&amp;usg=AOvVaw0C1Ax_0vHbhZy0hhwUOb3C">Video2:&nbsp;Route Toggle</a></span></span></span></p><p><span><span><br></span></span></p><p><span>Pleasecontact me through below email for further discussion.</span></p><p><span>Regards,</span></p><p><span>Chandra Prakash</span></p><p><a href="mailto:cprakash@Amposys.com" target="_blank">cprakash@Amposys.com</a></p><br><p style="margin:0;padding:0;line-height:1.7;font-family:Arial,verdana;font-size:12px;padding:0px"></p><p style="margin:0;padding:0;line-height:1.7;font-family:Arial,verdana;font-size:12px;padding:0px"><br></p><p style="margin:0;padding:0;line-height:1.7;font-family:Arial,verdana;font-size:12px;padding:0px"><br></p></div>
+			</td></tr>
+		</tbody></table>
+       	  </span></div>
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_Rt2x0hMYS-uSqgn-WnXevQ" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	 
+
+	          <div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_Rt2x0hMYS-uSqgn-WnXevQ" style="word-wrap:break-word;overflow:hidden;background-color:transparent">
+					
+					 <table style="padding:0px;border:0px;border-collapse:collapse;font-size:5px;word-break:break-word;height:undefined" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="transparent">
+
+	                        <tbody><tr><td style="font-family:Arial,Helvetica,sans-serif;padding:0px;border:0px;border-collapse:collapse;font-size:5px;height:undefined;border-top:none none none;border-bottom:none none none">
+
+	                        &nbsp;&nbsp;&nbsp;
+
+	                        </td></tr>
+
+	                </tbody></table>
+
+	          </div>
+
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_Nt02jydqQM-Zb1y6FEAqMA" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	 
+
+	          <div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_Nt02jydqQM-Zb1y6FEAqMA" style="word-wrap:break-word;overflow:hidden;background-color:#f2f0ef">
+					
+					 <table style="padding:0px;border:0px;border-collapse:collapse;font-size:5px;word-break:break-word;height:10px" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#F2F0EF">
+
+	                        <tbody><tr><td style="font-family:Arial,Helvetica,sans-serif;padding:0px;border:0px;border-collapse:collapse;font-size:5px;height:10px;border-top:none none none;border-bottom:none none none">
+
+	                        &nbsp;&nbsp;&nbsp;
+
+	                        </td></tr>
+
+	                </tbody></table>
+
+	          </div>
+
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_fpnVWbcSRlOtfwp07dKM1A" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+          <div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_fpnVWbcSRlOtfwp07dKM1A" style="word-wrap:break-word;overflow:hidden;padding-right:0px;background-color:#f2f0ef"><span>
+	    	<table style="font-size:12px;padding:0px;border:0px;border-collapse:collapse;word-break:break-word" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#F2F0EF">
+	  	
+            <tbody><tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:7px 15px;border-collapse:collapse;line-height:1.7;border-top:0px none;border-bottom:0px none">
+             	    		<div style="background-color:rgb(242,240,239)"><p style="font-family:Arial,verdana;line-height:1.7;font-size:12px;padding:0px;margin:0;text-align:center"><img alt="" src="https://ci3.googleusercontent.com/meips/ADKq_NZSk7PZrAKqVWKITvHUpalujp-ZiNmzxMgNs75pEZ7TWnsKhNOyQFQ8PAULaNGZQ5zygeEn4xCKajUhryZaZHBtFlwoa4fx0DoOwWDV1KLmtNTtjbVaEPBFzH0mA6Dj95e4c3cjPBRK=s0-d-e1-ft#https://campaign-image.com/zohocampaigns/133052000000576008_zc_v1_holiday29_fb.png" class="CToWUd" data-bit="iit">&nbsp;<span>&nbsp;&nbsp;&nbsp;&nbsp;<img alt="" src="https://ci3.googleusercontent.com/meips/ADKq_NbmnwLfa7gRTH_arKGyEv80kLaqWcPkFO3bZZz_UUjnAaq2Nd6Zy7u12jh8mO9XTB7X0XTzmAWBMmMqS-uyTU1LVO1g-l3FGrW-X8iFWPI=s0-d-e1-ft#https://campaign-image.com/zohocampaigns/holiday29_tw.png" class="CToWUd" data-bit="iit">&nbsp;<span>&nbsp;&nbsp;&nbsp;&nbsp;<img alt="" src="https://ci3.googleusercontent.com/meips/ADKq_NZlTOK4eS91oXJ-nRLVs0N8aiHSRxF83qZLlzPDzKFiu14j8DXpU3MEuX_95Ay8KOU_t9D2tFPHjDZb8539WDNgYFkSKNsHmX4xSwFTOS0=s0-d-e1-ft#https://campaign-image.com/zohocampaigns/holiday29_in.png" class="CToWUd" data-bit="iit">&nbsp;<span>&nbsp;&nbsp;&nbsp;&nbsp;<img alt="" src="https://ci3.googleusercontent.com/meips/ADKq_NaYmtEPv4ZvyGxCJ_WOcbCJaSLW4VjrhPEkHdpYZ1dZwr5lmCZ20EGpD9EgJGZcZlY1jFDw3JtXcL_C2Eo613OmgnBDDWdULKPNT7yo17KZ=s0-d-e1-ft#https://campaign-image.com/zohocampaigns/holiday29_pin.png" class="CToWUd" data-bit="iit"></span></span></span><br></p></div>
+			</td></tr>
+		</tbody></table>
+       	  </span></div>
+</td></tr>
+<tr><td id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_V53MfqyDSj2Vxbzb3drfmg" style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px 0px;border-collapse:collapse" valign="top">
+          <div id="m_9208111532591372747m_-1470193387244970376m_4010698288677851286m_-4946454441749493520m_-7182958493640089266m_6326457264318507613m_4774101868574665838m_2811271196681315536m_-1938294637889135697m_-5794805646388334793m_5440796007339040594m_-2000623884606530435m_664349226107001167m_7635377935461997892m_-676015292320750192m_-6205814449394386619m_4142644442048455173m_2066226309614773408elm_V53MfqyDSj2Vxbzb3drfmg" style="word-wrap:break-word;overflow:hidden;padding-right:0px;background-color:#f2f0ef"><span>
+	    	<table style="font-size:12px;padding:0px;border:0px;border-collapse:collapse;word-break:break-word" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#F2F0EF">
+	  	
+            <tbody><tr><td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:7px 15px;border-collapse:collapse;line-height:1.7;border-top:0px none;border-bottom:0px none">
+             	    		<div style="background-color:#f2f0ef"><p style="font-family:Arial,verdana;line-height:1.7;font-size:12px;padding:0px;margin:0;text-align:center"><font size="2">Not interested in our messages? <a alt="Unsubscribe." href="https://zc1.maillist-manage.com/ua/optout?od=11287ecaa0f4bd&amp;rd=14689ad1e4616a00&amp;sd=14689ad1e461674c&amp;n=11699e4c26db649" rel="noopener" style="text-decoration:underline;font-size:inherit!important" title="Unsubscribe." target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://zc1.maillist-manage.com/ua/optout?od%3D11287ecaa0f4bd%26rd%3D14689ad1e4616a00%26sd%3D14689ad1e461674c%26n%3D11699e4c26db649&amp;source=gmail&amp;ust=1738053819325000&amp;usg=AOvVaw1EFaBIKBvf3kZKZP5nQKsz"><font color="#e45340">Unsubscribe.</font></a></font></p></div>
+			</td></tr>
+		</tbody></table>
+       	  </span></div>
+</td></tr>
+    </tbody></table>
+</div>
+
+					</td> 
+					</tr> 
+					</tbody></table>
+				</td> 
+				<td style="font-size:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:0px;padding:0px;border-collapse:collapse">&nbsp;</td>
+			</tr> 
+		</tbody></table> 
+</div>
+</center> 
+<img src="https://ci3.googleusercontent.com/meips/ADKq_Nbs6ZLz67gMcMLcIv07bGs7Fs_ofJeKtc02GEOtWOcn79CaQsoUt_1cb2R_qoUt5wfUTMCwSO56UCE-Gc2sAWx-2QwDaC0eWvH-qdYaFVHFn-ST_SWSqyMa2kswQrVuAMg2=s0-d-e1-ft#https://zc1.maillist-manage.com/open/od11287ecaa0f4bd_rd14689ad1e4616a00.gif" alt="" width="1" height="1" class="CToWUd" data-bit="iit" jslog="138226; u014N:xr6bB; 53:WzAsMl0."></div></blockquote>
+        `,
+                "Invoice Details": `
+          <div style="background-color: #f9e9ec; padding: 20px; border-radius: 10px;">
+            <h1 style="color: #c0392b;">Invoice Details</h1>
+            <p style="color: #8e44ad;">Dear Customer,</p>
+            <p style="color: #8e44ad;">Find the invoice details attached below.</p>
+            <p style="color: #8e44ad;">For any queries, feel free to reach out.</p>
+            <p style="color: #c0392b;">Thank you,<br>Finance Team</p>
+          </div>
+        `,
+                "Event Invitation": `
+          <div style="background-color: #e8f5e9; padding: 20px; border-radius: 10px;">
+            <h1 style="color: #27ae60;">Event Invitation</h1>
+            <p style="color: #2ecc71;">Dear Customer,</p>
+            <p style="color: #2ecc71;">You are cordially invited to our annual event.</p>
+            <p style="color: #2ecc71;">We look forward to celebrating with you.</p>
+            <p style="color: #27ae60;">Best Regards,<br>Event Team</p>
+          </div>
+        `
+            }
+        };
+
+        // Populate subject dropdown
+        emailData.subjects.forEach(subject => {
+            const option = document.createElement('option');
+            option.value = subject;
+            option.textContent = subject;
+            subjectDropdown.appendChild(option);
+        });
+
+        // Load email body based on selected subject
+        subjectDropdown.addEventListener('change', () => {
+            const selectedSubject = subjectDropdown.value;
+            emailBodyDiv.innerHTML = emailData.bodies[selectedSubject] || '';
+            updatePreview();
+        });
+
+        // Toggle content editable state
+        editButton.addEventListener('click', () => {
+            const isEditable = emailBodyDiv.getAttribute('contenteditable') === 'true';
+            emailBodyDiv.setAttribute('contenteditable', !isEditable);
+            editButton.textContent = isEditable ? 'Edit' : 'Save';
+            if (isEditable) updatePreview();
+        });
+
+        // Update preview dynamically
+        function updatePreview() {
+            previewEmail.textContent = document.getElementById('email').value || '[Recipient Email]';
+            previewSubject.textContent = subjectDropdown.value || '[Subject]';
+            previewBody.innerHTML = emailBodyDiv.innerHTML || '[Email Body]';
+        }
+
+        // Handle form submission
+        document.getElementById('emailForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const subject = subjectDropdown.value;
+            const body = emailBodyDiv.innerHTML;
+
+            if (!email || !subject) {
+                alert('Please fill out all fields.');
+                return;
+            }
+
+            console.log('Sending Email:');
+            console.log('To:', email);
+            console.log('Subject:', subject);
+            console.log('Body:', body);
+
+            alert('Email sent successfully!');
+        });
+
+        // Update preview on input changes
+        document.getElementById('email').addEventListener('input', updatePreview);
+        emailBodyDiv.addEventListener('input', updatePreview);
+    </script>
+</body>
+
+</html>

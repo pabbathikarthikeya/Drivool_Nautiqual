@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ship Fleet Analytics Dashboard</title>
+    <!-- Chart.js library for charting -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        /* Basic body styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Using Inter font */
+            margin: 20px;
+            background-color: #f5f7fa;
+            /* Light grey background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Center content horizontally */
+        }
+
+        /* Dashboard main title styling */
+        .dashboard-title {
+            text-align: center;
+            color: #2c3e50;
+            /* Dark blue-grey text */
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            /* Larger title */
+            font-weight: 700;
+        }
+
+        /* Container for rows of charts */
+        .dashboard-row {
+            display: flex;
+            flex-wrap: wrap;
+            /* Allows charts to wrap to the next line on smaller screens */
+            justify-content: center;
+            /* Center charts in the row */
+            gap: 20px;
+            /* Gap between chart containers */
+            margin-bottom: 20px;
+            width: 100%;
+            /* Take full width */
+            max-width: 1400px;
+            /* Max width for the dashboard rows */
+        }
+
+        /* Styling for individual chart containers */
+        .chart-container {
+            flex: 1 1 calc(33.33% - 60px);
+            /* Allows 3 charts per row with 20px gap */
+            min-width: 300px;
+            /* Minimum width for each chart on smaller screens */
+            max-width: calc(33.33% - 60px);
+            /* Max width for each chart */
+            background: white;
+            border-radius: 12px;
+            /* More rounded corners */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            /* More prominent shadow */
+            padding: 20px;
+            margin: 10px;
+            /* Margin around each container */
+            box-sizing: border-box;
+            /* Include padding and border in the element's total width and height */
+            transition: transform 0.2s ease-in-out;
+            /* Smooth hover effect */
+        }
+
+        .chart-container:hover {
+            transform: translateY(-5px);
+            /* Lift effect on hover */
+        }
+
+        /* Styling for chart titles within containers */
+        .chart-title {
+            font-size: 1.2em;
+            /* Slightly larger chart titles */
+            color: #34495e;
+            /* Medium blue-grey text */
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Canvas styling - Chart.js scales canvas, so we set container height */
+        .chart-container canvas {
+            max-height: 250px;
+            /* Limit height of canvas for consistent look */
+            width: 100% !important;
+            /* Ensure canvas fills container */
+            height: auto !important;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .chart-container {
+                flex: 1 1 calc(50% - 20px);
+                /* 2 charts per row on medium screens */
+                max-width: calc(50% - 20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .chart-container {
+                flex: 1 1 100%;
+                /* 1 chart per row on small screens */
+                max-width: 100%;
+                margin: 10px 0;
+                /* Adjust margin for full width */
+            }
+
+            .dashboard-row {
+                padding: 0 10px;
+                /* Add some padding to rows on small screens */
+            }
+
+            .dashboard-title {
+                font-size: 2em;
+                /* Adjust title size for small screens */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="dashboard-title">Ship Fleet Analytics Dashboard</h1>
+
+    <div class="dashboard-row">
+        <!-- Fleet Composition by Ship Type (Pie Chart) -->
+        <div class="chart-container">
+            <h3 class="chart-title">Fleet Composition by Ship Type</h3>
+            <canvas id="pieChart"></canvas>
+        </div>
+        <!-- Crew Size Distribution by Vessel Type (Donut Chart) -->
+        <div class="chart-container">
+            <h3 class="chart-title">Crew Size Distribution by Vessel Type</h3>
+            <canvas id="crewDonutChart"></canvas>
+        </div>
+        <!-- Current Operational Status (Donut Chart) -->
+        <div class="chart-container">
+            <h3 class="chart-title">Current Operational Status</h3>
+            <canvas id="statusDonutChart"></canvas>
+        </div>
+    </div>
+
+    <div class="dashboard-row">
+        <!-- Fleet Age Distribution (Bar Chart) -->
+        <div class="chart-container">
+            <h3 class="chart-title">Fleet Age Distribution</h3>
+            <canvas id="ageBarChart"></canvas>
+        </div>
+        <!-- Flag State Distribution (Donut Chart) -->
+        <div class="chart-container">
+            <h3 class="chart-title">Flag State Distribution</h3>
+            <canvas id="flagDonutChart"></canvas>
+        </div>
+        <!-- Crew Size vs. Deadweight (Scatter Plot) -->
+        <div class="chart-container">
+            <h3 class="chart-title">Crew Size vs. Deadweight</h3>
+            <canvas id="scatterPlot"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Global variable to hold the fetched ship data
+        let shipData = [];
+
+        // Define a set of consistent colors for charts
+        const chartColors = [
+            '#3498db', '#2ecc71', '#f1c40f', '#e74c3c', '#9b59b6', // Primary colors
+            '#1abc9c', '#d35400', '#c0392b', '#7f8c8d', '#f39c12', // Secondary colors
+            '#8e44ad', '#27ae60', '#c8d6e5', '#ff6b6b', '#ffa502' // Additional colors
+        ];
+
+        // Global chart instances to destroy and recreate on resize
+        let fleetCompositionChart, crewDonutChart, statusDonutChart, ageBarChart, flagDonutChart, scatterPlotChart;
+
+        /**
+         * Renders the Fleet Composition by Ship Type as a Pie Chart using Chart.js.
+         */
+        function renderFleetCompositionPieChart() {
+            if (fleetCompositionChart) fleetCompositionChart.destroy(); // Destroy existing chart
+
+            const typeCounts = {};
+            shipData.forEach(ship => {
+                typeCounts[ship.type] = (typeCounts[ship.type] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('pieChart').getContext('2d');
+            fleetCompositionChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(typeCounts),
+                    datasets: [{
+                        data: Object.values(typeCounts),
+                        backgroundColor: chartColors,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed;
+                                    }
+                                    const total = context.dataset.data.reduce((sum, val) => sum + val, 0);
+                                    const percentage = ((context.parsed / total) * 100).toFixed(1) + '%';
+                                    return label + ' (' + percentage + ')';
+                                }
+                            },
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Renders the Crew Size Distribution by Vessel Type as a Donut Chart using Chart.js.
+         */
+        function renderCrewDonutChart() {
+            if (crewDonutChart) crewDonutChart.destroy(); // Destroy existing chart
+
+            const crewSizeByType = {};
+            shipData.forEach(ship => {
+                crewSizeByType[ship.type] = (crewSizeByType[ship.type] || 0) + ship.number_of_crew;
+            });
+
+            const ctx = document.getElementById('crewDonutChart').getContext('2d');
+            crewDonutChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(crewSizeByType),
+                    datasets: [{
+                        data: Object.values(crewSizeByType),
+                        backgroundColor: chartColors,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed;
+                                    }
+                                    const total = context.dataset.data.reduce((sum, val) => sum + val, 0);
+                                    const percentage = ((context.parsed / total) * 100).toFixed(1) + '%';
+                                    return label + ' (' + percentage + ')';
+                                }
+                            },
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Renders the Current Operational Status as a Donut Chart using Chart.js.
+         */
+        function renderOperationalStatusDonutChart() {
+            if (statusDonutChart) statusDonutChart.destroy(); // Destroy existing chart
+
+            const statusCounts = {};
+            shipData.forEach(ship => {
+                statusCounts[ship.current_status] = (statusCounts[ship.current_status] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('statusDonutChart').getContext('2d');
+            statusDonutChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(statusCounts),
+                    datasets: [{
+                        data: Object.values(statusCounts),
+                        backgroundColor: ['#2ecc71', '#f1c40f', '#e74c3c', '#3498db'], // Specific colors for status
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed;
+                                    }
+                                    const total = context.dataset.data.reduce((sum, val) => sum + val, 0);
+                                    const percentage = ((context.parsed / total) * 100).toFixed(1) + '%';
+                                    return label + ' (' + percentage + ')';
+                                }
+                            },
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Renders the Fleet Age Distribution as a Bar Chart using Chart.js.
+         */
+        function renderFleetAgeBarChart() {
+            if (ageBarChart) ageBarChart.destroy(); // Destroy existing chart
+
+            const currentYear = new Date().getFullYear();
+            const ageCounts = {};
+            shipData.forEach(ship => {
+                const age = currentYear - ship.year_built;
+                ageCounts[age] = (ageCounts[age] || 0) + 1;
+            });
+
+            const sortedAges = Object.keys(ageCounts).sort((a, b) => parseInt(a) - parseInt(b));
+            const sortedCounts = sortedAges.map(age => ageCounts[age]);
+
+            const ctx = document.getElementById('ageBarChart').getContext('2d');
+            ageBarChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: sortedAges.map(age => `${age} Years`), // Add "Years" to labels
+                    datasets: [{
+                        label: 'Number of Ships',
+                        data: sortedCounts,
+                        backgroundColor: '#9b59b6', // Single color for bar chart
+                        borderColor: '#7f8c8d',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Ship Age (Years)',
+                                font: {
+                                    family: 'Inter',
+                                    size: 14
+                                }
+                            },
+                            ticks: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Ships',
+                                font: {
+                                    family: 'Inter',
+                                    size: 14
+                                }
+                            },
+                            ticks: {
+                                precision: 0, // Ensure integer ticks for count
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false // Set to false to remove legend
+                        },
+                        tooltip: {
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Renders the Flag State Distribution as a Donut Chart using Chart.js.
+         */
+        function renderFlagDonutChart() {
+            if (flagDonutChart) flagDonutChart.destroy(); // Destroy existing chart
+
+            const flagCounts = {};
+            shipData.forEach(ship => {
+                flagCounts[ship.flag] = (flagCounts[ship.flag] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('flagDonutChart').getContext('2d');
+            flagDonutChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(flagCounts),
+                    datasets: [{
+                        data: Object.values(flagCounts),
+                        backgroundColor: chartColors,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed;
+                                    }
+                                    const total = context.dataset.data.reduce((sum, val) => sum + val, 0);
+                                    const percentage = ((context.parsed / total) * 100).toFixed(1) + '%';
+                                    return label + ' (' + percentage + ')';
+                                }
+                            },
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Renders the Crew Size vs. Deadweight as a Scatter Plot using Chart.js.
+         */
+        function renderScatterPlot() {
+            if (scatterPlotChart) scatterPlotChart.destroy(); // Destroy existing chart
+
+            const scatterData = shipData.map(ship => ({
+                x: ship.deadweight_tonnage_mt,
+                y: ship.number_of_crew,
+                r: 5 + (ship.gross_tonnage_gt / Math.max(...shipData.map(d => d.gross_tonnage_gt))) * 15, // Scale radius based on GT
+                shipname: ship.shipname,
+                type: ship.type,
+                gross_tonnage_gt: ship.gross_tonnage_gt
+            }));
+
+            // Group data by ship type for different datasets
+            const datasets = [];
+            const types = [...new Set(shipData.map(ship => ship.type))];
+            types.forEach((type, index) => {
+                datasets.push({
+                    label: type,
+                    data: scatterData.filter(d => d.type === type),
+                    backgroundColor: chartColors[index % chartColors.length],
+                    borderColor: 'white',
+                    borderWidth: 1,
+                    pointStyle: 'circle' // Use circle as point style
+                });
+            });
+
+            const ctx = document.getElementById('scatterPlot').getContext('2d');
+            scatterPlotChart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            title: {
+                                display: true,
+                                text: 'Deadweight Tonnage (MT)',
+                                font: {
+                                    family: 'Inter',
+                                    size: 14
+                                }
+                            },
+                            ticks: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            position: 'left',
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Crew',
+                                font: {
+                                    family: 'Inter',
+                                    size: 14
+                                }
+                            },
+                            ticks: {
+                                precision: 0, // Ensure integer ticks for crew count
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    const dataPoint = context.raw;
+                                    return [
+                                        `Ship: ${dataPoint.shipname}`,
+                                        `Type: ${dataPoint.type}`,
+                                        `Deadweight: ${dataPoint.x} MT`,
+                                        `Crew: ${dataPoint.y}`,
+                                        `Gross Tonnage: ${dataPoint.gross_tonnage_gt}`
+                                    ];
+                                }
+                            },
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        },
+                        // Chart.js 4+ zoom plugin is typically external, removed it as it's not core.
+                        // If zoom is needed, you'd need to add 'chartjs-plugin-zoom' and register it.
+                    }
+                }
+            });
+        }
+
+
+        /**
+         * Fetches ship data from the API and then renders the charts.
+         */
+        async function initializeDashboardCharts() {
+            try {
+                // Show a loading indicator (optional, but good for UX)
+                document.querySelector('.dashboard-title').textContent = "Loading Ship Fleet Analytics...";
+
+                const apiUrl = 'https://fetch-f26bf2kkyq-as.a.run.app/?uid=hA7DjPQIuaSky4Ye92kIFM5n4j33&tenant=fleet_management&appType=shipping&page=vessel-listings';
+                const response = await fetch(apiUrl);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                shipData = await response.json();
+
+                // Once data is fetched, render all charts
+                renderFleetCompositionPieChart();
+                renderCrewDonutChart();
+                renderOperationalStatusDonutChart();
+                renderFleetAgeBarChart();
+                renderFlagDonutChart();
+                renderScatterPlot();
+
+                document.querySelector('.dashboard-title').textContent = "Ship Fleet Analytics Dashboard";
+
+            } catch (error) {
+                console.error("Error fetching ship data:", error);
+                document.querySelector('.dashboard-title').textContent = "Error Loading Dashboard Data";
+                // Optionally display an error message on the dashboard
+            }
+        }
+
+        // Call the initialization function when the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', initializeDashboardCharts);
+        // Re-initialize charts on window resize to ensure responsiveness
+        window.addEventListener('resize', initializeDashboardCharts);
+    </script>
+</body>
+
+</html>

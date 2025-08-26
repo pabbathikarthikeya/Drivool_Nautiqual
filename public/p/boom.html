@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Page Boom Barrier</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            overflow-x: hidden;
+        }
+
+        .barrier-system {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 300px;
+        }
+
+        .motor-housing {
+            position: absolute;
+            left: 20px;
+            bottom: -151px;
+            width: 80px;
+            z-index: 1;
+            height: 251px;
+            background: #444;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+
+        .support-pole {
+            position: absolute;
+            right: 50px;
+            bottom: -144px;
+            width: 20px;
+            height: 200px;
+            background: #666;
+            border-radius: 5px;
+        }
+
+        .boom-arm {
+            position: absolute;
+            left: 54px;
+            bottom: 54px;
+            width: calc(95vw - 80px);
+            height: 20px;
+            background: repeating-linear-gradient(-45deg, #ff0000, #ff0000 15px, #ffffff 15px, #ffffff 30px);
+            transform-origin: left center;
+            animation: raiseBarrier 5s infinite ease-in-out;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            border-radius: 3px;
+        }
+
+        @keyframes raiseBarrier {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(-90deg);
+            }
+        }
+
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .paused {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="controls">
+        <button onclick="toggleAnimation()">Toggle Animation</button>
+    </div>
+
+    <div class="barrier-system">
+        <div class="motor-housing"></div>
+        <div class="support-pole"></div>
+        <div class="boom-arm"></div>
+    </div>
+
+    <script>
+        function toggleAnimation() {
+            const boom = document.querySelector('.boom-arm');
+            boom.classList.toggle('paused');
+        }
+    </script>
+</body>
+
+</html>

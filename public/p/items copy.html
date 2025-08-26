@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Offerings</title>
+    <style>
+        /* Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .form-container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        input,
+        textarea,
+        select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: #f9f9f9;
+        }
+
+        input[type="file"] {
+            padding: 5px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #4CAF50;
+            background-color: #fff;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .form-footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .form-footer button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .form-footer button[type="reset"] {
+            background-color: #f44336;
+        }
+
+        .form-footer button:hover {
+            opacity: 0.9;
+        }
+
+        .form-grid textarea {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Manage Offerings</h2>
+        <form id="offeringForm">
+            <div class="form-grid">
+                <!-- Title -->
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title" placeholder="Enter title" required>
+                </div>
+                <!-- Availability -->
+                <div class="form-group">
+                    <label for="availability">Availability</label>
+                    <select id="availability" name="availability" required>
+                        <option value="" disabled selected>Select availability</option>
+                        <option value="In Stock">In Stock</option>
+                        <option value="Out of Stock">Out of Stock</option>
+                        <option value="Available on Request">Available on Request</option>
+                    </select>
+                </div>
+                <!-- Brochure -->
+                <div class="form-group">
+                    <label for="brochure">Brochure (PDF)</label>
+                    <input type="file" id="brochure" name="brochure" accept=".pdf">
+                </div>
+                <!-- Picture -->
+                <div class="form-group">
+                    <label for="picture">Picture</label>
+                    <input type="file" id="picture" name="picture" accept="image/*">
+                </div>
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="sdescription">Short Description</label>
+                    <textarea id="sdescription" name="sdescription" placeholder="Enter short description" rows="2"
+                        required></textarea>
+                </div>
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="Product">Product</option>
+                        <option value="Service">Service</option>
+                    </select>
+                </div>
+                <!-- Long Description -->
+                <div class="form-group">
+                    <label for="ldescription">Long Description</label>
+                    <textarea id="ldescription" name="ldescription" placeholder="Enter detailed description" rows="4"
+                        required></textarea>
+                </div>
+                <!-- Technical Specifications -->
+                <div class="form-group">
+                    <label for="technicalSpecifications">Technical Specifications</label>
+                    <textarea id="technicalSpecifications" name="technicalSpecifications"
+                        placeholder="Enter technical specifications" rows="4"></textarea>
+                </div>
+                <!-- Price -->
+                <div class="form-group">
+                    <label for="price">Price</label>
+                    <input type="number" id="price" name="price" placeholder="Enter price" step="0.01" min="0">
+                </div>
+            </div>
+            <!-- Form Footer -->
+            <div class="form-footer">
+                <button type="submit">Save Offering</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        // Extract URL parameters
+        function getUrlParameter(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name);
+        }
+
+        const appType = getUrlParameter("appType");
+        const tenant = getUrlParameter("tenant");
+        const page = getUrlParameter("page");
+        const uid = getUrlParameter("uid");
+        const action = getUrlParameter("action");
+        const id = getUrlParameter("id"); // Optional for some actions
+        const url = getUrlParameter("url");
+
+        // Handle form submission
+        document.getElementById("offeringForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const offeringData = {};
+            formData.forEach((value, key) => {
+                offeringData[key] = value;
+            });
+
+            if (document.getElementById('brochure').files[0]) {
+                offeringData.brochure = await fileToBase64(document.getElementById('brochure').files[0]);
+            }
+
+            if (document.getElementById('picture').files[0]) {
+                offeringData.picture = await fileToBase64(document.getElementById('picture').files[0]);
+            }
+
+            try {
+                const apiUrl = `${url}?appType=${appType}&tenant=${tenant}&page=${page}&uid=${uid}&action=${action}`;
+                const response = await fetch(apiUrl, {
+                    method: "POST",
+                    dataType: "json",
+                    body: JSON.stringify(offeringData)
+                });
+
+                if (response.ok) {
+                    alert(action === 'edit' ? "Offering updated successfully!" : "New offering created successfully!");
+                    e.target.reset();
+                } else {
+                    alert("Failed to save offering. Please try again.");
+                }
+            } catch (error) {
+                console.error("Error saving offering:", error);
+                alert("An error occurred while saving the offering.");
+            }
+        });
+
+        // Convert a file to Base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+    </script>
+</body>
+
+</html>

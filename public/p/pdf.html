@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to CSV Converter</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+</head>
+
+<body>
+    <h1>Upload PDF to Convert to CSV</h1>
+
+    <input type="file" id="pdfUpload" accept=".pdf" />
+    <button onclick="processPDF()">Convert to CSV</button>
+
+    <h2>CSV Output:</h2>
+    <pre id="csvOutput"></pre>
+
+    <script>
+        let pdfContent = [];
+
+        function processPDF() {
+            const fileInput = document.getElementById('pdfUpload');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert('Please upload a PDF file');
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+                const pdfData = new Uint8Array(event.target.result);
+
+                // Parse PDF using PDF.js
+                pdfjsLib.getDocument(pdfData).promise.then(pdf => {
+                    const numPages = pdf.numPages;
+                    let pagePromises = [];
+
+                    for (let i = 1; i <= numPages; i++) {
+                        pagePromises.push(
+                            pdf.getPage(i).then(page => {
+                                return page.getTextContent().then(textContent => {
+                                    let pageText = textContent.items.map(item => item.str).join(' ');
+                                    pdfContent.push(pageText);
+                                });
+                            })
+                        );
+                    }
+
+                    // Wait until all pages are processed
+                    Promise.all(pagePromises).then(() => {
+                        let csv = convertToCSV(pdfContent);
+                        document.getElementById('csvOutput').textContent = csv;
+
+                        // Trigger CSV download
+                        triggerDownload(csv);
+                    });
+                });
+            };
+
+            reader.readAsArrayBuffer(file);
+        }
+
+        function convertToCSV(pdfData) {
+            let csv = '';
+
+            pdfData.forEach(pageText => {
+                // Split the content by new lines to get individual rows
+                let rows = pageText.split(/\n+/); // Split by new line
+
+                rows.forEach(row => {
+                    // Use a regex pattern to split columns by space, but avoid splitting in addresses or multi-part names
+                    // This regex assumes that the pattern has numeric data followed by text for column separation.
+                    // Adjust the number of spaces in the regex to better match the data structure.
+                    let columns = row.split(/\s{2,}/); // Split by 2 or more spaces
+
+                    if (columns.length > 1) {
+                        // Join the columns into a single CSV row
+                        csv += columns.map(column => {
+                            // Remove extra spaces and escape quotes for CSV formatting
+                            return `"${column.trim().replace(/"/g, '""')}"`;
+                        }).join(',') + '\n';
+                    }
+                });
+            });
+
+            return csv;
+        }
+
+        function triggerDownload(csv) {
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'output.csv';
+            link.click();
+        }
+    </script>
+</body>
+
+</html>

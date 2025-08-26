@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enhanced Mega Menu</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .mega-menu {
+            position: relative;
+            background: #fff;
+        }
+
+        .main-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            background: #f8f8f8;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .main-menu>li {
+            position: relative;
+            flex: 1;
+            text-align: center;
+        }
+
+        .main-menu>li>a {
+            display: block;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: #333;
+            position: relative;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .main-menu>li:hover>a {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .main-menu>li.active>a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #007bff;
+        }
+
+        .sub-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 90vw;
+            max-width: 1000px;
+            padding: 20px;
+            display: flex;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .main-menu>li:hover .sub-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .left-panel {
+            flex: 0 0 220px;
+            padding-right: 20px;
+            border-right: 1px solid #eee;
+        }
+
+        .left-panel li {
+            list-style: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .left-panel li:hover,
+        .left-panel li.active {
+            background: #007bff;
+            color: white;
+        }
+
+        .left-panel li a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            padding-left: 20px;
+        }
+
+        .column-group {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .column-group.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .column {
+            flex: 1;
+            min-width: 150px;
+            margin-right: 20px;
+            margin-bottom: 20px;
+        }
+
+        .column:last-child {
+            margin-right: 0;
+        }
+
+        .column h3 {
+            margin-top: 0;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #333;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .column ul li {
+            padding: 5px 0;
+        }
+
+        .column ul li a {
+            text-decoration: none;
+            color: #555;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .column ul li a:hover {
+            color: #007bff;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+        }
+
+        .product-grid li {
+            text-align: center;
+            position: relative;
+        }
+
+        .product-grid img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 5px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .product-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        .product-grid p {
+            margin-top: 5px;
+            font-size: 0.85em;
+        }
+
+        .hot {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 0.75em;
+            position: absolute;
+            top: 5px;
+            right: 5px;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            .main-menu {
+                flex-direction: column;
+            }
+
+            .sub-menu {
+                position: static;
+                box-shadow: none;
+                width: 100%;
+                padding: 10px;
+                flex-direction: column;
+                opacity: 1;
+                transform: none;
+                pointer-events: auto;
+            }
+
+            .left-panel,
+            .right-panel {
+                border: none;
+                padding: 0;
+            }
+
+            .left-panel {
+                margin-bottom: 10px;
+            }
+
+            .main-menu>li>a::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mega-menu">
+        <ul class="main-menu" id="main-menu">
+            <!-- Dynamic -->
+        </ul>
+    </div>
+
+    <script>
+        const menuData = [
+            {
+                name: "Products",
+                key: "products",
+                categories: {
+                    "iot-sensing": {
+                        name: "IoT Sensing",
+                        columns: [
+                            {
+                                title: "IoT Sensors",
+                                items: [
+                                    { name: "Temperature Sensor", link: "#" },
+                                    { name: "Humidity Sensor", link: "#" },
+                                    { name: "Motion Detector", link: "#" }
+                                ]
+                            },
+                            {
+                                title: "Kits",
+                                items: [
+                                    { name: "Starter Kit", link: "#" },
+                                    { name: "Advanced Kit", link: "#" }
+                                ]
+                            }
+                        ]
+                    },
+                    "video-surveillance": {
+                        name: "Video Surveillance",
+                        columns: [
+                            {
+                                title: "Network Cameras",
+                                items: [
+                                    { name: "Network Camera", link: "#" },
+                                    { name: "Video Recorder", link: "#" }
+                                ]
+                            },
+                            {
+                                title: "Solar-powered Series",
+                                grid: [
+                                    {
+                                        name: "4G Solar-powered Security Camera",
+                                        img: "https://via.placeholder.com/100",
+                                        hot: true,
+                                        link: "#"
+                                    },
+                                    {
+                                        name: "4G Solar-powered ANPR Camera",
+                                        img: "https://via.placeholder.com/100",
+                                        hot: true,
+                                        link: "#"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                name: "Solutions",
+                key: "solutions"
+            },
+            {
+                name: "Success Stories",
+                key: "success-stories"
+            },
+            {
+                name: "Company",
+                key: "company"
+            },
+            {
+                name: "Partners",
+                key: "partners"
+            },
+            {
+                name: "Resources",
+                key: "resources"
+            }
+        ];
+
+        const mainMenu = document.getElementById('main-menu');
+
+        menuData.forEach(menuItem => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.textContent = menuItem.name;
+            a.href = "#";
+
+            li.appendChild(a);
+
+            if (menuItem.categories) {
+                const subMenu = document.createElement('div');
+                subMenu.classList.add('sub-menu');
+
+                const leftPanel = document.createElement('ul');
+                leftPanel.classList.add('left-panel');
+
+                const rightPanel = document.createElement('div');
+                rightPanel.classList.add('right-panel');
+
+                // Build categories
+                for (const catKey in menuItem.categories) {
+                    const cat = menuItem.categories[catKey];
+
+                    const liLeft = document.createElement('li');
+                    liLeft.dataset.category = catKey;
+                    liLeft.innerHTML = `<a href="#">${cat.name}</a>`;
+                    leftPanel.appendChild(liLeft);
+
+                    const group = document.createElement('div');
+                    group.classList.add('column-group');
+                    group.dataset.category = catKey;
+
+                    cat.columns.forEach(column => {
+                        const col = document.createElement('div');
+                        col.classList.add('column');
+
+                        if (column.title) {
+                            const h3 = document.createElement('h3');
+                            h3.textContent = column.title;
+                            col.appendChild(h3);
+                        }
+
+                        if (column.items) {
+                            const ul = document.createElement('ul');
+                            column.items.forEach(item => {
+                                const li = document.createElement('li');
+                                li.innerHTML = `<a href="${item.link}">${item.name}</a>`;
+                                ul.appendChild(li);
+                            });
+                            col.appendChild(ul);
+                        }
+
+                        if (column.grid) {
+                            const ul = document.createElement('ul');
+                            ul.classList.add('product-grid');
+                            column.grid.forEach(product => {
+                                const li = document.createElement('li');
+                                li.innerHTML = `
+                                    <a href="${product.link}">
+                                        <img src="${product.img}" alt="${product.name}">
+                                        ${product.hot ? '<span class="hot">HOT</span>' : ''}
+                                        <p>${product.name}</p>
+                                    </a>`;
+                                ul.appendChild(li);
+                            });
+                            col.appendChild(ul);
+                        }
+
+                        group.appendChild(col);
+                    });
+
+                    rightPanel.appendChild(group);
+                }
+
+                subMenu.appendChild(leftPanel);
+                subMenu.appendChild(rightPanel);
+                li.appendChild(subMenu);
+
+                // Event for hover switching
+                leftPanel.querySelectorAll('li').forEach(leftItem => {
+                    leftItem.addEventListener('mouseenter', () => {
+                        const category = leftItem.dataset.category;
+                        leftPanel.querySelectorAll('li').forEach(li => li.classList.remove('active'));
+                        leftItem.classList.add('active');
+
+                        rightPanel.querySelectorAll('.column-group').forEach(group => {
+                            if (group.dataset.category === category) {
+                                group.classList.add('active');
+                            } else {
+                                group.classList.remove('active');
+                            }
+                        });
+                    });
+                });
+
+                // Default first
+                setTimeout(() => {
+                    const firstLi = leftPanel.querySelector('li');
+                    if (firstLi) {
+                        firstLi.dispatchEvent(new Event('mouseenter'));
+                    }
+                }, 0);
+            }
+
+            mainMenu.appendChild(li);
+        });
+    </script>
+</body>
+
+</html>

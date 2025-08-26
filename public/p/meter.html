@@ -1,0 +1,3362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Meter Readings</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f3f3;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #007bff;
+        }
+
+        .tabs div {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            background-color: white;
+            color: #007bff;
+            transition: background 0.3s, color 0.3s;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            margin-right: 5px;
+            border: 1px solid #007bff;
+        }
+
+        .tabs div.active {
+            background-color: #007bff;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .expandable {
+            background-color: #e9f5ff;
+            display: none;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
+        }
+
+        .collapsed {
+            max-height: 0;
+        }
+
+        .toggle-icon {
+            cursor: pointer;
+            font-size: 20px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Water Meter Readings</h1>
+        <input type="text" id="searchBar" placeholder="Search for a flat number..." onkeyup="filterFlats()">
+
+        <div class="tabs">
+            <div data-tab="consumption-meter" onclick="switchTab('consumption-meter')" class="active">Consumption Meter
+            </div>
+            <div data-tab="supply-meter" onclick="switchTab('supply-meter')">Supply Meter</div>
+        </div>
+
+        <div id="consumption-meter"></div>
+        <div id="supply-meter" class="hidden">Supply meter data not available</div>
+    </div>
+
+    <script>
+        let consumptionData =
+        {
+            "101": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 949
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 969
+                    }
+                ]
+            },
+            "102": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 958
+                    }
+                ]
+            },
+            "103": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 945
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 981
+                    }
+                ]
+            },
+            "104": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 931
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 957
+                    }
+                ]
+            },
+            "105": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 938
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 959
+                    }
+                ]
+            },
+            "106": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 932
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 955
+                    }
+                ]
+            },
+            "107": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "108": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 936
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 974
+                    }
+                ]
+            },
+            "109": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 931
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 961
+                    }
+                ]
+            },
+            "110": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 975
+                    }
+                ]
+            },
+            "111": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 971
+                    }
+                ]
+            },
+            "112": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 969
+                    }
+                ]
+            },
+            "113": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 971
+                    }
+                ]
+            },
+            "114": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 961
+                    }
+                ]
+            },
+            "115": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 948
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 975
+                    }
+                ]
+            },
+            "116": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 961
+                    }
+                ]
+            },
+            "117": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 942
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 982
+                    }
+                ]
+            },
+            "118": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 981
+                    }
+                ]
+            },
+            "119": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 988
+                    }
+                ]
+            },
+            "120": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 937
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 964
+                    }
+                ]
+            },
+            "121": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 946
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "122": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 967
+                    }
+                ]
+            },
+            "123": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 949
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 983
+                    }
+                ]
+            },
+            "124": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 942
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 973
+                    }
+                ]
+            },
+            "125": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 983
+                    }
+                ]
+            },
+            "126": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 937
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 964
+                    }
+                ]
+            },
+            "127": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 936
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 956
+                    }
+                ]
+            },
+            "128": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "129": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 934
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 962
+                    }
+                ]
+            },
+            "130": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 946
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 967
+                    }
+                ]
+            },
+            "131": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 964
+                    }
+                ]
+            },
+            "132": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "133": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 940
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 980
+                    }
+                ]
+            },
+            "134": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 973
+                    }
+                ]
+            },
+            "135": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "136": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 938
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 977
+                    }
+                ]
+            },
+            "137": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 959
+                    }
+                ]
+            },
+            "138": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 945
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 985
+                    }
+                ]
+            },
+            "139": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 938
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 962
+                    }
+                ]
+            },
+            "140": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 938
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 975
+                    }
+                ]
+            },
+            "141": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 934
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 954
+                    }
+                ]
+            },
+            "142": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 946
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 971
+                    }
+                ]
+            },
+            "143": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "144": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 932
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 955
+                    }
+                ]
+            },
+            "145": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 937
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 975
+                    }
+                ]
+            },
+            "146": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 938
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 964
+                    }
+                ]
+            },
+            "147": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 947
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 986
+                    }
+                ]
+            },
+            "148": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 981
+                    }
+                ]
+            },
+            "149": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 934
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 960
+                    }
+                ]
+            },
+            "150": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 940
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 962
+                    }
+                ]
+            },
+            "151": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 948
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 969
+                    }
+                ]
+            },
+            "152": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 938
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 958
+                    }
+                ]
+            },
+            "153": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 931
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 961
+                    }
+                ]
+            },
+            "154": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "155": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 986
+                    }
+                ]
+            },
+            "156": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 947
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "157": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 964
+                    }
+                ]
+            },
+            "158": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 949
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 973
+                    }
+                ]
+            },
+            "159": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 946
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 971
+                    }
+                ]
+            },
+            "160": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 965
+                    }
+                ]
+            },
+            "161": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 946
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 979
+                    }
+                ]
+            },
+            "162": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 948
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 984
+                    }
+                ]
+            },
+            "163": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "164": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 985
+                    }
+                ]
+            },
+            "165": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 934
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "166": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 947
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 967
+                    }
+                ]
+            },
+            "167": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 977
+                    }
+                ]
+            },
+            "168": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "169": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 946
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 981
+                    }
+                ]
+            },
+            "170": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 940
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 964
+                    }
+                ]
+            },
+            "171": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "172": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 980
+                    }
+                ]
+            },
+            "173": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 962
+                    }
+                ]
+            },
+            "174": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 945
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 977
+                    }
+                ]
+            },
+            "175": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 973
+                    }
+                ]
+            },
+            "176": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 931
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 970
+                    }
+                ]
+            },
+            "177": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 936
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 963
+                    }
+                ]
+            },
+            "178": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 952
+                    }
+                ]
+            },
+            "179": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 933
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 953
+                    }
+                ]
+            },
+            "180": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 934
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 971
+                    }
+                ]
+            },
+            "181": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 949
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 979
+                    }
+                ]
+            },
+            "182": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 946
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "183": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 940
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 970
+                    }
+                ]
+            },
+            "184": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 937
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 969
+                    }
+                ]
+            },
+            "185": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 969
+                    }
+                ]
+            },
+            "186": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 975
+                    }
+                ]
+            },
+            "187": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 975
+                    }
+                ]
+            },
+            "188": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 938
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 963
+                    }
+                ]
+            },
+            "189": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 962
+                    }
+                ]
+            },
+            "190": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 933
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 964
+                    }
+                ]
+            },
+            "191": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 940
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 971
+                    }
+                ]
+            },
+            "192": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 949
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 982
+                    }
+                ]
+            },
+            "193": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 955
+                    }
+                ]
+            },
+            "194": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 942
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 965
+                    }
+                ]
+            },
+            "195": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 933
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 960
+                    }
+                ]
+            },
+            "196": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 936
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "197": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 947
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 979
+                    }
+                ]
+            },
+            "198": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 943
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 974
+                    }
+                ]
+            },
+            "199": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 940
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 965
+                    }
+                ]
+            },
+            "200": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 937
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 973
+                    }
+                ]
+            },
+            "201": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 981
+                    }
+                ]
+            },
+            "202": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 932
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 954
+                    }
+                ]
+            },
+            "203": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 943
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 978
+                    }
+                ]
+            },
+            "204": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "205": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 932
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 963
+                    }
+                ]
+            },
+            "206": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 971
+                    }
+                ]
+            },
+            "207": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 943
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 973
+                    }
+                ]
+            },
+            "208": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 977
+                    }
+                ]
+            },
+            "209": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 943
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 965
+                    }
+                ]
+            },
+            "210": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 978
+                    }
+                ]
+            },
+            "211": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 943
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "212": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 950
+                    }
+                ]
+            },
+            "213": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 942
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 967
+                    }
+                ]
+            },
+            "214": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 966
+                    }
+                ]
+            },
+            "215": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 962
+                    }
+                ]
+            },
+            "216": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 946
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "217": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 946
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 984
+                    }
+                ]
+            },
+            "218": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 980
+                    }
+                ]
+            },
+            "219": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 966
+                    }
+                ]
+            },
+            "220": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 931
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 956
+                    }
+                ]
+            },
+            "221": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 971
+                    }
+                ]
+            },
+            "222": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 946
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 969
+                    }
+                ]
+            },
+            "223": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 970
+                    }
+                ]
+            },
+            "224": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 977
+                    }
+                ]
+            },
+            "225": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 960
+                    }
+                ]
+            },
+            "226": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 940
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 960
+                    }
+                ]
+            },
+            "227": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 964
+                    }
+                ]
+            },
+            "228": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 980
+                    }
+                ]
+            },
+            "229": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 943
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 982
+                    }
+                ]
+            },
+            "230": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 933
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 953
+                    }
+                ]
+            },
+            "231": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 948
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 985
+                    }
+                ]
+            },
+            "232": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 948
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 973
+                    }
+                ]
+            },
+            "233": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 958
+                    }
+                ]
+            },
+            "234": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 938
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 960
+                    }
+                ]
+            },
+            "235": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 961
+                    }
+                ]
+            },
+            "236": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 983
+                    }
+                ]
+            },
+            "237": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 958
+                    }
+                ]
+            },
+            "238": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 945
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 971
+                    }
+                ]
+            },
+            "239": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 962
+                    }
+                ]
+            },
+            "240": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 943
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 981
+                    }
+                ]
+            },
+            "241": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 932
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 953
+                    }
+                ]
+            },
+            "242": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 943
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 973
+                    }
+                ]
+            },
+            "243": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 931
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 964
+                    }
+                ]
+            },
+            "244": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 947
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 967
+                    }
+                ]
+            },
+            "245": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 936
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 957
+                    }
+                ]
+            },
+            "246": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 978
+                    }
+                ]
+            },
+            "247": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 955
+                    }
+                ]
+            },
+            "248": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 970
+                    }
+                ]
+            },
+            "249": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 936
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "250": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 937
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 969
+                    }
+                ]
+            },
+            "251": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 945
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 981
+                    }
+                ]
+            },
+            "252": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "253": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 945
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "254": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 949
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 975
+                    }
+                ]
+            },
+            "255": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 931
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 953
+                    }
+                ]
+            },
+            "256": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 963
+                    }
+                ]
+            },
+            "257": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 934
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 967
+                    }
+                ]
+            },
+            "258": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 948
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 985
+                    }
+                ]
+            },
+            "259": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 958
+                    }
+                ]
+            },
+            "260": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 970
+                    }
+                ]
+            },
+            "261": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 945
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "262": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 983
+                    }
+                ]
+            },
+            "263": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "264": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 940
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 965
+                    }
+                ]
+            },
+            "265": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 973
+                    }
+                ]
+            },
+            "266": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 937
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 959
+                    }
+                ]
+            },
+            "267": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 948
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 988
+                    }
+                ]
+            },
+            "268": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 942
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 976
+                    }
+                ]
+            },
+            "269": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 960
+                    }
+                ]
+            },
+            "270": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 933
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 959
+                    }
+                ]
+            },
+            "271": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 934
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 963
+                    }
+                ]
+            },
+            "272": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 970
+                    }
+                ]
+            },
+            "273": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 940
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 960
+                    }
+                ]
+            },
+            "274": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 978
+                    }
+                ]
+            },
+            "275": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 949
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 989
+                    }
+                ]
+            },
+            "276": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "277": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 938
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 966
+                    }
+                ]
+            },
+            "278": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 981
+                    }
+                ]
+            },
+            "279": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 946
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 986
+                    }
+                ]
+            },
+            "280": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 950
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 976
+                    }
+                ]
+            },
+            "281": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 948
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 988
+                    }
+                ]
+            },
+            "282": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 980
+                    }
+                ]
+            },
+            "283": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 949
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 975
+                    }
+                ]
+            },
+            "284": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 949
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 970
+                    }
+                ]
+            },
+            "285": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 971
+                    }
+                ]
+            },
+            "286": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 943
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 978
+                    }
+                ]
+            },
+            "287": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 940
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 976
+                    }
+                ]
+            },
+            "288": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 948
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 969
+                    }
+                ]
+            },
+            "289": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 938
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 968
+                    }
+                ]
+            },
+            "290": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 935
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 958
+                    }
+                ]
+            },
+            "291": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 966
+                    }
+                ]
+            },
+            "292": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 941
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 970
+                    }
+                ]
+            },
+            "293": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 944
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 967
+                    }
+                ]
+            },
+            "294": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 940
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 970
+                    }
+                ]
+            },
+            "295": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 945
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 971
+                    }
+                ]
+            },
+            "296": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 930
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 952
+                    }
+                ]
+            },
+            "297": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 943
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 981
+                    }
+                ]
+            },
+            "298": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 939
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 972
+                    }
+                ]
+            },
+            "299": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 938
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 966
+                    }
+                ]
+            },
+            "300": {
+                "begMonthReading": 900,
+                "readings": [
+                    {
+                        "date": "01-Feb-2025",
+                        "reading": 948
+                    },
+                    {
+                        "date": "02-Feb-2025",
+                        "reading": 976
+                    }
+                ]
+            }
+        }
+
+
+
+        const supplyData = [
+            {
+                vendor: "Kaveri",
+                readings: [
+                    { date: "10-Feb-2025", startReading: 3200, endReading: 3421 },
+                    { date: "09-Feb-2025", startReading: 3000, endReading: 3200 }
+                ]
+            },
+            {
+                vendor: "Vendor 1",
+                readings: [
+                    { date: "11-Feb-2025", startReading: 3421, endReading: 3600 },
+                    { date: "10-Feb-2025", startReading: 3300, endReading: 3421 }
+                ]
+            }
+        ];
+        function filterFlats() {
+            let input = document.getElementById('searchBar').value.toLowerCase();
+            let table = document.getElementById('consumption-meter');
+
+            if (!table) return; // Prevent errors if the table isn't rendered yet
+
+            let rows = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < rows.length; i++) {
+                let flatNo = rows[i].getElementsByTagName('td')[0];
+                if (flatNo) {
+                    let textValue = flatNo.textContent || flatNo.innerText;
+                    rows[i].style.display = textValue.toLowerCase().includes(input) ? "" : "none";
+                }
+            }
+        }
+
+
+
+        let chartInstances = {};
+
+        function switchTab(tab) {
+            document.getElementById('consumption-meter').classList.add('hidden');
+            document.getElementById('supply-meter').classList.add('hidden');
+            document.getElementById(tab).classList.remove('hidden');
+
+            document.querySelectorAll('.tabs div').forEach(tabElement => {
+                tabElement.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+        }
+
+
+        function renderConsumptionData() {
+            let tableHTML = `
+             <span class="toggle-icon" onclick="toggleGraph('consumptionChart')">📊</span>
+            <div class="chart-container">
+                    <canvas id="consumptionChart"></canvas>
+            </div>
+            <span class="toggle-icon" onclick="toggleGraph('consolidated-bar-chart')">📊</span>
+              <div class="chart-container">
+                    <canvas id="consolidated-bar-chart"></canvas>
+            </div>
+        <table>
+        <thead>
+        <tr><th>Flat No</th><th>Latest Date</th><th>Latest Reading</th><th>Month to Date</th></tr>
+        </thead>
+        <tbody>`;
+
+            for (let flat in consumptionData) {
+                let flatData = consumptionData[flat];
+                let latest = flatData.readings[flatData.readings.length - 1];
+                let monthToDate = latest.reading - flatData.begMonthReading; // Calculate MTD
+
+                tableHTML += `<tr onclick="toggleHistory(${flat})">
+            <td>${flat}</td>
+            <td>${latest.date}</td>
+            <td>${latest.reading} m³</td>
+            <td>${monthToDate} m³</td>
+        </tr>`;
+
+                tableHTML += `<tr id="history-${flat}" class="expandable hidden">
+            <td colspan="4">
+                <div>${flatData.readings.map(entry => {
+                    let mtd = entry.reading - flatData.begMonthReading;
+                    return `<div style="padding: 5px;">${entry.date}: ${entry.reading} m³ : ${mtd} m³</div>`;
+                }).join('')}</div>
+               <div class="chart-container">
+                    <canvas id="line-chart-${flat}"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="bar-chart-${flat}"></canvas>
+                </div>
+            </td>
+        </tr>`;
+            }
+
+            tableHTML += `</tbody></table>`;
+            document.getElementById('consumption-meter').innerHTML = tableHTML;
+            function getConsumptionData(data) {
+                let consumption = {};
+                for (let meter in data) {
+                    let readings = data[meter].readings;
+                    let totalConsumption = readings[readings.length - 1].reading - data[meter].begMonthReading;
+                    consumption[meter] = totalConsumption;
+                }
+                return consumption;
+            }
+
+            let consumptionValues = getConsumptionData(consumptionData);
+
+            // Create Bar Chart using Chart.js
+            const ctx = document.getElementById('consumptionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(consumptionValues),
+                    datasets: [{
+                        label: 'Month-to-Date Consumption',
+                        data: Object.values(consumptionValues),
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'x',
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            function drawConsolidatedChart() {
+                let ctx = document.getElementById(`consolidated-bar-chart`).getContext('2d');
+
+                let dates = [...new Set(Object.values(consumptionData).flatMap(flat => flat.readings.map(r => r.date)))];
+
+                let consolidatedData = dates.map(date => {
+                    return Object.values(consumptionData).reduce((total, flat) => {
+                        let entry = flat.readings.find(r => r.date === date);
+                        if (entry) {
+                            let prevReadingIndex = flat.readings.findIndex(r => r.date === date) - 1;
+                            let prevReading = prevReadingIndex >= 0 ? flat.readings[prevReadingIndex].reading : flat.begMonthReading;
+                            return total + (entry.reading - prevReading);
+                        }
+                        return total;
+                    }, 0);
+                });
+
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: dates,
+                        datasets: [{
+                            label: 'Daily Consolidated Consumption (All Flats)',
+                            data: consolidatedData,
+                            backgroundColor: '#ff5733',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { title: { display: true, text: 'Date' } },
+                            y: { title: { display: true, text: 'Total Daily Consumption (m³)' } }
+                        }
+                    }
+                });
+            }
+            drawConsolidatedChart();
+
+
+        }
+
+        function toggleGraph(chartId) {
+            const containers = document.querySelectorAll(".chart-container");
+            if (containers.style.display === "none") {
+                containers.style.display = "block";
+            } else {
+                containers.style.display = "none";
+            }
+            // const containers = document.querySelectorAll(".chart-container");
+            containers.forEach(container => {
+                container.classList.toggle("collapsed");
+            });
+        }
+        function toggleHistory(flat) {
+            let historyRow = document.getElementById(`history-${flat}`);
+            if (historyRow.style.display === 'none' || historyRow.style.display === '') {
+                historyRow.style.display = 'table-row';
+                setTimeout(() => drawChart(flat), 50); // Allow DOM update
+            } else {
+                historyRow.style.display = 'none';
+                if (chartInstances[flat]) {
+                    chartInstances[flat].forEach(chart => chart.destroy());
+                    delete chartInstances[flat];
+                }
+            }
+        }
+
+        function drawChart(flat) {
+            if (chartInstances[flat]) {
+                chartInstances[flat].forEach(chart => chart.destroy());
+            }
+
+            let ctxLine = document.getElementById(`line-chart-${flat}`).getContext('2d');
+            let ctxBar = document.getElementById(`bar-chart-${flat}`).getContext('2d');
+
+            let flatData = consumptionData[flat];
+            let labels = flatData.readings.map(entry => entry.date);
+            let readings = flatData.readings.map(entry => entry.reading);
+            let dailyConsumption = flatData.readings.map((entry, index) => {
+                let prevReading = index === 0 ? flatData.begMonthReading : flatData.readings[index - 1].reading;
+                return entry.reading - prevReading;
+            });
+
+            let lineChart = new Chart(ctxLine, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: `Flat ${flat} Meter Readings`,
+                        data: readings,
+                        borderColor: '#007bff',
+                        borderWidth: 2,
+                        fill: false,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Date' } },
+                        y: { title: { display: true, text: 'Meter Reading (m³)' } }
+                    }
+                }
+            });
+
+            let barChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: `Flat ${flat} Daily Consumption`,
+                        data: dailyConsumption,
+                        backgroundColor: '#28a745',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Date' } },
+                        y: { title: { display: true, text: 'Daily Consumption (m³)' } }
+                    }
+                }
+            });
+
+            chartInstances[flat] = [lineChart, barChart];
+        }
+
+
+
+        // function drawChart(flat) {
+        //     if (chartInstances[flat]) {
+        //         chartInstances[flat].destroy();
+        //     }
+
+        //     let ctx = document.getElementById(`chart-${flat}`).getContext('2d');
+        //     chartInstances[flat] = new Chart(ctx, {
+        //         type: 'line',
+        //         data: {
+        //             labels: consumptionData[flat].readings.map(entry => entry.date),
+        //             datasets: [{
+        //                 label: `Flat ${flat} Consumption`,
+        //                 data: consumptionData[flat].readings.map(entry => entry.reading),
+        //                 borderColor: '#007bff',
+        //                 borderWidth: 2,
+        //                 fill: false,
+        //                 tension: 0.1
+        //             }]
+        //         },
+        //         options: {
+        //             responsive: true,
+        //             maintainAspectRatio: false,
+        //             animation: {
+        //                 duration: 300
+        //             },
+        //             scales: {
+        //                 x: {
+        //                     type: 'category',
+        //                     title: { display: true, text: 'Date' },
+        //                     ticks: {
+        //                         autoSkip: false,
+        //                         maxRotation: 45,
+        //                         minRotation: 45
+        //                     }
+        //                 },
+        //                 y: {
+        //                     beginAtZero: false,
+        //                     title: { display: true, text: 'Consumption (m³)' }
+        //                 }
+        //             }
+        //         }
+        //     });
+        // }
+
+
+        // function renderSupplyData() {
+        //     let tableHTML = `<table>
+        // <thead>
+        //     <tr><th>Vendor</th><th>Date</th><th>Start Reading</th><th>End Reading</th></tr>
+        // </thead>
+        // <tbody>`;
+
+        //     supplyData.forEach(entry => {
+        //         entry.readings.forEach(reading => {
+        //             tableHTML += `<tr>
+        //         <td>${entry.vendor}</td>
+        //         <td>${reading.date}</td>
+        //         <td>${reading.startReading}</td>
+        //         <td>${reading.endReading}</td>
+        //     </tr>`;
+        //         });
+        //     });
+
+        //     tableHTML += `</tbody></table>`;
+        //     document.getElementById('supply-meter').innerHTML = tableHTML;
+        // }
+
+        // function renderConsumptionData() {
+        //     let tableHTML = `<table>
+        //         <thead>
+        //         <tr><th>Flat No</th><th>Latest Date</th><th>Latest Reading</th><th>Month to Date</th></tr>
+        //         </thead>
+        //         <tbody>`;
+
+        //     for (let flat in consumptionData) {
+        //         let latest = consumptionData[flat][consumptionData[flat].length - 1];
+        //         tableHTML += `<tr onclick="toggleHistory(${flat})">
+        //             <td>${flat}</td>
+        //             <td>${latest.date}</td>
+        //             <td>${latest.reading} m³</td>
+        //             <td>${latest.monthToDate} m³</td>
+        //         </tr>`;
+        //         tableHTML += `<tr id="history-${flat}" class="expandable hidden">
+        //             <td colspan="4">
+        //                 <div>${consumptionData[flat].map(entry =>
+        //             `<div style="padding: 5px;">${entry.date}: ${entry.reading} m³ : ${entry.monthToDate} m³</div>`
+        //         ).join('')}</div>
+        //                 <div class="chart-container">
+        //                     <canvas id="chart-${flat}"></canvas>
+        //                 </div>
+        //             </td>
+        //         </tr>`;
+        //     }
+
+        //     tableHTML += `</tbody></table>`;
+        //     document.getElementById('consumption-meter').innerHTML = tableHTML;
+        // }
+
+        // function toggleHistory(flat) {
+        //     let historyRow = document.getElementById(`history-${flat}`);
+        //     if (historyRow.style.display === 'none' || historyRow.style.display === '') {
+        //         historyRow.style.display = 'table-row';
+        //         setTimeout(() => drawChart(flat), 50); // Allow DOM update
+        //     } else {
+        //         historyRow.style.display = 'none';
+        //         if (chartInstances[flat]) {
+        //             chartInstances[flat].destroy();
+        //             delete chartInstances[flat];
+        //         }
+        //     }
+        // }
+
+        // function drawChart(flat) {
+        //     if (chartInstances[flat]) {
+        //         chartInstances[flat].destroy();
+        //     }
+
+        //     let ctx = document.getElementById(`chart-${flat}`).getContext('2d');
+        //     chartInstances[flat] = new Chart(ctx, {
+        //         type: 'line',
+        //         data: {
+        //             labels: consumptionData[flat].map(entry => entry.date),
+        //             datasets: [{
+        //                 label: `Flat ${flat} Consumption`,
+        //                 data: consumptionData[flat].map(entry => entry.reading),
+        //                 borderColor: '#007bff',
+        //                 borderWidth: 2,
+        //                 fill: false,
+        //                 tension: 0.1
+        //             }]
+        //         },
+        //         options: {
+        //             responsive: true,
+        //             maintainAspectRatio: false,
+        //             animation: {
+        //                 duration: 300
+        //             },
+        //             scales: {
+        //                 x: {
+        //                     type: 'category',
+        //                     title: { display: true, text: 'Date' },
+        //                     ticks: {
+        //                         autoSkip: false,
+        //                         maxRotation: 45,
+        //                         minRotation: 45
+        //                     }
+        //                 },
+        //                 y: {
+        //                     beginAtZero: false,
+        //                     title: { display: true, text: 'Consumption (m³)' }
+        //                 }
+        //             }
+        //         }
+        //     });
+        // }
+
+
+        // function renderSupplyData() {
+        //     if (!document.getElementById("supply-container")) {
+        //         const container = document.createElement("div");
+        //         container.id = "supply-container";
+        //         container.innerHTML = `<div id="supply-meter"></div><div id="historical-data"></div><canvas id="supplyChart"></canvas>`;
+        //         document.body.appendChild(container);
+        //     }
+
+        //     let tableHTML = `<table>
+        // <thead>
+        //     <tr><th>Vendor</th><th>Date</th><th>Start Reading</th><th>End Reading</th></tr>
+        // </thead>
+        // <tbody>`;
+
+        //     supplyData.forEach(entry => {
+        //         const latestReading = entry.readings[0]; // Assuming latest reading is the first in the array
+
+        //         tableHTML += `<tr onclick="displayHistoricalData('${entry.vendor}')">
+        //     <td>${entry.vendor}</td>
+        //     <td>${latestReading.date}</td>
+        //     <td>${latestReading.startReading}</td>
+        //     <td>${latestReading.endReading}</td>
+        // </tr>`;
+        //     });
+
+        //     tableHTML += `</tbody></table>`;
+        //     document.getElementById('supply-meter').innerHTML = tableHTML;
+        // }
+        // // Function to show historical data (both table & graph)
+        // function displayHistoricalData(vendorName) {
+        //     const vendor = supplyData.find(entry => entry.vendor === vendorName);
+        //     if (!vendor) return;
+
+        //     // Build historical table
+        //     let historicalTableHTML = `<h3>Historical Data for ${vendorName}</h3><table>
+        // <thead>
+        //     <tr><th>Date</th><th>Start Reading</th><th>End Reading</th></tr>
+        // </thead>
+        // <tbody>`;
+
+        //     vendor.readings.forEach(reading => {
+        //         historicalTableHTML += `<tr>
+        //     <td>${reading.date}</td>
+        //     <td>${reading.startReading}</td>
+        //     <td>${reading.endReading}</td>
+        // </tr>`;
+        //     });
+
+        //     historicalTableHTML += `</tbody></table>`;
+        //     document.getElementById('historical-data').innerHTML = historicalTableHTML;
+
+        //     // Extract numerical data for graphing
+        //     const historicalData = vendor.readings.map(reading => ({
+        //         date: reading.date,
+        //         start: parseInt(reading.startReading),
+        //         end: parseInt(reading.endReading)
+        //     }));
+
+        //     renderSupplyGraph(historicalData, vendorName);
+        // }
+
+        // // Placeholder function for graph rendering
+        // function renderSupplyGraph(data, vendor) {
+        //     const canvas = document.getElementById('supplyChart');
+        //     const ctx = canvas.getContext('2d');
+
+        //     // Clear existing graph
+        //     // if (window.supplyChart) window.supplyChart.destroy();
+
+        //     // Use Chart.js to render the graph
+        //     window.supplyChart = new Chart(ctx, {
+        //         type: 'line',
+        //         data: {
+        //             labels: data.map(d => d.date), // Dates as x-axis
+        //             datasets: [
+        //                 {
+        //                     label: 'Start Reading',
+        //                     data: data.map(d => d.start),
+        //                     borderColor: 'blue',
+        //                     fill: false,
+        //                 },
+        //                 {
+        //                     label: 'End Reading',
+        //                     data: data.map(d => d.end),
+        //                     borderColor: 'green',
+        //                     fill: false,
+        //                 }
+        //             ]
+        //         },
+        //         options: {
+        //             responsive: true,
+        //             plugins: {
+        //                 legend: {
+        //                     position: 'top',
+        //                 },
+        //                 title: {
+        //                     display: true,
+        //                     text: `Historical Data for ${vendor}`
+        //                 }
+        //             }
+        //         }
+        //     });
+        // }
+
+        // Initial render
+
+        function renderSupplyData() {
+            let tableHTML = `<table>
+        <thead>
+            <tr><th>Vendor</th><th>Latest Date</th><th>Start Reading</th><th>End Reading</th></tr>
+        </thead>
+        <tbody>`;
+
+            supplyData.forEach(entry => {
+                const latestReading = entry.readings[0]; // Assuming the latest reading is first
+
+                tableHTML += `<tr onclick="toggleSupplyHistory('${entry.vendor}')">
+            <td>${entry.vendor}</td>
+            <td>${latestReading.date}</td>
+            <td>${latestReading.startReading}</td>
+            <td>${latestReading.endReading}</td>
+        </tr>`;
+
+                // Expandable row for historical data and chart
+                tableHTML += `<tr id="history-${entry.vendor}" class="expandable hidden">
+            <td colspan="4">
+                <div>${entry.readings.map(reading =>
+                    `<div style="padding: 5px;">${reading.date}: ${reading.startReading} m³ → ${reading.endReading} m³ →  ${reading.endReading - reading.startReading} m³</div>`
+                ).join('')}</div>
+                <div class="chart-container">
+                    <canvas id="chart-${entry.vendor}"></canvas>
+                </div>
+            </td>
+        </tr>`;
+            });
+
+            tableHTML += `</tbody></table>`;
+            document.getElementById('supply-meter').innerHTML = tableHTML;
+        }
+
+        // Function to toggle history and show the graph
+        function toggleSupplyHistory(vendor) {
+            let historyRow = document.getElementById(`history-${vendor}`);
+            if (historyRow.style.display === 'none' || historyRow.style.display === '') {
+                historyRow.style.display = 'table-row';
+                setTimeout(() => drawSupplyChart(vendor), 50); // Allow DOM update before drawing the chart
+            } else {
+                historyRow.style.display = 'none';
+                if (chartInstances[vendor]) {
+                    chartInstances[vendor].destroy();
+                    delete chartInstances[vendor];
+                }
+            }
+        }
+
+        // Function to draw graph using Chart.js
+        function drawSupplyChart(vendor) {
+            const vendorData = supplyData.find(entry => entry.vendor === vendor);
+            if (!vendorData) return;
+
+            const dataPoints = vendorData.readings.map(reading => ({
+                date: reading.date,
+                start: parseInt(reading.startReading),
+                end: parseInt(reading.endReading)
+            }));
+
+            const canvas = document.getElementById(`chart-${vendor}`);
+            const ctx = canvas.getContext('2d');
+
+            // Destroy previous chart if exists
+            if (chartInstances[vendor]) {
+                chartInstances[vendor].destroy();
+            }
+
+            // Create new chart
+            chartInstances[vendor] = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dataPoints.map(d => d.date), // X-axis: Dates
+                    datasets: [
+                        {
+                            label: 'Start Reading',
+                            data: dataPoints.map(d => d.start),
+                            borderColor: 'blue',
+                            fill: false
+                        },
+                        {
+                            label: 'End Reading',
+                            data: dataPoints.map(d => d.end),
+                            borderColor: 'green',
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: { display: true, text: `Historical Data for ${vendor}` }
+                    }
+                }
+            });
+        }
+
+
+        renderConsumptionData();
+        renderSupplyData();
+    </script>
+</body>
+
+</html>

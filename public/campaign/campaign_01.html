@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse Polio Campaign</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, white, lightgreen, lightblue);
+            text-align: center;
+        }
+
+        header {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1.5rem;
+            width: 100%;
+            text-align: center;
+            position: fixed;
+            top: 62px;
+        }
+
+        .center-image {
+            width: 40%;
+            /* Slightly reduced for better layout */
+            height: auto;
+            margin: 80px auto 20px auto;
+            /* Add space below header */
+        }
+
+        .campaign-text {
+            font-size: 1.2rem;
+            color: #333;
+            margin: 10px 20px;
+            padding: 0 20px;
+        }
+
+        .bottom-image {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: auto;
+        }
+
+        .top-image {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            /* Occupies full width */
+            height: auto;
+            /* Maintains aspect ratio */
+        }
+    </style>
+</head>
+
+<body>
+    <header>Pulse Polio Immunization</header>
+
+    <!-- Center Image -->
+    <img src="https://png.pngtree.com/png-clipart/20211009/original/pngtree-greeting-of-world-polio-day-png-image_6846656.png"
+        alt="Pulse Polio Logo" class="center-image">
+
+    <!-- Campaign Text -->
+    <div class="campaign-text">
+        "Two drops of life for every child." <br>
+        Join us on <strong>Sunday, January 28</strong>, to ensure every child under 5 years is vaccinated against Polio.
+    </div>
+    <img src="https://admintrek.web.app/asset/icon/bottom.jpeg" alt="top Image" class="top-image">
+    <!-- Bottom Image -->
+    <img src="https://assets.telegraphindia.com/telegraph/2020/Nov/1606423625_polio-drop-1.jpg"
+        alt="Vaccination Camp Image" class="bottom-image">
+</body>
+
+</html>

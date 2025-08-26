@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Crew Tenure Visualization</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Crew Tenure Visualization</h1>
+
+        <div class="controls">
+            <div>
+                <label for="shipFilter">Filter by Ship:</label>
+                <select id="shipFilter">
+                    <option value="all">All Ships</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="rankFilter">Filter by Rank:</label>
+                <select id="rankFilter">
+                    <option value="all">All Ranks</option>
+                </select>
+            </div>
+
+            <button id="forecastBtn">Show Forecast Requirements</button>
+            <button id="addCrewBtn">Add New Crew Member</button>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color tenure-current"></div>
+                <span>Current Assignment</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #e2e8f0;"></div>
+                <span>Signed Off</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color tenure-future"></div>
+                <span>Future Assignment</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color tenure-leave"></div>
+                <span>Leave</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color tenure-training"></div>
+                <span>Training</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color promotion"></div>
+                <span>Promotion</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color tenure-overstay"></div>
+                <span>Overstay</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color tenure-approaching-signoff"></div>
+                <span>Approaching Signoff</span>
+            </div>
+        </div>
+
+        <div class="sync-scroll">
+            <div class="scroll-container" id="timelineContainer">
+                <!-- <div class="scroll-hint">← Scroll horizontally to view past and future periods →</div> -->
+                <div class="timeline" id="timeline"></div>
+                <div class="timeline-indicator" id="timelineIndicator"></div>
+                <div class="timeline-indicator-label" id="timelineIndicatorLabel"></div>
+            </div>
+
+            <div class="chart-scroll-container" id="chartContainer">
+                <div class="chart-content">
+                    <div class="fixed-columns">
+                        <div class="header-row">
+                            <div class="header-name">Crew Name</div>
+                            <div class="header-rank">Rank</div>
+                            <div class="header-ship">Current Ship</div>
+                        </div>
+                        <div id="fixedCrewInfo"></div>
+                    </div>
+                    <div class="scrollable-columns" id="scrollable-columns">
+                        <div class="header-row">
+                            <div class="header-tenure">Tenure Timeline</div>
+                            <div class="header-duration">Duration</div>
+                        </div>
+                        <div id="scrollableCrewInfo"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="forecastResults">
+            <h2>Forecasted Crew Requirements</h2>
+            <div id="forecastChart"></div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip" style="display: none;"></div>
+
+    <!-- Crew Modal -->
+    <div id="crewModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add New Crew Member</h2>
+            <form id="crewForm">
+                <input type="hidden" id="crewId">
+
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nationality">Nationality:</label>
+                    <input type="text" id="nationality">
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth:</label>
+                    <input type="date" id="dob">
+                </div>
+
+                <div class="form-group">
+                    <label for="rank">Rank:</label>
+                    <input type="text" id="rank" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="license">License Number:</label>
+                    <input type="text" id="license">
+                </div>
+
+                <h3>Current Assignments</h3>
+                <div id="onboardPeriods">
+                    <!-- Current assignments will be added here -->
+                </div>
+                <button type="button" id="addOnboardPeriod">Add Current Assignment</button>
+
+                <h3>Past Voyages</h3>
+                <div id="pastVoyagePeriods">
+                    <!-- Past voyages will be added here -->
+                </div>
+                <button type="button" id="addPastVoyagePeriod">Add Past Voyage</button>
+
+                <h3>Training Periods</h3>
+                <div id="trainingPeriods">
+                    <!-- Training will be added here -->
+                </div>
+                <button type="button" id="addTrainingPeriod">Add Training Period</button>
+
+                <div class="form-actions">
+                    <button type="submit">Save</button>
+                    <button type="button" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./script.js"></script>
+</body>
+
+</html>

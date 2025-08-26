@@ -1,0 +1,52 @@
+{
+  "SM0002": {
+    "Crew No": "02432",
+    "Crew Name": "ABADIES, ALRIE CAMILO",
+    "Date of Birth": "19-Oct-1988",
+    "Status": "FOR APPROVAL",
+    "Position": "2ND MATE",
+    "Vessel": "RIGEL",
+    "Group": "FLEET A",
+    "Address": "BLOCK 5 LOT 3, MODENA HOMES TUNGHAAN, MINGLANILLA CEBU"
+  },
+  "SM0003": {
+    "Crew No": "02607",
+    "Crew Name": "ABADIES, CLARK KENT DENAMPO",
+    "Date of Birth": "17-Aug-1997",
+    "Status": "ON BOARD",
+    "Position": "OILER",
+    "Vessel": "TOYOKUNI",
+    "Group": "FLEET A",
+    "Address": "DAS ABSA LUTOPAN TOLEDO CITY"
+  },
+  "SM0004": {
+    "Crew No": "10202",
+    "Crew Name": "ABAT, GERALD BASCO",
+    "Date of Birth": "28-Oct-1993",
+    "Status": "VACATION",
+    "Position": "4TH ENGINEER",
+    "Vessel": "CAPE ESPERANZA",
+    "Group": "FLEET A",
+    "Address": "BUCAO, SAN GABRIEL, LA UNION"
+  },
+  "SM0005": {
+    "Crew No": "10105",
+    "Crew Name": "ABAY, MARK GILBERT DAYANAN",
+    "Date of Birth": "04-Mar-1991",
+    "Status": "ON BOARD",
+    "Position": "2ND MATE",
+    "Vessel": "YAESU",
+    "Group": "FLEET A",
+    "Address": "LOWER PAKIGNE MINGLANILLA CEBU CITY"
+  },
+  "SM0006": {
+    "Crew No": "01456",
+    "Crew Name": "ABORDO, JOERES MACEDA",
+    "Date of Birth": "30-Dec-1978",
+    "Status": "ON BOARD",
+    "Position": "CHIEF COOK",
+    "Vessel": "LOWLANDS INFINITY",
+    "Group": "FLEET A",
+    "Address": "GIMAGAAN, DONSOL SORSOGON"
+  }
+}
